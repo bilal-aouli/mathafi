@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معرض القطع ثلاثي الأبعاد — متحفي | Galerie 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4AF37;--gold2:#E8C766;--aged:#b08a3a;--bg:#120b07;--glass:rgba(26,17,11,.74);--line:rgba(212,175,55,.45);--txt:#F1E7D6;--mut:#B5A38A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:Cairo,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+/* الخلفية: قصر مغربي (زليج مظلم + أقواس + ضو القناديل) */
+.bg{position:fixed;inset:0;background:
+  radial-gradient(ellipse 22% 38% at 80% 12%,rgba(255,170,70,.34),transparent 70%),
+  radial-gradient(ellipse 30% 55% at 50% 64%,rgba(255,196,120,.2),transparent 70%),
+  radial-gradient(ellipse 120% 90% at 50% 110%,#000,transparent 60%),
+  linear-gradient(180deg,#1b1009,#0c0705)}
+.bg::before{content:"";position:absolute;inset:0;background:url(assets/tex/wall-zellige.jpg) center/420px;opacity:.13;filter:sepia(.8) saturate(.8);mask-image:linear-gradient(180deg,#000 30%,transparent 80%)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.65))}
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}#stage canvas{display:block;width:100%;height:100%}
+/* الهيدر */
+.top{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;gap:1.2rem;padding:max(.6rem,env(safe-area-inset-top)) 1.2rem .6rem;background:linear-gradient(180deg,rgba(10,6,3,.85),transparent)}
+.logo{display:flex;align-items:center;gap:.6rem;color:var(--gold2);text-decoration:none;direction:ltr}
+.logo i{font-style:normal;font-size:2.1rem;line-height:1;filter:drop-shadow(0 0 8px rgba(212,175,55,.5))}
+.logo b{display:block;font:600 1.6rem/1 Cinzel,Amiri,serif;letter-spacing:.14em}.logo small{display:block;font-size:.68rem;color:var(--mut);letter-spacing:.06em}
+nav{display:flex;gap:.3rem;margin-inline:auto;padding:.3rem .5rem;border-radius:999px;background:var(--glass);border:1px solid rgba(212,175,55,.2);backdrop-filter:blur(10px)}
+nav a,nav button{padding:.45rem 1rem;border-radius:999px;color:var(--txt);text-decoration:none;font-weight:600;font-size:.9rem;white-space:nowrap}
+nav a:hover,nav button:hover,nav .on{color:var(--gold2);box-shadow:inset 0 -2px 0 var(--gold2)}
+.lang{padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;color:var(--gold2);font-weight:700;background:var(--glass)}
+/* اللوحات */
+.panel{position:fixed;z-index:4;background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.left{inset-inline-start:1rem;top:5.6rem;width:250px;padding:1rem .8rem;max-height:calc(100% - 12rem);overflow:auto}
+.left h2{font:700 1.2rem Amiri,serif;color:var(--gold2);margin:0 .3rem .8rem;display:flex;align-items:center;gap:.5rem}
+.left h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.cat{display:flex;align-items:center;gap:.7rem;width:100%;padding:.45rem;margin-bottom:.45rem;border-radius:12px;border:1px solid transparent;text-align:start;font-size:.88rem;line-height:1.3;transition:.2s}
+.cat img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;border:1px solid rgba(212,175,55,.25)}
+.cat:hover{background:rgba(212,175,55,.08)}.cat.on{border-color:var(--gold);background:rgba(212,175,55,.12);box-shadow:0 0 18px rgba(212,175,55,.3)}
+.subs{display:flex;gap:.4rem;padding:0 .3rem .6rem}.subs button{width:44px;height:44px;border-radius:8px;overflow:hidden;border:2px solid transparent;opacity:.65}.subs button.on{border-color:var(--gold2);opacity:1}.subs img{width:100%;height:100%;object-fit:cover}
+.right{inset-inline-end:1rem;top:6.4rem;width:330px;padding:1.4rem 1.4rem 1.2rem;max-height:calc(100% - 10rem);overflow:auto}
+.right h1{font:700 1.7rem/1.25 Amiri,serif;color:var(--gold2)}
+.orn{display:flex;align-items:center;gap:.5rem;color:var(--gold);margin:.5rem 0 .9rem}.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--line)}
+#story{font-size:.92rem;line-height:1.9;max-height:7.6em;overflow:hidden;transition:max-height .4s}.open #story{max-height:60vh;overflow:auto}
+.rows{margin:1rem 0;border-top:1px solid rgba(212,175,55,.2)}.rows div{display:flex;gap:.7rem;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(212,175,55,.15);font-size:.88rem}.rows span{color:var(--gold);font-size:1.1rem;width:1.4rem;text-align:center}
+.more{display:block;margin:.9rem auto 0;padding:.7rem 1.7rem;border-radius:999px;background:linear-gradient(135deg,#E8C766,#c9962a);color:#2a1a0e;font-weight:700;box-shadow:0 8px 24px rgba(212,175,55,.3)}
+.more:hover{filter:brightness(1.08)}
+/* حلقة 360° فوق السقل */
+#ring{position:fixed;z-index:3;border:2px solid rgba(232,199,102,.85);border-radius:50%;pointer-events:none;box-shadow:0 0 24px rgba(212,175,55,.35),inset 0 0 24px rgba(212,175,55,.15);display:none}
+#ring button{pointer-events:auto;position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--glass);border:1px solid var(--gold);color:var(--gold2);font-size:1rem}
+#ring .l{left:-17px}#ring .r{right:-17px}
+#ring .pill{pointer-events:auto;position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);padding:.3rem 1.2rem;border-radius:999px;background:var(--glass);border:1px solid var(--line);font:700 1rem Cinzel,serif;color:var(--txt)}
+#hint{position:fixed;z-index:3;top:5rem;inset-inline:0;text-align:center;font-size:.8rem;color:var(--mut);pointer-events:none;transition:opacity .6s}
+#state{position:fixed;inset:0;z-index:6;display:grid;place-items:center;text-align:center;padding:2rem;background:rgba(12,7,5,.9);transition:opacity .5s}
+#state.off{opacity:0;pointer-events:none}
+#state b{display:block;font:600 2rem Cinzel,Amiri,serif;color:var(--gold2);letter-spacing:.12em}
+.bar{display:block;width:min(260px,70vw);height:4px;margin:1rem auto;background:rgba(212,175,55,.2);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:4%;background:linear-gradient(90deg,#8a6a1f,var(--gold2));transition:width .25s}
+#toast{position:fixed;z-index:7;bottom:5.5rem;left:50%;transform:translateX(-50%);padding:.5rem 1.1rem;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:.82rem;opacity:0;transition:opacity .4s;pointer-events:none;text-align:center}#toast.on{opacity:1}
+#flat{display:none;position:fixed;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);max-width:46vw;max-height:56vh;border-radius:14px;box-shadow:0 20px 60px #000}
+.mm-music.mm-float{left:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:8}
+@media(max-width:900px){
+ nav{display:none}.top{justify-content:space-between}
+ .left{inset-inline:.6rem;top:4.4rem;width:auto;padding:.5rem;display:flex;gap:.4rem;overflow-x:auto;max-height:none;border-radius:16px}.left h2,.subs{display:none}.cat{width:auto;flex:none;margin:0;padding:.3rem .5rem .3rem .6rem}.cat img{width:38px;height:38px}.cat span{max-width:7rem}
+ .right{inset-inline:.6rem;top:auto;bottom:.6rem;width:auto;max-height:36vh;padding:1rem}.right h1{font-size:1.3rem}.rows{margin:.5rem 0}.rows div{padding:.35rem 0}
+ .mm-music.mm-float{left:auto;right:.8rem;top:8rem;bottom:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body,#state{background:#0b241b}.bg{background:radial-gradient(ellipse at 50% 35%,#13382b,#0b241b 75%)}
+.panel,nav,.lang{background:rgba(11,36,27,.84)}
+.nav2{display:flex;gap:.5rem;justify-content:center;margin-top:.7rem}.nav2 button{padding:.4rem 1rem;border-radius:999px;border:1px solid #c9a24d;background:none;color:inherit;font:inherit;cursor:pointer}
+.meta{font-size:.82rem;line-height:1.8;margin-top:.7rem}
+</style>
+</head>
+<body>
+<div class="bg"></div><div id="stage" aria-label="عارض ثلاثي الأبعاد — اسحب للتدوير، قرّص أو سكرول للتقريب"></div>
+<img id="flat" alt="">
+<div id="ring"><button class="l" id="rl" type="button" aria-label="◀">◀</button><button class="r" id="rr" type="button" aria-label="▶">▶</button><button class="pill" id="spin" type="button">360°</button></div>
+<div id="hint"></div>
+<header class="top">
+  <a class="logo" href="index.html"><i>✦</i><span><b>MATHAFI</b><small id="sub"></small></span></a>
+  <nav><a id="n1" href="index.html"></a><a id="n2" href="index.html#collections"></a><a id="n3" href="museum-3d.html"></a><button id="n4" type="button"></button></nav>
+  <button class="lang" id="langBtn" type="button">FR</button>
+</header>
+<aside class="panel left" id="left"><h2 id="lt"></h2><div id="secs"></div></aside>
+<section class="panel right" id="card"><h1 id="ttl"></h1><div class="orn">✦</div><p id="story"></p>
+  <div class="rows"><div><span>⏳</span><b id="kEra"></b>&nbsp;<em id="vEra" style="font-style:normal"></em></div><div><span>📍</span><b id="kOri"></b>&nbsp;<em id="vOri" style="font-style:normal"></em></div><div><span>◈</span><b id="kReg"></b>&nbsp;<em id="vReg" style="font-style:normal"></em></div></div>
+  <button class="more" id="more" type="button"></button></section>
+<div id="state" role="status" aria-live="polite"><div><b>MATHAFI</b><span id="msg"></span><i class="bar"><i id="bar"></i></i></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/data.js"></script>
+<script src="js/models.js"></script>
+<script src="js/models-inline.js"></script>
+<script src="js/assets-inline.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), M = window.MATHAFI || { SECTIONS: [], ARTIFACTS: [], byId: () => null }, MODELS = window.MATHAFI_MODELS || {};
+  let lang = 'ar'; try { lang = JSON.parse(localStorage.getItem('mathafi.lang')) === 'fr' ? 'fr' : 'ar'; } catch (e) {}
+  const L = {
+    ar: { sub: 'متحف المغرب الافتراضي', n1: 'الرئيسية', n2: 'المجموعات', n3: 'استكشف', n4: '♪ الصوت', lt: 'تراثنا', era: 'الفترة :', ori: 'الأصل :', reg: 'الجهة :', more: 'اعرف أكثر ←', less: 'إخفاء ↑', load: 'جاري تحميل النموذج…', fb: 'النموذج ثلاثي الأبعاد غير متوفر، هادا عرض تقريبي.', hint: 'اسحب للتدوير · قرّص أو سكرول للتقريب', nogl: 'جهازك ما كيدعمش WebGL.' },
+    fr: { sub: 'Musée Virtuel du Maroc', n1: 'Accueil', n2: 'Collections', n3: 'Explorer', n4: '♪ Audio', lt: 'Notre Patrimoine', era: 'Période :', ori: 'Origine :', reg: 'Région :', more: 'En savoir plus →', less: 'Réduire ↑', load: 'Chargement du modèle…', fb: 'Modèle 3D indisponible, aperçu approximatif.', hint: 'Glisser pour tourner · pincer ou molette pour zoomer', nogl: 'Votre appareil ne supporte pas WebGL.' }
+  };
+  const tr = k => L[lang][k], FIELD = { title: 'title', story: 'story', origin: 'origin', era: 'eraLabel', region: 'region' };
+  const tx = (a, f) => (lang === 'fr' && a.fr && a.fr[f]) || a[FIELD[f]] || '';
+  const secs = M.SECTIONS.map(s => Object.assign({}, s, { pieces: s.items.map(M.byId).filter(a => a && a.img) })).filter(s => s.pieces.length);
+  let cur = null;                                                  // { a, si }
+  const urlId = new URLSearchParams(location.search).get('piece');
+  const findSec = id => secs.findIndex(s => s.pieces.some(p => p.id === id));
+
+  /* ───── Three.js ───── */
+  const box = $('stage'); let renderer, scene, camera, controls, noGL = false;
+  const PED = .8, Y = new THREE.Vector3(0, 1, 0);
+  try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { noGL = true; }
+  const TL = new THREE.TextureLoader(), loadTex = u => new Promise((ok, no) => TL.load((window.MATHAFI_IMG && window.MATHAFI_IMG[u]) || u, t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; ok(t); }, undefined, no));
+  const AG = new THREE.MeshStandardMaterial({ color: 0xb08a3a, metalness: .85, roughness: .4 });      // ذهب معتّق
+  let modelGroup = null, shadow, baseD = 5.6, spinLeft = 0, tok = 0;
+
+  function initScene() {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+    box.appendChild(renderer.domElement); scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0b241b, 11, 24);
+    camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
+    scene.add(new THREE.HemisphereLight(0xffe8c8, 0x3a2410, .75));
+    const key = new THREE.DirectionalLight(0xffdcaa, 2.2); key.position.set(-3, 6, 4); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffc27a, 1.1); rim.position.set(4, 3, -4); scene.add(rim);
+    const env = new THREE.Scene(); env.add(new THREE.Mesh(new THREE.SphereGeometry(20, 24, 12), new THREE.MeshBasicMaterial({ color: 0x3a2814, side: THREE.BackSide })));
+    [[0, 16, 0, 0xfff0d0, 5], [-12, 6, 8, 0xffb870, 3], [12, 6, -8, 0xffc88a, 3], [0, 5, -14, 0xffd9a8, 2.5]].forEach(p => { const m = new THREE.Mesh(new THREE.BoxGeometry(7, 1.2, 7), new THREE.MeshBasicMaterial({ color: new THREE.Color(p[3]).multiplyScalar(p[4]) })); m.position.set(p[0], p[1], p[2]); env.add(m); });
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, .04).texture; pm.dispose();
+    buildPedestal();
+    controls = new THREE.OrbitControls(camera, renderer.domElement); controls.target.set(0, 1.65, 0); controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false;
+    controls.minPolarAngle = .35; controls.maxPolarAngle = 1.45; controls.minDistance = 2.6; controls.maxDistance = 10;
+    controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 1.4;
+    controls.addEventListener('start', () => { controls.autoRotate = false; $('hint').style.opacity = 0; });
+    camera.position.set(0, 3.1, baseD); new ResizeObserver(size).observe(box); size();
+    (function loop() { requestAnimationFrame(loop); if (spinLeft) { const st = spinLeft * .14; spinLeft -= st; if (Math.abs(spinLeft) < .002) spinLeft = 0; const o = camera.position.clone().sub(controls.target).applyAxisAngle(Y, st); camera.position.copy(controls.target).add(o); } controls.update(); ring(); renderer.render(scene, camera); })();
+  }
+  function buildPedestal() {
+    const g = new THREE.Group(); scene.add(g);
+    const side = new THREE.MeshStandardMaterial({ color: 0xc9b48a, roughness: .45 }), top = new THREE.MeshStandardMaterial({ color: 0xd8c9a8, roughness: .22, envMapIntensity: 1.1 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2, .5, 64), side), up = new THREE.Mesh(new THREE.CylinderGeometry(1.55, 1.6, .3, 64), top);
+    base.position.y = .25; up.position.y = .65; g.add(base, up);
+    [[1.58, .8], [1.95, .5], [2.02, .02]].forEach(r => { const t = new THREE.Mesh(new THREE.TorusGeometry(r[0], .03, 8, 96), AG); t.rotation.x = Math.PI / 2; t.position.y = r[1]; g.add(t); });
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x8c7b5c, roughness: .28, envMapIntensity: 1 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -.002; g.add(floor);
+    loadTex('assets/tex/wall-zellige.jpg').then(t => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(15, .62); side.map = t; side.color.set(0xffffff); side.needsUpdate = true; }).catch(() => {});
+    loadTex('assets/tex/floor-marble.jpg').then(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; const a = t.clone(); a.needsUpdate = true; a.repeat.set(1, 1); top.map = a; top.color.set(0xffffff); top.needsUpdate = true;
+      t.repeat.set(14, 14); floor.material.map = t; floor.material.color.set(0xb9a98a); floor.material.needsUpdate = true; }).catch(() => {});
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);
+    shadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = PED + .004; scene.add(shadow);
+  }
+  function size() {
+    const w = box.clientWidth || innerWidth, h = box.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const d = baseD * Math.max(1, .95 / camera.aspect), dir = camera.position.clone().sub(controls.target).normalize(); camera.position.copy(controls.target).addScaledVector(dir, d);
+  }
+  function ring() {                                                  // حلقة 360° كتتبع السقل فـ الشاشة
+    camera.updateMatrixWorld(); const r = $('ring'), w = box.clientWidth, h = box.clientHeight, p = new THREE.Vector3(0, .5, 0), v = p.clone().project(camera);
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(2.15), v2 = p.clone().add(right).project(camera);
+    const rx = Math.abs((v2.x - v.x) * .5 * w), ry = Math.max(8, rx * Math.cos(controls.getPolarAngle())), cx = (v.x * .5 + .5) * w, cy = (-v.y * .5 + .5) * h;
+    r.style.display = 'block'; r.style.left = (cx - rx) + 'px'; r.style.top = (cy - ry) + 'px'; r.style.width = rx * 2 + 'px'; r.style.height = ry * 2 + 'px';
+  }
+
+  /* ───── النماذج: GLB من Meshy، وإلا نموذج procedural بصورة القطعة ───── */
+  function place(obj) {                                              // نوسّطو ونكبّرو لارتفاع/عرض ≈ 1.9 فوق السقل
+    const b = new THREE.Box3().setFromObject(obj), s = b.getSize(new THREE.Vector3()), k = 1.9 / (Math.max(s.x, s.y, s.z) || 1); obj.scale.multiplyScalar(k);
+    const b2 = new THREE.Box3().setFromObject(obj), c = b2.getCenter(new THREE.Vector3()); obj.position.x -= c.x; obj.position.z -= c.z; obj.position.y += PED - b2.min.y;
+    const f = Math.max(b2.max.x - b2.min.x, b2.max.z - b2.min.z) * 1.3 + .3; shadow.scale.set(f, f, 1); return obj;
+  }
+  const mk = (g, m) => new THREE.Mesh(g, m), P2 = (x, y) => new THREE.Vector2(x, y), V = (x, y, z) => new THREE.Vector3(x, y, z);
+  const SILVER = new THREE.MeshStandardMaterial({ color: 0xd2d2d8, metalness: 1, roughness: .22 });
+  function procedural(a, tex) {
+    const g = new THREE.Group(), ar = tex.image.width / tex.image.height;
+    if (a.type === 'teapot') {
+      g.add(mk(new THREE.LatheGeometry([P2(0, 0), P2(.3, .01), P2(.43, .1), P2(.47, .28), P2(.4, .48), P2(.27, .6), P2(.24, .68), P2(.28, .7), P2(.22, .76), P2(.12, .88), P2(.05, .96), P2(0, .98)], 48), SILVER));
+      const ring = mk(new THREE.TorusGeometry(.455, .018, 8, 48), AG); ring.rotation.x = Math.PI / 2; ring.position.y = .3; g.add(ring);
+      g.add(mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(.38, .2, 0), V(.62, .38, 0), V(.74, .6, 0), V(.86, .8, 0)]), 24, .05, 10), SILVER));
+      g.add(mk(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-.38, .55, 0), V(-.64, .62, 0), V(-.7, .34, 0), V(-.42, .14, 0)]), 24, .035, 8), SILVER));
+    } else if (a.type === 'disc' || a.type === 'tray') {
+      const face = mk(new THREE.CircleGeometry(.55, 64), new THREE.MeshStandardMaterial({ map: tex, roughness: .4 })); face.position.set(0, .66, .03); g.add(face);
+      const rim = mk(new THREE.TorusGeometry(.55, .035, 8, 64), AG); rim.position.set(0, .66, 0); g.add(rim);
+      const back = mk(new THREE.CylinderGeometry(.55, .52, .05, 64), AG); back.rotation.x = Math.PI / 2; back.position.set(0, .66, -.01); g.add(back);
+      g.add(Object.assign(mk(new THREE.CylinderGeometry(.2, .26, .05, 24), AG), { position: V(0, .025, 0) })); g.add(Object.assign(mk(new THREE.CylinderGeometry(.025, .025, .62, 8), AG), { position: V(0, .33, -.02) }));
+    } else {
+      const h = 1.2, w = Math.min(1.7, Math.max(.6, h * ar)), fr = mk(new THREE.BoxGeometry(w + .12, h + .12, .07), AG), pic = mk(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: .6, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: .25 }));
+      pic.position.z = .04; const f = new THREE.Group(); f.add(fr, pic); f.position.y = h / 2 + .08; f.rotation.x = -.1; g.add(f);
+      g.add(Object.assign(mk(new THREE.BoxGeometry(w * .5, .05, .35), AG), { position: V(0, .025, 0) }));
+    }
+    return g;
+  }
+  function setState(msg, bar) { $('msg').textContent = msg || ''; $('bar').parentNode.style.display = bar ? 'block' : 'none'; $('state').classList.toggle('off', !msg); }
+  function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 4200); }
+  function clearModel() {
+    if (!modelGroup) return; scene.remove(modelGroup);
+    modelGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m === AG || m === SILVER) return; if (m.map) m.map.dispose(); m.dispose(); }); });
+    modelGroup = null;
+  }
+  function show(a) {
+    const my = ++tok; $('flat').style.display = 'none'; if (noGL) { $('flat').src = a.img; $('flat').style.display = 'block'; setState(''); return; }
+    clearModel();
+    const done = o => { if (my !== tok) return; modelGroup = place(o); scene.add(modelGroup); setState(''); };
+    const fallback = (why) => loadTex(a.img).then(t => { if (my !== tok) return; done(procedural(a, t)); if (why) toast(tr('fb')); }).catch(() => { if (my === tok) { setState(''); toast(tr('fb')); } });
+    const url = a.model || MODELS[a.id];
+    if (!url) { setState(tr('load'), true); $('bar').style.width = '40%'; return fallback(false); }
+    setState(tr('load'), true); $('bar').style.width = '4%';
+    new THREE.GLTFLoader().load(url, gl => done(gl.scene), e => { if (e.lengthComputable) $('bar').style.width = Math.max(4, e.loaded / e.total * 100) + '%'; }, () => fallback(true));
+  }
+
+  /* ───── الواجهة ───── */
+  function renderLeft() {
+    $('lt').textContent = tr('lt'); const el = $('secs'); el.textContent = '';
+    secs.forEach((s, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (cur && cur.si === i ? ' on' : ''); b.setAttribute('aria-current', cur && cur.si === i ? 'true' : 'false');
+      const im = document.createElement('img'); im.src = s.pieces[0].img; im.alt = ''; const sp = document.createElement('span'); sp.textContent = lang === 'fr' ? s.fr : s.name; b.append(im, sp);
+      b.onclick = () => select(s.pieces[0].id); el.appendChild(b);
+      if (cur && cur.si === i && s.pieces.length > 1) { const row = document.createElement('div'); row.className = 'subs';
+        s.pieces.forEach(p => { const sb = document.createElement('button'); sb.type = 'button'; sb.className = cur.a.id === p.id ? 'on' : ''; sb.title = tx(p, 'title'); const si = document.createElement('img'); si.src = p.img; si.alt = tx(p, 'title'); sb.appendChild(si); sb.onclick = () => select(p.id); row.appendChild(sb); }); el.appendChild(row); }
+    });
+  }
+  function renderCard() {
+    const a = cur.a; $('ttl').textContent = tx(a, 'title'); $('story').textContent = tx(a, 'story'); $('kEra').textContent = tr('era'); $('vEra').textContent = tx(a, 'era'); $('kOri').textContent = tr('ori'); $('vOri').textContent = tx(a, 'origin'); $('kReg').textContent = tr('reg'); $('vReg').textContent = tx(a, 'region');
+    $('card').classList.remove('open'); $('more').textContent = tr('more'); document.title = tx(a, 'title') + ' — MATHAFI 3D';
+    let x = $('extra'); if (!x) { x = document.createElement('div'); x.id = 'extra'; $('card').appendChild(x); }
+    const fr = lang === 'fr', all = secs.flatMap(s => s.pieces), go = d => select(all[(all.findIndex(p => p.id === a.id) + d + all.length) % all.length].id);
+    x.innerHTML = '<div class="meta"><div></div><div></div></div><div class="nav2"><button type="button"></button><button type="button"></button></div>';
+    const m = x.firstChild.children, b = x.lastChild.children;
+    m[0].textContent = (fr ? 'Matière : ' : 'المادة: ') + ((fr && a.fr && a.fr.material) || a.material || '—');
+    m[1].textContent = (fr ? 'Inventaire : ' : 'رقم الجرد: ') + (a.inv || 'MTH-' + a.id.toUpperCase());
+    b[0].textContent = fr ? 'Précédent' : 'السابق'; b[1].textContent = fr ? 'Suivant' : 'التالي';
+    b[0].onclick = () => go(-1); b[1].onclick = () => go(1);
+  }
+  function chrome() {
+    document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'; $('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
+    ['sub', 'n1', 'n2', 'n3', 'n4'].forEach(k => $(k).textContent = tr(k)); $('hint').textContent = tr('hint'); $('flat').alt = '';
+  }
+  function select(id) {
+    const si = findSec(id); if (si < 0) return; const a = secs[si].pieces.find(p => p.id === id); cur = { a, si };
+    try { history.replaceState(null, '', '?piece=' + encodeURIComponent(id)); } catch (e) {}
+    renderLeft(); renderCard(); show(a);
+  }
+  $('more').onclick = () => { const c = $('card'); c.classList.toggle('open'); $('more').textContent = tr(c.classList.contains('open') ? 'less' : 'more'); };
+  $('langBtn').onclick = () => { lang = lang === 'ar' ? 'fr' : 'ar'; try { localStorage.setItem('mathafi.lang', JSON.stringify(lang)); } catch (e) {} chrome(); if (cur) { renderLeft(); renderCard(); } };
+  $('n4').onclick = () => { const m = window.MathafiMusic; if (!m) return; m.playing ? m.pause() : m.start(); };
+  $('rl').onclick = () => { spinLeft += Math.PI / 4; }; $('rr').onclick = () => { spinLeft -= Math.PI / 4; };
+  $('spin').onclick = () => { controls.autoRotate = !controls.autoRotate; };
+
+  chrome();
+  if (!secs.length) { setState(tr('nogl')); return; }
+  if (!noGL) initScene();
+  const start = urlId && findSec(urlId) >= 0 ? urlId : (Object.keys(MODELS).find(k => findSec(k) >= 0) || (M.ARTIFACTS.find(a => a.hero && findSec(a.id) >= 0) || secs[0].pieces[0]).id || secs[0].pieces[0].id);
+  select(start);
+})();
+</script>
+<script src="js/music.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لعبة الكنوز · متحفي</title>
+<style>
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 70% 20%,#5a2c10,#160a04 70%);color:#f5efe6;font-family:Cairo,system-ui,sans-serif;text-align:center;padding:1rem;box-sizing:border-box}
+a,button{color:#e8c766;background:none;border:1px solid #c9a24d;border-radius:99px;padding:.4rem 1.1rem;font:inherit;text-decoration:none;cursor:pointer}
+#g{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;max-width:620px;margin:1rem auto;perspective:900px}
+.c{aspect-ratio:3/4;padding:0;border:0;border-radius:12px;position:relative;transform-style:preserve-3d;transition:transform .6s}
+.c i,.c img{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;border:3px solid #c9a24d;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 8px 18px #0009}
+.c i{display:grid;place-items:center;font:2rem serif;background:repeating-conic-gradient(#8a1c14 0 25%,#6d130d 0 50%) 0/24px 24px}
+.c img{object-fit:cover;transform:rotateY(180deg)}
+.c.up{transform:rotateY(180deg)}
+</style></head><body>
+<h1>لعبة الكنوز</h1><p id="s" role="status"></p>
+<div id="g"></div>
+<button id="r" type="button">عاود اللعب</button> <a href="index.html">رجع للمتحف</a>
+<script src="js/data.js"></script><script src="js/assets-inline.js"></script>
+<script>
+(function(){
+  var g=document.getElementById('g'),s=document.getElementById('s'),open=[],moves,found,n;
+  function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+  function src(u){return (window.MATHAFI_IMG||{})[u]||u}
+  function start(){
+    var seen={},pool=window.MATHAFI.ARTIFACTS.filter(function(a){return a.img&&!seen[a.img]&&(seen[a.img]=1)});
+    var pick=mix(pool).slice(0,6);n=pick.length;moves=found=0;open=[];g.textContent='';s.textContent='قلّب جوج كارطات ولقى القطعة وختها';
+    mix(pick.concat(pick)).forEach(function(a){
+      var c=document.createElement('button');c.type='button';c.className='c';c.setAttribute('aria-label','كارطة مقلوبة');
+      c.innerHTML='<i>✦</i><img alt="">';c.lastChild.src=src(a.img);
+      c.onclick=function(){
+        if(open.length>1||c.classList.contains('up'))return;
+        c.classList.add('up');c.setAttribute('aria-label',a.title);open.push({c:c,a:a});
+        if(open.length<2)return;
+        moves++;var p=open;
+        if(p[0].a===p[1].a){open=[];found++;s.textContent=found===n?'مبروك! ساليتي ف '+moves+' محاولة':'لقيتي: '+a.title}
+        else setTimeout(function(){if(open!==p)return;p.forEach(function(x){x.c.classList.remove('up');x.c.setAttribute('aria-label','كارطة مقلوبة')});open=[]},900);
+      };
+      g.appendChild(c);
+    });
+  }
+  document.getElementById('r').onclick=start;start();
+})();
+</script></body></html>

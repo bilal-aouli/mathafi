@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════════════════
+   MATHAFI — polish.css : طبقة التصميم "الجذّاب" فوق style.css (كتتحمل من بعدو)
+   هيرو سينمائي · شريط تقدم · marquee · بطاقات 3D · خطوات · لعبة · dock CTA · exit hint
+   كلشي كيحترم prefers-reduced-motion والثيم الفاتح، وكيتطفّى من js/polish.js (CFG).
+   ═══════════════════════════════════════════════════════════ */
+
+/* ───── شريط تقدّم التمرير ───── */
+.pg-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:160;pointer-events:none;transform-origin:left center;transform:scaleX(var(--p,0));
+  background:linear-gradient(90deg,#8a6a1f,var(--gold-2),#fff3c4);box-shadow:0 0 10px rgba(212,175,55,.6)}
+[dir=rtl] .pg-bar{transform-origin:right center}
+.has-intro .pg-bar{display:none}
+
+/* ───── الهيرو: دخول متدرّج + Ken Burns + ضو + غبار ذهبي ───── */
+.hero__bg{animation:kenburns 32s ease-in-out infinite alternate}
+@keyframes kenburns{from{scale:1}to{scale:1.09}}
+.hero__spot{position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(480px circle at var(--mx,72%) var(--my,38%),rgba(255,214,130,.17),transparent 62%)}
+.hero__dust{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.display em{background:linear-gradient(100deg,var(--gold) 20%,#fff2b8 42%,var(--gold-2) 52%,var(--gold) 72%);background-size:230% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shimmer 7s linear infinite}
+@keyframes shimmer{from{background-position:130% 0}to{background-position:-100% 0}}
+
+.hero-pre .hero__text>*,.hero-pre .hero__visual{opacity:0}
+.hero-in .hero__text>*,.hero-in .hero__visual{animation:heroIn .95s var(--ease) both;animation-delay:calc(var(--i,0) * 120ms)}
+.hero__text>:nth-child(1){--i:0}.hero__text>:nth-child(2){--i:1}.hero__text>:nth-child(3){--i:2}.hero__text>:nth-child(4){--i:3}.hero__text>:nth-child(5){--i:4}
+.hero__visual{--i:2}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-pre:not(.hero-in) .hero__text>*,.hero-pre:not(.hero-in) .hero__visual{animation:heroFail .01s linear 5s forwards}   /* احتياط إلا polish.js ما تحمّلش */
+@keyframes heroFail{to{opacity:1}}
+
+.scroll-cue{position:absolute;inset-inline:0;bottom:1.3rem;margin-inline:auto;width:max-content;display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  font-size:.78rem;letter-spacing:.14em;color:#d8c9b0;opacity:.9;transition:opacity .4s}
+.scroll-cue i{position:relative;width:22px;height:36px;border:2px solid currentColor;border-radius:12px}
+.scroll-cue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--gold-2);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.scroll-cue.is-gone{opacity:0;pointer-events:none}
+
+/* أزرار ذهبية: لمعة */
+.btn--gold{position:relative;overflow:hidden}
+.btn--gold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 36%,rgba(255,255,255,.55) 50%,transparent 64%);transform:translateX(-130%)}
+.btn--gold:hover::after{transform:translateX(130%);transition:transform .8s ease}
+.hero__cta .btn--gold::after{animation:shine 5.5s ease-in-out 2.5s infinite}
+@keyframes shine{0%,68%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+.hero__cta .btn,.cta .btn--lg{transition:translate .25s var(--ease),transform .25s var(--ease),box-shadow .25s}
+
+/* ───── شريط الجهات/المجموعات (marquee) ───── */
+.marquee{position:relative;overflow:hidden;direction:ltr;padding:.95rem 0;background:linear-gradient(90deg,#0d0906,#1b120b,#0d0906);
+  border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee__track{display:flex;width:max-content;animation:marq 55s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee__item{display:inline-flex;align-items:center;gap:1.5rem;padding-inline:.8rem;white-space:nowrap;font:700 1.3rem var(--f-title);color:var(--gold-2)}
+.marquee__item::after{content:"✦";font-size:.8rem;color:var(--gold);opacity:.75}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ───── عناوين + فواصل زخرفية ───── */
+main .title::after{content:"";display:block;width:72px;height:3px;margin-top:.7rem;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.eyebrow::before{content:"";display:inline-block;width:28px;height:1px;margin-inline-end:.7rem;vertical-align:middle;background:currentColor;opacity:.7}
+main>section.section:not(:last-child)::after{content:"✦";position:absolute;inset-inline:0;bottom:-15px;margin-inline:auto;width:30px;height:30px;z-index:5;
+  display:grid;place-items:center;border-radius:50%;background:var(--gold);color:var(--ink);font-size:.85rem;box-shadow:0 0 0 7px rgba(212,175,55,.16)}
+.js .split__media.reveal{transform:translateX(-38px) scale(.97)}
+[dir=rtl] .js .split__media.reveal{transform:translateX(38px) scale(.97)}
+.js .split__media.reveal.is-in{transform:none}
+.nav__links a.is-active{color:var(--gold-2)}.nav__links a.is-active::after{transform:scaleX(1)}
+
+/* ───── بطاقات: ميلان 3D ناعم (desktop) ───── */
+.tilt{--rx:0deg;--ry:0deg;--sx:0px;--sy:12px;will-change:transform}
+.tilt:hover,.tilt:focus-visible{transform:perspective(900px) translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry));
+  box-shadow:var(--sx) var(--sy) 34px rgba(0,0,0,.5),0 0 0 1px rgba(212,175,55,.35);transition:transform .12s linear,box-shadow .25s}
+
+/* ───── كيفاش كيخدم ───── */
+.how{background:radial-gradient(900px 380px at 50% 0,rgba(212,175,55,.09),transparent 70%),var(--bg)}
+.how__head{text-align:center;margin-bottom:3rem}
+.how__head .title::after{margin-inline:auto}
+.how__grid{position:relative;gap:1.6rem;list-style:none}
+.how__grid::before{content:"";position:absolute;top:2.2rem;inset-inline:17%;height:2px;opacity:.4;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 18px)}
+.how__step{position:relative;z-index:1;padding:2rem 1.6rem 1.8rem;text-align:center;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+.how__num{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 1rem;border-radius:50%;color:var(--ink);font:800 1.55rem var(--f-title);
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));box-shadow:0 0 0 6px rgba(212,175,55,.16)}
+.how__step h3{font:700 1.55rem var(--f-title);color:var(--gold-2)}
+.how__step p{margin:.4rem 0 1.1rem;color:var(--muted)}
+[data-theme=light] .how__step h3{color:var(--bronze)}
+
+/* ───── لعبة الكنوز (teaser) ───── */
+.gtease__cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;max-width:400px;margin-inline:auto;perspective:900px}
+.gc{position:relative;aspect-ratio:3/4;transform-style:preserve-3d;transition:transform .8s var(--ease)}
+.gc.up{transform:rotateY(180deg)}
+.gc i,.gc span{position:absolute;inset:0;border-radius:12px;border:3px solid var(--gold);backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.gc i{display:grid;place-items:center;font:normal 2rem serif;color:var(--gold-2);background:repeating-conic-gradient(#8a1c14 0 25%,#6d130d 0 50%) 0/24px 24px}
+.gc span{transform:rotateY(180deg);background:center/cover no-repeat #2a1a0e}
+
+/* ───── Dock: CTA لاصق (desktop + mobile) ───── */
+.dock{position:fixed;right:1.2rem;bottom:calc(1.2rem + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:.2rem;padding:.3rem .3rem .3rem .35rem;
+  border-radius:999px;background:rgba(20,14,10,.92);border:1px solid var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 6px rgba(212,175,55,.1);backdrop-filter:blur(10px);
+  transform:translateY(24px);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .35s}
+.dock.is-on{transform:none;opacity:1;pointer-events:auto}
+.dock__main{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.2rem;border-radius:999px;font-weight:800;color:var(--ink);transition:opacity .25s,transform .25s;
+  background:linear-gradient(135deg,var(--gold-2),var(--gold));animation:dockPulse 3.2s ease-out infinite}
+.dock__main.swap{opacity:0;transform:translateY(6px)}
+.dock__ico{font-size:1.1rem;line-height:1}
+.dock__x{width:30px;height:30px;border-radius:50%;color:#d8c9b0;font-size:1.1rem;line-height:1}
+.dock__x:hover{background:rgba(255,255,255,.1);color:#fff}
+@keyframes dockPulse{0%{box-shadow:0 0 0 0 rgba(232,199,102,.55)}70%,100%{box-shadow:0 0 0 14px rgba(232,199,102,0)}}
+
+/* ───── Exit hint: بطاقة لطيفة وحدة (desktop) ───── */
+.exit{position:fixed;left:50%;top:16vh;z-index:600;width:min(92vw,460px);padding:1.6rem 1.6rem 1.4rem;text-align:center;border-radius:20px;color:#F5EFE6;
+  background:linear-gradient(160deg,rgba(36,26,19,.97),rgba(20,14,10,.97));border:1px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.65);
+  transform:translate(-50%,-14px);opacity:0;pointer-events:none;transition:transform .45s var(--ease),opacity .35s}
+.exit.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.exit h2{font:700 1.8rem var(--f-title);color:var(--gold-2)}
+.exit p{color:var(--muted);margin:.3rem 0 1rem}
+.exit__links{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.exit__links a{padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--gold);color:var(--gold-2);font-weight:700;font-size:.9rem;transition:.2s}
+.exit__links a:hover{background:var(--gold);color:var(--ink)}
+.exit__x{position:absolute;top:.6rem;inset-inline-end:.7rem;width:32px;height:32px;border-radius:50%;color:#b5a38a;font-size:1.2rem}
+.exit__x:hover{background:rgba(255,255,255,.08);color:#fff}
+
+/* ───── Responsive ───── */
+@media (max-width:900px){.how__grid::before{display:none}}
+@media (max-width:700px){
+  .scroll-cue{display:none}
+  .dock{inset-inline:.8rem;right:.8rem;bottom:calc(4.4rem + env(safe-area-inset-bottom));justify-content:space-between}
+  .dock__main{flex:1;justify-content:center}
+  .marquee__item{font-size:1.1rem}
+}
+
+/* ───── حركة مخفّضة ───── */
+@media (prefers-reduced-motion:reduce){
+  .hero__bg,.display em,.btn--gold::after,.scroll-cue i::after,.dock__main{animation:none}
+  .hero-pre .hero__text>*,.hero-pre .hero__visual{opacity:1}
+  .hero-in .hero__text>*,.hero-in .hero__visual{animation:none}
+  .marquee{display:none}
+  .gc,.dock,.exit{transition:none}
+  .js .split__media.reveal{transform:none}
+}

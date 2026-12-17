@@ -1,0 +1,50 @@
+/* ===== Intro cinématique: متحف مغربي قبل الدخول (مستقل، كيخدم حتى قبل style.css) ===== */
+.intro{display:none}
+.has-intro .intro{display:block}
+.has-intro body{overflow:hidden}
+
+.intro{position:fixed;inset:0;z-index:1000;background:#0e0805;color:#F5EFE6;overflow:hidden;font-family:Cairo,Tajawal,system-ui,sans-serif}
+.intro.is-leaving{opacity:0;transition:opacity .5s ease .9s;pointer-events:none}
+.intro__stage{position:absolute;inset:0;transform-origin:50% 55%;transition:transform 1.4s cubic-bezier(.7,0,.25,1),filter 1.2s ease,opacity 1.2s ease}
+.intro.is-leaving .intro__stage{transform:scale(1.6);filter:blur(10px);opacity:0}
+
+/* الصور: دولي ببطء كأنك كتدخل للقاعة */
+.intro__slide{position:absolute;inset:-2%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease;will-change:transform,opacity}
+.intro__slide.is-on{opacity:1}
+.intro--run .intro__slide{animation:dolly 12s linear forwards}
+@keyframes dolly{from{transform:scale(1)}to{transform:scale(1.22)}}
+
+/* ضو دافئ + vignette + زليج خفيف */
+.intro__shade{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 60%,rgba(212,175,55,.22),transparent 55%),
+             radial-gradient(ellipse at center,transparent 35%,rgba(10,5,2,.85) 100%),
+             linear-gradient(0deg,rgba(10,5,2,.9),transparent 45%)}
+.intro__glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle at 50% 38%,rgba(255,200,110,.28),transparent 40%);animation:flicker 4s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:.7}45%{opacity:1}60%{opacity:.8}}
+.intro__zellige{position:absolute;inset:0;opacity:.035;pointer-events:none;
+  background:repeating-conic-gradient(from 45deg at 50% 50%,#D4AF37 0 12.5%,transparent 0 25%) 0 0/64px 64px}
+
+/* المحتوى */
+.intro__content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 1.2rem 15vh;gap:.9rem}
+.intro__eyebrow{font-size:.9rem;letter-spacing:.04em;color:#D4AF37;opacity:0;animation:rise 1.2s ease 1s forwards}
+.intro__title{font-family:Amiri,serif;font-weight:700;font-size:clamp(3.6rem,13vw,8rem);line-height:1;color:#D4AF37;text-shadow:0 0 40px rgba(212,175,55,.45),0 4px 20px rgba(0,0,0,.7);opacity:0;animation:rise 1.6s ease 1.6s forwards}
+.intro__tag{font-family:Amiri,serif;font-size:clamp(1.1rem,3.2vw,1.8rem);color:#F5EFE6;max-width:30ch;opacity:0;animation:rise 1.4s ease 2.6s forwards}
+.intro__enter{margin-top:.6rem;padding:.85rem 2.4rem;border-radius:999px;border:2px solid #D4AF37;background:rgba(20,14,10,.55);color:#D4AF37;font:700 1.05rem Cairo,sans-serif;cursor:pointer;backdrop-filter:blur(6px);opacity:0;animation:rise 1.2s ease 3.4s forwards;transition:background .25s,color .25s,transform .25s}
+.intro__enter:hover,.intro__enter:focus-visible{background:#D4AF37;color:#140E0A;transform:translateY(-2px);outline:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.intro__skip{position:absolute;top:max(1rem,env(safe-area-inset-top));inset-inline-start:1.2rem;z-index:2;padding:.4rem 1rem;border-radius:999px;border:1px solid rgba(245,239,230,.4);background:rgba(20,14,10,.5);color:#F5EFE6;font:600 .85rem Cairo,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+.intro__skip:hover,.intro__skip:focus-visible{border-color:#D4AF37;color:#D4AF37;outline:none}
+
+/* شريط التقدم (دخول أوتوماتيكي) */
+.intro__bar{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(245,239,230,.12)}
+.intro__bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a1f,#D4AF37)}
+.intro--run .intro__bar span{animation:bar 11s linear forwards}
+@keyframes bar{to{width:100%}}
+
+@media (prefers-reduced-motion:reduce){
+  .intro--run .intro__slide,.intro__glow{animation:none}
+  .intro__eyebrow,.intro__title,.intro__tag,.intro__enter{animation-duration:.01s;animation-delay:0s}
+  .intro__stage{transition-duration:.01s}
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الجولة الافتراضية — متحفي | Visite virtuelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#D4AF37;--gold2:#E8C766;--bg:#0e0805;--ink:#140E0A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:#F1E7D6;font-family:Cairo,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+  #stage{position:fixed;inset:0}
+  canvas{display:block}
+  button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.15rem;border-radius:999px;border:1.5px solid var(--gold);background:rgba(20,14,10,.66);color:var(--gold2);font-weight:700;font-size:.88rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:.2s;white-space:nowrap}
+  .btn:hover,.btn:focus-visible{background:var(--gold);color:var(--ink);outline:none}
+  .btn--solid{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--ink)}
+  .ui{position:fixed;z-index:5;pointer-events:none}
+  .ui>*{pointer-events:auto}
+
+  /* شريط علوي */
+  .top{inset:0 0 auto 0;display:flex;justify-content:space-between;align-items:flex-start;gap:.8rem;padding:max(.9rem,env(safe-area-inset-top)) 1.1rem 0}
+  .tools{display:flex;flex-direction:column;gap:.5rem;align-items:flex-start}
+  .mm{width:168px;height:168px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:rgba(20,14,10,.7);backdrop-filter:blur(8px);cursor:pointer;display:block}
+
+  /* عنوان القاعة */
+  #roomTitle{position:fixed;z-index:4;inset-inline:0;top:20%;text-align:center;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .7s,transform .7s}
+  #roomTitle.show{opacity:1;transform:none}
+  #roomTitle h2{font-family:Amiri,serif;font-size:clamp(2.2rem,6vw,4rem);color:var(--gold2);text-shadow:0 4px 30px #000,0 0 40px rgba(212,175,55,.35);line-height:1.2}
+  #roomTitle p{letter-spacing:.2em;color:#cdbb9f;font-size:.9rem;text-shadow:0 2px 10px #000}
+
+  /* HUD ديال القطعة */
+  .hud{top:50%;inset-inline-start:max(1rem,3vw);width:min(370px,calc(100vw - 2rem));transform:translate(-30px,-50%);opacity:0;pointer-events:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1);padding:1.4rem 1.5rem;border-radius:18px;background:rgba(20,14,10,.76);border:1px solid rgba(212,175,55,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(212,175,55,.06)}
+  [dir=rtl] .hud{transform:translate(30px,-50%)}
+  .hud.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+  .hud::before{content:"";position:absolute;top:0;inset-inline:1.5rem;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .hud__kicker{font-size:.7rem;letter-spacing:.22em;color:var(--gold)}
+  .hud h1{font-family:Amiri,serif;font-size:1.8rem;line-height:1.3;color:var(--gold2);margin:.2rem 0 .7rem}
+  .hud dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;font-size:.85rem;margin-bottom:.8rem;padding-bottom:.8rem;border-bottom:1px solid rgba(212,175,55,.25)}
+  .hud dt{color:#b5a38a}
+  .hud p{font-size:.92rem;line-height:1.85;margin-bottom:1rem;max-height:22vh;overflow:auto;-webkit-user-select:text;user-select:text}
+  .hud__row{display:flex;gap:.5rem;flex-wrap:wrap}
+
+  .hintbar{inset:auto 0 0 0;text-align:center;padding:0 1rem max(1rem,env(safe-area-inset-bottom));pointer-events:none}
+  #hint{display:inline-block;font-size:.8rem;color:#cdbb9f;background:rgba(20,14,10,.55);padding:.3rem 1rem;border-radius:999px;transition:opacity .4s}
+
+  /* joystick (موبايل) */
+  #joy{display:none;position:fixed;z-index:6;left:max(18px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:rgba(20,14,10,.45);border:2px solid rgba(212,175,55,.55);touch-action:none}
+  #joyKnob{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 4px 14px rgba(0,0,0,.5);pointer-events:none}
+
+  /* loading + fallback */
+  #loading{position:fixed;inset:0;z-index:9;display:grid;place-items:center;text-align:center;background:var(--bg);transition:opacity .8s}
+  #loading.off{opacity:0;pointer-events:none}
+  #loading b{display:block;font-family:Amiri,serif;font-size:2.8rem;color:var(--gold2);margin-bottom:.4rem}
+  .barwrap{display:block;width:min(260px,70vw);height:4px;margin:1rem auto 0;background:rgba(212,175,55,.2);border-radius:2px;overflow:hidden}
+  #bar{display:block;height:100%;width:6%;background:linear-gradient(90deg,#8a6a1f,var(--gold2));transition:width .3s}
+  #fallback{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:2rem;text-align:center;background:var(--bg)}
+  #fallback img{max-height:55vh;max-width:92%;border-radius:14px;box-shadow:0 20px 50px #000}
+
+
+  #guideTag,#glbState{position:fixed;z-index:4;transform:translate(-50%,-100%);padding:.3rem .8rem;border-radius:10px;background:#0b241bee;border:1px solid #c9a24d;font-size:.8rem;pointer-events:none;white-space:nowrap}
+  #glbState{left:50%;top:6rem}
+  #roomSel option{background:#0b241b;color:#f1e7d6}
+  .hud{max-height:78vh;overflow:auto}
+  @media(max-width:640px){
+    .hud{max-height:56vh}
+    .mm{width:112px;height:112px}
+    .hud{top:auto;bottom:9.5rem;inset-inline:.8rem;width:auto;transform:translateY(30px)}
+    [dir=rtl] .hud{transform:translateY(30px)}
+    .hud.on{transform:none}
+    .hud p{max-height:13vh}
+    .hud h1{font-size:1.5rem}
+    #hint{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loading"><div><b>متحفي</b><span data-i18n="loading">جاري تحضير القاعات…</span><i class="barwrap"><i id="bar"></i></i></div></div>
+<div id="stage" aria-label="جولة افتراضية ثلاثية الأبعاد / Visite virtuelle 3D"></div>
+
+<div class="ui top">
+  <div class="tools">
+    <a class="btn" href="index.html" data-i18n="back">→ رجوع</a>
+    <button class="btn" id="langBtn" type="button" aria-label="AR / FR">FR</button>
+    <button class="btn" id="lockBtn" type="button"></button>
+    <select class="btn" id="roomSel" aria-label="القاعات / Salles"></select>
+  </div>
+  <canvas class="mm" id="minimap" role="img"></canvas>
+</div>
+
+<div id="roomTitle" aria-live="polite"><h2 id="rtName"></h2><p id="rtSub"></p></div>
+
+<aside class="ui hud" id="hud" aria-live="polite">
+  <div class="hud__kicker" data-i18n="kicker">قطعة من المتحف</div>
+  <h1 id="hTitle"></h1>
+  <dl><dt data-i18n="era">الفترة</dt><dd id="hEra"></dd><dt data-i18n="origin">الأصل</dt><dd id="hOrigin"></dd><dt data-i18n="region">الجهة</dt><dd id="hRegion"></dd><dt id="kMat"></dt><dd id="hMat"></dd><dt id="kInv"></dt><dd id="hInv"></dd></dl>
+  <p id="hStory"></p>
+  <div class="hud__row">
+    <a class="btn btn--solid" id="hLink" href="index.html" data-i18n="story">اكتشف القصة</a>
+    <button class="btn" id="hFav" type="button"></button>
+    <button class="btn" id="hPrev" type="button"></button><button class="btn" id="hNext" type="button"></button><a class="btn" id="h3d">360°</a>
+    <button class="btn" id="hClose" type="button" data-i18n="close">رجوع</button>
+  </div>
+</aside>
+
+<div id="guideTag" hidden></div><div id="glbState" role="status" hidden></div>
+<div class="ui hintbar"><span id="hint"></span></div>
+<div id="joy" aria-label="joystick"><div id="joyKnob"></div></div>
+
+<div id="fallback">
+  <img src="assets/corridor.jpg" alt="Musée">
+  <p>جهازك ما كيدعمش العرض ثلاثي الأبعاد.<br>Votre appareil ne supporte pas la 3D.</p>
+  <a class="btn btn--solid" href="index.html">← Mathafi</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="js/models.js"></script>
+<script src="js/models-inline.js"></script>
+<script src="js/data.js"></script>
+<script src="js/assets-inline.js"></script>
+<script src="js/museum3d.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>
