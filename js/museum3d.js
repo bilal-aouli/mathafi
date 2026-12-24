@@ -31,10 +31,10 @@
   let lang = store.get('lang', 'ar') === 'fr' ? 'fr' : 'ar';
   const I18N = {
     ar: { back: '→ رجوع', loading: 'جاري تحضير القاعات…', court: 'الفناء', my: 'متحفي', pieces: 'قطعة', story: 'اكتشف القصة', close: 'رجوع', favAdd: '♡ أضف للمفضلة', favRm: '♥ فـ المفضلة',
-          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · صبع واحد للتدوير · المس قطعة أو باب',
+          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد للتدوير · المس قطعة أو باب',
           lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا' },
     fr: { back: '← Retour', loading: 'Préparation des salles…', court: 'Cour', my: 'Mon musée', pieces: 'pièces', story: 'Voir l’histoire', close: 'Retour', favAdd: '♡ Ajouter aux favoris', favRm: '♥ Dans mes favoris',
-          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · un doigt pour tourner · toucher une pièce ou une porte',
+          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · glisser à un doigt pour tourner · toucher une pièce ou une porte',
           lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer' }
   };
   const tr = k => I18N[lang][k] || k;
@@ -202,17 +202,17 @@
   const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, .1, 90);
   camera.rotation.order = 'YXZ';
   const renderer = new THREE.WebGLRenderer({ antialias: !weak, stencil: false, powerPreference: 'high-performance' });
-  let pixelRatio = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.75);
+  let pixelRatio = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5);   // خفيف: سقف 1.5 desktop / 1.25 لمس
   renderer.setPixelRatio(pixelRatio);      // mobile: pixel ratio réduit, pas d'ombres temps réel
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .92;
-  renderer.shadowMap.enabled = !weak; renderer.shadowMap.type = THREE.PCFSoftShadowMap;   // ظلال حقيقية فـ الفناء (desktop فقط)
+  renderer.shadowMap.enabled = !weak; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;   // ظلال ثابتة: كتترسم مرة، ماشي كل frame (freeze)   // ظلال حقيقية فـ الفناء (desktop فقط)
   $('stage').appendChild(renderer.domElement);
   scene.add(camera);
-  scene.add(new THREE.AmbientLight(0xffe4c2, .16));
-  scene.add(new THREE.HemisphereLight(0xffe7c8, 0x2a1d12, .24));
+  const ambLight = new THREE.AmbientLight(0xffe4c2, .16); scene.add(ambLight);
+  const hemiLight = new THREE.HemisphereLight(0xffe7c8, 0x2a1d12, .24); scene.add(hemiLight);
 
   /* ── جدران فوتوغرافية: بانوراما 360° كتنحط على الحيوط بإسقاط حقيقي ── */
   const PANOS = {
@@ -2862,15 +2862,17 @@
     state.room = r; active = new Set([r].concat(r.nbrs)); const now = performance.now();
     const geoR = !!GEO_ROOMS[r.key];
     renderer.toneMappingExposure = geoR ? Math.max(.88, (GEOSPEC[r.key] && GEOSPEC[r.key].expo) || .88) : .95;
-    scene.traverse(o => { if (o.isAmbientLight) o.intensity = geoR ? .14 : .18; else if (o.isHemisphereLight) o.intensity = geoR ? .20 : .26; });
-    if (r.key !== 'court') renderer.shadowMap.autoUpdate = true;
+    ambLight.intensity = geoR ? .14 : .18; hemiLight.intensity = geoR ? .20 : .26;
+    renderer.shadowMap.needsUpdate = true;   // تحديث ظلال مرة عند تبديل القاعة فقط
     rooms.forEach(x => { const on = active.has(x); x.group.visible = on || x === court; if (on) x.lastActive = now; });
     loadRoom(r); r.nbrs.forEach((n, i) => (initial ? loadRoom(n) : setTimeout(() => active.has(n) && loadRoom(n), 350 * (i + 1))));
     assignLights(); showRoomTitle(r); SFX.roomTone(r.key);
   }
   function showRoomTitle(r) {
     const el = $('roomTitle'); $('rtName').textContent = nameOf(r.key); $('rtSub').textContent = r === court ? '' : (((r.arts && r.arts.length) || r.items.length) + ' ' + tr('pieces'));
-    el.classList.add('show'); clearTimeout(titleTimer); titleTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    el.classList.add('show'); clearTimeout(titleTimer);
+    const hide = () => el.classList.remove('show');
+    titleTimer = setTimeout(hide, 2200); setTimeout(hide, 4000);   // fallback: العنوان عمرو ما يبقى عالق فوق الشاشة
   }
   function updateRoom() {
     /* التبديل عند العتبة: ملي الشخصية كتوصل لباب، القاعة الجديدة كتولّي هي
@@ -2878,7 +2880,7 @@
     let here = roomAt(state.x, state.z, 0);
     if (!here || here === court) { const near = rooms.find(r => r !== court && r.inside(state.x, state.z, -.45)); if (near) here = near; }
     if (here && here !== state.room) onEnterRoom(here);
-    if (frameN % 15 === 0) assignLights();
+    if (frameN % 30 === 0) assignLights();
     if (frameN % 120 === 0) { const now = performance.now(); rooms.forEach(r => { if (!active.has(r) && r.state === 'loaded' && now - r.lastActive > 12000) unloadRoom(r); }); }
   }
 
@@ -3000,47 +3002,111 @@
     addEventListener('keyup', e => { input.keys[e.key.toLowerCase()] = false; });
     addEventListener('blur', () => { input.keys = {}; });
 
-    /* تدوير بصبع واحد: سحب فـ أي بلاصة فـ العرض كيدوّر الكاميرا/الشخصية.
-       عصا المشي (إبهام آخر) كتخدم فنفس الوقت بلا تعارض. صبعين = pinch
-       اختياري لمسافة منظور ثالث، عمرو ما كان ضروري. */
+    /* تدوير بصبع واحد — iOS-safe:
+       المشكل القديم: المستمعات كانوا غير على canvas، فالصبع اللي كيبدا فوق
+       marker/HUD ما كيوصلش للcanvas (وكيبان خدام غير بصبعين). دابا:
+       Touch Events صريحة على document بـ identifier لكل صبع، preventDefault
+       بـ passive:false، والتدوير كيبدا من أول حركة. Pointer Events بقاو
+       للفأرة/القلم فقط باش ما يتضاعفش التدوير فـ iOS (كيطلق بجوج). */
     let hoverT = 0;
     const ptrs = new Map(); let pinchD = 0;
     el.style.touchAction = 'none';
-    el.addEventListener('pointerdown', e => {
-      try { el.setPointerCapture(e.pointerId); } catch (err) {}
-      dragVel.yaw = 0; dragVel.pitch = 0; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), smx: 0, smy: 0 });
+    const touchSens = () => Math.max(.0075, Math.min(.011, 6.2832 / (1.6 * Math.max(320, innerWidth)))); // 360° ≈ 1.6 عرض شاشة
+    const dragStart = (id, x, y) => {
+      dragVel.yaw = 0; dragVel.pitch = 0;
+      ptrs.set(id, { x, y, sx: x, sy: y, t: performance.now(), smx: 0, smy: 0, vyaw: 0, vpitch: 0 });
       if (ptrs.size === 2) { const a = [...ptrs.values()]; pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
-    });
-    el.addEventListener('pointermove', e => {
-      if (input.locked) return;
-      const d = ptrs.get(e.pointerId);
-      if (d) {
-        const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY;
-        if (ptrs.size === 2) {                                   // pinch: مسافة الكاميرا فقط
-          const a = [...ptrs.values()], nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
-          if (pinchD > 0 && nd > 0) thirdDist = Math.max(2.0, Math.min(5.2, thirdDist * pinchD / nd));
-          pinchD = nd; return;
-        }
-        d.smx = d.smx * .35 + dx * .65; d.smy = d.smy * .35 + dy * .65;   // تنعيم بلا jitter
-        if (state.inspect) state.inspect.spin += d.smx * .012;
-        else {
-          const sens = e.pointerType === 'touch' ? .0062 : .0050;   // سحبة وحدة ≈ دورة كبيرة، 360° بسحبتين
-          state.yaw -= d.smx * sens;
-          state.pitch = Math.max(-.85, Math.min(.85, state.pitch - d.smy * sens * .72));
-          d.vyaw = -d.smx * sens * 9; d.vpitch = -d.smy * sens * 7;   // inertia كتطلق غير عند الإفلات
-          if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 8) cancelPath();
-        }
-      } else if (e.pointerType === 'mouse' && performance.now() - hoverT > 90) { hoverT = performance.now(); el.style.cursor = pickAt(e.clientX, e.clientY) ? 'pointer' : 'grab'; }
-    });
-    const up = e => {
-      const d = ptrs.get(e.pointerId); if (!d) return;
+    };
+    const dragMove = (id, x, y, sens) => {
+      const d = ptrs.get(id); if (!d) return;
+      const dx = x - d.x, dy = y - d.y; d.x = x; d.y = y;
+      if (ptrs.size === 2) {                                   // pinch: مسافة الكاميرا فقط، عمرو ضروري
+        const a = [...ptrs.values()], nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+        if (pinchD > 0 && nd > 0) thirdDist = Math.max(2.0, Math.min(5.2, thirdDist * pinchD / nd));
+        pinchD = nd; return;
+      }
+      if (ptrs.size !== 1) return;
+      d.smx = d.smx * .3 + dx * .7; d.smy = d.smy * .3 + dy * .7;   // تنعيم خفيف، استجابة فورية
+      if (state.inspect) state.inspect.spin += d.smx * .012;
+      else {
+        state.yaw -= d.smx * sens;
+        state.pitch = Math.max(-.85, Math.min(.85, state.pitch - d.smy * sens * .72));
+        d.vyaw = -d.smx * sens * 9; d.vpitch = -d.smy * sens * 7;   // inertia كتطلق غير عند الإفلات
+        if (Math.hypot(x - d.sx, y - d.sy) > 3) cancelPath();
+      }
+    };
+    const dragEnd = (id, x, y) => {
+      const d = ptrs.get(id); if (!d) return null;
       const single = ptrs.size === 1;
       if (single && d.vyaw) { dragVel.yaw = d.vyaw; dragVel.pitch = d.vpitch || 0; }
-      ptrs.delete(e.pointerId); if (ptrs.size < 2) pinchD = 0;
-      const moved = Math.hypot(e.clientX - d.sx, e.clientY - d.sy), dt = performance.now() - d.t;
-      if (single && moved < 8 && dt < 600) activate(pickAt(e.clientX, e.clientY));
+      ptrs.delete(id); pinchD = 0;
+      // إلا بقى صبع من pinch: نصفّرو موضعو باش يكمل التدوير بلا قفزة
+      ptrs.forEach(o => { o.smx = 0; o.smy = 0; o.vyaw = 0; o.vpitch = 0; });
+      return { single, moved: Math.hypot(x - d.sx, y - d.sy), dt: performance.now() - d.t };
     };
-    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    /* فأرة/قلم: Pointer Events على النافذة (السحب من أي بلاصة) */
+    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#joy,#minimap,.mm-music,.mm-credits');
+    let suppressClickUntil = 0;
+    addEventListener('click', e => { if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch') return;                  // اللمس كيتعامل بـ Touch Events تحت
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      dragStart(e.pointerId, e.clientX, e.clientY);
+    });
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || input.locked) return;
+      if (ptrs.has(e.pointerId)) dragMove(e.pointerId, e.clientX, e.clientY, .0050);
+      else if (e.pointerType === 'mouse' && e.target === el && performance.now() - hoverT > 90) { hoverT = performance.now(); el.style.cursor = pickAt(e.clientX, e.clientY) ? 'pointer' : 'grab'; }
+    });
+    const pup = e => {
+      if (e.pointerType === 'touch') return;
+      const r = dragEnd(e.pointerId, e.clientX, e.clientY); if (!r) return;
+      if (r.moved > 8) suppressClickUntil = performance.now() + 350;
+      if (r.single && r.moved < 8 && r.dt < 600) activate(pickAt(e.clientX, e.clientY));
+    };
+    addEventListener('pointerup', pup); addEventListener('pointercancel', pup);
+
+    /* لمس: Touch Events صريحة (iOS Safari / in-app browser) */
+    let lastTap = { t: 0, x: 0, y: 0 };
+    const touchTargets = new Map();                            // identifier -> عنصر البداية (زر/رابط/marker)
+    document.addEventListener('touchstart', e => {
+      for (const t of e.changedTouches) {
+        if (isUI(t.target)) continue;                          // joystick/panel/HUD عندهم معالجتهم
+        touchTargets.set(t.identifier, t.target);
+        dragStart('t' + t.identifier, t.clientX, t.clientY);
+      }
+      if (touchTargets.size) e.preventDefault();               // لا scroll لا zoom لا double-tap-zoom
+    }, { passive: false });
+    document.addEventListener('touchmove', e => {
+      let ours = false;
+      for (const t of e.changedTouches) if (ptrs.has('t' + t.identifier)) { ours = true; dragMove('t' + t.identifier, t.clientX, t.clientY, touchSens()); }
+      if (ours) e.preventDefault();
+    }, { passive: false });
+    const tend = e => {
+      let ours = false;
+      for (const t of e.changedTouches) {
+        const id = 't' + t.identifier; if (!ptrs.has(id)) continue;
+        ours = true;
+        const target = touchTargets.get(t.identifier); touchTargets.delete(t.identifier);
+        const r = dragEnd(id, t.clientX, t.clientY);
+        if (e.type === 'touchcancel' || !r) continue;
+        if (r.moved > 8) suppressClickUntil = performance.now() + 350;
+        if (r.single && r.moved < 8) {                                   // tap: بلا حد زمني صارم (jank كيأخر touchend)
+          const btn = target && target.closest ? target.closest('button,a') : null;
+          if (btn) btn.click();                                          // tap على زر/رابط/marker (touchstart preventDefault كيمنع click الطبيعي)
+          else if (r.dt < 1500) {
+            const now = performance.now();
+            if (now - lastTap.t < 350 && Math.hypot(t.clientX - lastTap.x, t.clientY - lastTap.y) < 40) { lastTap.t = 0; recenterCam(); continue; }
+            lastTap = { t: now, x: t.clientX, y: t.clientY };
+            activate(pickAt(t.clientX, t.clientY));                      // tap على قطعة/باب فـ العرض
+          }
+        }
+      }
+      if (ours) e.preventDefault();                            // يمنع click المزدوج وzoom
+    };
+    document.addEventListener('touchend', tend, { passive: false });
+    document.addEventListener('touchcancel', tend, { passive: false });
+    document.addEventListener('gesturestart', e => e.preventDefault());   // iOS pinch-zoom ديال الصفحة
     addEventListener('mousemove', e => { if (input.locked && !state.inspect) { state.yaw -= e.movementX * .0022; state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - e.movementY * .002)); } });
 
     /* pointer lock (اختياري) */
@@ -3055,10 +3121,16 @@
     const joy = $('joy'), knob = $('joyKnob'); let jid = null;
     if (touch) joy.style.display = 'block';
     const jm = e => { const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2 - 14; let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; input.jx = dx / R; input.jy = -dy / R; if (l > 6) cancelPath(); };
-    joy.addEventListener('pointerdown', e => { jid = e.pointerId; try { joy.setPointerCapture(jid); } catch (err) {} jm(e); });
-    joy.addEventListener('pointermove', e => { if (e.pointerId === jid) jm(e); });
+    joy.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; jid = e.pointerId; try { joy.setPointerCapture(jid); } catch (err) {} jm(e); });
+    joy.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && e.pointerId === jid) jm(e); });
     const jend = e => { if (e.pointerId !== jid) return; jid = null; input.jx = input.jy = 0; knob.style.transform = ''; };
     joy.addEventListener('pointerup', jend); joy.addEventListener('pointercancel', jend);
+    /* joystick باللمس الصريح: إبهام المشي مستقل تماماً على صبع التدوير */
+    let jtid = null;
+    joy.addEventListener('touchstart', e => { const t = e.changedTouches[0]; jtid = t.identifier; jm(t); e.preventDefault(); e.stopPropagation(); }, { passive: false });
+    document.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === jtid) { jm(t); e.preventDefault(); } }, { passive: false });
+    const jtend = e => { for (const t of e.changedTouches) if (t.identifier === jtid) { jtid = null; input.jx = input.jy = 0; knob.style.transform = ''; } };
+    document.addEventListener('touchend', jtend); document.addEventListener('touchcancel', jtend);
   }
   function stepInput(dt) {
     if (!state.inspect && (Math.abs(dragVel.yaw) > .01 || Math.abs(dragVel.pitch) > .01)) {   // inertia التدوير
@@ -3685,12 +3757,12 @@
   function adaptQuality(rawDt) {
     if (rawDt <= 0 || rawDt > .25) return;
     fpsAcc += rawDt; fpsN++;
-    if (fpsN < 90) return;
+    if (fpsN < 45) return;
     const avg = fpsAcc / fpsN; fpsAcc = 0; fpsN = 0;
-    if (avg > .022 && pixelRatio > 1) {           // أقل من ~45fps
+    if (avg > .020 && pixelRatio > 1) {           // أقل من ~50fps: نقص الجودة بكري قبل ما يعلق
       pixelRatio = Math.max(1, pixelRatio - .25);
       renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight);
-    } else if (avg > .034 && renderer.shadowMap.enabled) {
+    } else if (avg > .030 && renderer.shadowMap.enabled) {
       renderer.shadowMap.enabled = false;
       scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); });
     }
@@ -3708,6 +3780,7 @@
   }
   function frame() {
     requestAnimationFrame(frame);
+    if (document.hidden) { clock.getDelta(); return; }   // tab مخفي: بلا رسم بلا استهلاك
     const rawDt = clock.getDelta();
     adaptQuality(rawDt);
     const dt = Math.min(rawDt, .05), t = clock.elapsedTime; frameN++;
@@ -3721,17 +3794,18 @@
          المطلوبة وكنوقفو قبل أول حيط/أثاث — الكاميرا عمرها ما تدخل
          وسط حيط. وكنفضّلو تبقى فـ نفس قاعة الشخصية (ما تبقاش فـ الفناء
          كتشوف من الباب ملي الشخصية دخلت). */
-      if (camCache && Math.abs(wrapPi(state.yaw - camCache.yaw)) < .03 && Math.abs(state.pitch - camCache.pitch) < .03 &&
-          Math.hypot(state.x - camCache.px, state.z - camCache.pz) < .18 && camCache.dist === thirdDist) {
+      if (camCache && Math.abs(wrapPi(state.yaw - camCache.yaw)) < .05 && Math.abs(state.pitch - camCache.pitch) < .05 &&
+          Math.hypot(state.x - camCache.px, state.z - camCache.pz) < .30 && camCache.dist === thirdDist) {
         T = camCache.T;
       } else {
       const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw);
       const rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
       const pRoom = state.room;
-      const segClearCam = (cx2, cz2) => { for (let i = 1; i <= 14; i++) { const t = i / 14; if (t > .18 && !camClear(state.x + (cx2 - state.x) * t, state.z + (cz2 - state.z) * t)) return false; } return true; };
+      const segClearCam = (cx2, cz2) => { for (let i = 1; i <= 8; i++) { const t = i / 8; if (t > .18 && !camClear(state.x + (cx2 - state.x) * t, state.z + (cz2 - state.z) * t)) return false; } return true; };
       let best = null;
-      [thirdDist, 2.9, 2.5, 2.1, 1.8, 1.5, 1.25].forEach(dist => {
-        [0, .32, -.32, .62, -.62, .95, -.95, 1.35, -1.35, 1.8, -1.8, 2.4, -2.4].forEach(off => {
+      [thirdDist, 2.7, 2.2, 1.8, 1.45, 1.25].forEach(dist => {
+        [0, .35, -.35, .7, -.7, 1.15, -1.15, 1.8, -1.8, 2.4, -2.4].forEach(off => {
+          if (best && best.score < .06) return;   // لقينا بلاصة ممتازة: بلا ما نكملو البحث
           const ca = Math.cos(off), sa = Math.sin(off);
           const dxn = bx * ca + rx * sa, dzn = bz * ca + rz * sa;
           const cx2 = state.x + dxn * dist + rx * .22, cz2 = state.z + dzn * dist + rz * .22;
@@ -3776,7 +3850,7 @@
       }
     }
     camera.position.set(cam.x, cam.y, cam.z); camera.rotation.set(cam.pitch, cam.yaw, 0);
-    if (frameN % 2 === 0) updateMarks();
+    if (frameN % 3 === 0) updateMarks();
     const curRoom = state.inspect ? state.inspect.room : state.room;
     if (frameN % 8 === 0 || frameN < 3) cullRooms(curRoom);
     panoWalls.forEach(o => { o.visible = o.userData.room === curRoom; });
@@ -3802,10 +3876,25 @@
     }
     M.listener = { x: cam.x, z: cam.z, room: state.room && state.room.key, inspect: !!state.inspect };   // موسيقى: القاعة الحالية + هل كيتأمل قطعة
     renderer.render(scene, camera);
-    if (frameN % 6 === 0) drawMinimap();
+    if (frameN % 10 === 0) drawMinimap();
   }
 
-  addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); buildMinimap(); });
+  /* Portrait + landscape بجوج خدامين: لا orientation lock لا force-landscape.
+     FOV كيتوسع فـ portrait باش الشخصية والقاعة يبانو ماشي مقصوصين،
+     والتدوير ديال الهاتف كيعاود القياس بلا reload (iOS كيبدل innerHeight
+     على مراحل، فكنعاودو fit بعد شوية). */
+  function fitCamera() {
+    const w = innerWidth, h = innerHeight; if (!w || !h) return;
+    camera.aspect = w / h;
+    camera.fov = camera.aspect < .7 ? 80 : camera.aspect < 1 ? 72 : 65;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(pixelRatio); renderer.setSize(w, h);
+    buildMinimap();
+  }
+  fitCamera();
+  addEventListener('resize', fitCamera);
+  addEventListener('orientationchange', () => { fitCamera(); setTimeout(fitCamera, 120); setTimeout(fitCamera, 450); });
+  if (window.visualViewport) visualViewport.addEventListener('resize', fitCamera);
   function disposeAll() {                                           // تنظيف الذاكرة
     scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { ['map', 'bumpMap', 'emissiveMap'].forEach(k => m[k] && m[k].dispose()); m.dispose(); }); });
     Object.keys(texCache).forEach(k => texCache[k].tex && texCache[k].tex.dispose()); renderer.dispose();
@@ -3832,7 +3921,7 @@
       const v = viewFor(target); let sx = v.pos.x, sz = v.pos.z; if (!walkable(sx, sz)) { sx = target.room.arrival.x; sz = target.room.arrival.z; }
       state.x = sx; state.z = sz; state.yaw = v.yaw; state.pitch = 0; cam.x = sx; cam.z = sz; cam.yaw = v.yaw; onEnterRoom(target.room, true); openInspect(target, true);
     } else { state.x = court.start.x; state.z = court.start.z; state.yaw = court.start.yaw; cam.x = state.x; cam.z = state.z; }
-    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt };   // لأدوات الاختبار فقط
+    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt };   // لأدوات الاختبار فقط
     frame(); if (!requested) setTimeout(finishLoading, 700); setTimeout(finishLoading, 7000);
   }
   const fontsReady = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('bold 90px Amiri'), document.fonts.load('bold 60px Cairo')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
