@@ -32,10 +32,10 @@
   const I18N = {
     ar: { back: '→ رجوع', loading: 'جاري تحضير القاعات…', court: 'الفناء', my: 'متحفي', pieces: 'قطعة', story: 'اكتشف القصة', close: 'رجوع', favAdd: '♡ أضف للمفضلة', favRm: '♥ فـ المفضلة',
           era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · صبع واحد للتدوير · المس قطعة أو باب',
-          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول' },
+          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا' },
     fr: { back: '← Retour', loading: 'Préparation des salles…', court: 'Cour', my: 'Mon musée', pieces: 'pièces', story: 'Voir l’histoire', close: 'Retour', favAdd: '♡ Ajouter aux favoris', favRm: '♥ Dans mes favoris',
           era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · un doigt pour tourner · toucher une pièce ou une porte',
-          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne' }
+          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer' }
   };
   const tr = k => I18N[lang][k] || k;
   const FIELD = { title: 'title', story: 'story', origin: 'origin', era: 'eraLabel', region: 'region' };
@@ -2441,7 +2441,7 @@
       eg.traverse(o => { if (!o.isMesh || o.material.transparent || o.isSprite) return; const t = o.geometry.type; if (t !== 'PlaneGeometry' && t !== 'ShapeGeometry') o.castShadow = true; });
       renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;   // ظل ثابت: كيترسم مرة وحدة
     }
-    room.state = 'loaded'; room.start = { x: 0, z: 6.6, yaw: 0 };
+    room.state = 'loaded'; room.start = { x: 0, z: 5.5, yaw: 0 };
     return room;
   }
   function bench(room, x, z, rot, parent) {          // bench (خشب + وسادة)
@@ -2755,13 +2755,17 @@
   }
 
   /* ───────── 13. Navigation: collision, graphe de portes, auto-walk ───────── */
-  const state = { x: 0, z: 6.6, yaw: 0, pitch: 0, room: null, path: null, onArrive: null, inspect: null, ret: null, view: null };
+  const state = { x: 0, z: 5.5, yaw: 0, pitch: 0, room: null, path: null, onArrive: null, inspect: null, ret: null, view: null };
   const vel = { x: 0, z: 0 };
   /* منظور الكاميرا: ثالث (كتشوف شخصيتك) / أول. الافتراضي: ثالث فـ الجولة
      المشتركة (رابط دعوة أو إنشاء/انضمام)، أول بوحدك؛ اختيار الزائر كيتحفظ. */
   let thirdDist = 3.3;   // مسافة كاميرا منظور ثالث (pinch اختياري)
-  let viewChosen = ['third', 'first'].indexOf(store.get('view', '')) >= 0;
-  let viewMode = viewChosen ? store.get('view') : (/[?&]room=/.test(location.search) ? 'third' : 'first');
+  /* Bilal: الشخصية خاصها تبان والكاميرا تمشي معاها — الافتراضي دائماً
+     منظور ثالث (كنتجاهلو اختيار أول قديم محفوظ)، والتبديل اليدوي كيتحفظ. */
+  let viewChosen = ['third', 'first'].indexOf(store.get('view2', '')) >= 0;
+  let viewMode = viewChosen ? store.get('view2') : 'third';
+  let dragVel = { yaw: 0, pitch: 0 };   // inertia ديال تدوير صبع واحد
+  let camCache = null;   // هدف الكاميرا المحسوب (تصادم) — كيتعاود غير ملي كيتبدل الموضع/الاتجاه
   function paintViewBtn() {
     const b = $('viewBtn'); if (!b) return;
     b.textContent = tr(viewMode === 'third' ? 'viewFirst' : 'viewThird');
@@ -2769,7 +2773,7 @@
   }
   function setView(m, remember) {
     viewMode = m === 'third' ? 'third' : 'first';
-    if (remember !== false) { viewChosen = true; store.set('view', viewMode); }
+    if (remember !== false) { viewChosen = true; store.set('view2', viewMode); }
     paintViewBtn();
     if (typeof shared !== 'undefined' && shared) shared.refreshOwn();
   }
@@ -2782,12 +2786,17 @@
     for (let i = 0; i < passes.length; i++) { const p = passes[i], dx = x - p.x, dz = z - p.z; if (Math.abs(dx * p.n.z - dz * p.n.x) < DW / 2 - .45 && Math.abs(dx * p.n.x + dz * p.n.z) < .7) return true; }
     return false;
   }
+  function roomAt(x, z, margin) { for (let i = 0; i < rooms.length; i++) if (rooms[i].inside(x, z, margin || 0)) return rooms[i]; return null; }
+  function inPass(x, z) { for (let i = 0; i < passes.length; i++) { const p = passes[i], dx = x - p.x, dz = z - p.z; if (Math.abs(dx * p.n.z - dz * p.n.x) < DW / 2 - .45 && Math.abs(dx * p.n.x + dz * p.n.z) < .55) return true; } return false; }
+  /* نقطة كاميرا صالحة: داخل قاعة بهامش من الحيوط أو فـ ممر باب، وبعيدة على الأثاث.
+     هادي هي الضمانة أن الكاميرا عمرها ما تدخل وسط حيط. */
+  function camClear(x, z) { return inPass(x, z) || !!roomAt(x, z, .32); }   // الكاميرا فوق الأثاث (2m+)؛ الحيط هو العائق الحقيقي
   function tryMove(dx, dz) {
     const nx = state.x + dx, nz = state.z + dz;
     if (walkable(nx, nz)) { state.x = nx; state.z = nz; } else if (walkable(nx, state.z)) state.x = nx; else if (walkable(state.x, nz)) state.z = nz;   // glissement
   }
   function arrivalFor(room) {
-    if (room === court) return { x: 0, z: 6.6 };
+    if (room === court) return { x: 0, z: 5.5 };
     const d = room.doors[0]; for (let r = 3.4; r >= 1.2; r -= .4) { const x = d.x + d.n.x * r, z = d.z + d.n.z * r; if (walkable(x, z)) return { x, z }; }
     return { x: room.center.x, z: room.center.z };
   }
@@ -2852,8 +2861,8 @@
     $('roomSel').value = r.key;
     state.room = r; active = new Set([r].concat(r.nbrs)); const now = performance.now();
     const geoR = !!GEO_ROOMS[r.key];
-    renderer.toneMappingExposure = geoR ? ((GEOSPEC[geoR.key] && GEOSPEC[geoR.key].expo) || .70) : .92;
-    scene.traverse(o => { if (o.isAmbientLight) o.intensity = geoR ? .05 : .16; else if (o.isHemisphereLight) o.intensity = geoR ? .07 : .24; });
+    renderer.toneMappingExposure = geoR ? Math.max(.88, (GEOSPEC[r.key] && GEOSPEC[r.key].expo) || .88) : .95;
+    scene.traverse(o => { if (o.isAmbientLight) o.intensity = geoR ? .14 : .18; else if (o.isHemisphereLight) o.intensity = geoR ? .20 : .26; });
     if (r.key !== 'court') renderer.shadowMap.autoUpdate = true;
     rooms.forEach(x => { const on = active.has(x); x.group.visible = on || x === court; if (on) x.lastActive = now; });
     loadRoom(r); r.nbrs.forEach((n, i) => (initial ? loadRoom(n) : setTimeout(() => active.has(n) && loadRoom(n), 350 * (i + 1))));
@@ -2864,7 +2873,11 @@
     el.classList.add('show'); clearTimeout(titleTimer); titleTimer = setTimeout(() => el.classList.remove('show'), 2600);
   }
   function updateRoom() {
-    for (let i = 0; i < rooms.length; i++) if (rooms[i].inside(state.x, state.z, 0)) { if (rooms[i] !== state.room) onEnterRoom(rooms[i]); break; }
+    /* التبديل عند العتبة: ملي الشخصية كتوصل لباب، القاعة الجديدة كتولّي هي
+       الحالية قبل ما تدخل بعمق — باش تبان واضحة والكاميرا تدخل معاها. */
+    let here = roomAt(state.x, state.z, 0);
+    if (!here || here === court) { const near = rooms.find(r => r !== court && r.inside(state.x, state.z, -.45)); if (near) here = near; }
+    if (here && here !== state.room) onEnterRoom(here);
     if (frameN % 15 === 0) assignLights();
     if (frameN % 120 === 0) { const now = performance.now(); rooms.forEach(r => { if (!active.has(r) && r.state === 'loaded' && now - r.lastActive > 12000) unloadRoom(r); }); }
   }
@@ -2967,6 +2980,16 @@
     if (p.type === 'door') return goToRoom(byKey[p.to]);
     if (p.type === 'add') location.href = 'index.html?create=1';
   }
+  /* رجّع الكاميرا ورا الشخصية فوراً (زر ◎ / double-tap) — مخرج أمان إلا علقات */
+  function recenterCam() {
+    closeInspect(); state.path = null; dragVel.yaw = 0; dragVel.pitch = 0;
+    if (viewMode !== 'third') setView('third');
+    state.pitch = 0;
+    const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw);
+    let d = thirdDist;
+    while (d > 1.2 && !camClear(state.x + bx * d, state.z + bz * d)) d -= .2;
+    cam.x = state.x + bx * d; cam.z = state.z + bz * d; cam.y = 2.45; cam.yaw = state.yaw; cam.pitch = -.24;
+  }
   function setupControls() {
     const el = renderer.domElement, cancelPath = () => { state.path = null; };
     addEventListener('keydown', e => {
@@ -2985,7 +3008,7 @@
     el.style.touchAction = 'none';
     el.addEventListener('pointerdown', e => {
       try { el.setPointerCapture(e.pointerId); } catch (err) {}
-      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), smx: 0, smy: 0 });
+      dragVel.yaw = 0; dragVel.pitch = 0; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), smx: 0, smy: 0 });
       if (ptrs.size === 2) { const a = [...ptrs.values()]; pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
     });
     el.addEventListener('pointermove', e => {
@@ -2998,12 +3021,13 @@
           if (pinchD > 0 && nd > 0) thirdDist = Math.max(2.0, Math.min(5.2, thirdDist * pinchD / nd));
           pinchD = nd; return;
         }
-        d.smx = d.smx * .45 + dx * .55; d.smy = d.smy * .45 + dy * .55;   // تنعيم بلا jitter
+        d.smx = d.smx * .35 + dx * .65; d.smy = d.smy * .35 + dy * .65;   // تنعيم بلا jitter
         if (state.inspect) state.inspect.spin += d.smx * .012;
         else {
-          const sens = e.pointerType === 'touch' ? .0052 : .0042;
+          const sens = e.pointerType === 'touch' ? .0062 : .0050;   // سحبة وحدة ≈ دورة كبيرة، 360° بسحبتين
           state.yaw -= d.smx * sens;
-          state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - d.smy * sens * .78));
+          state.pitch = Math.max(-.85, Math.min(.85, state.pitch - d.smy * sens * .72));
+          d.vyaw = -d.smx * sens * 9; d.vpitch = -d.smy * sens * 7;   // inertia كتطلق غير عند الإفلات
           if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 8) cancelPath();
         }
       } else if (e.pointerType === 'mouse' && performance.now() - hoverT > 90) { hoverT = performance.now(); el.style.cursor = pickAt(e.clientX, e.clientY) ? 'pointer' : 'grab'; }
@@ -3011,6 +3035,7 @@
     const up = e => {
       const d = ptrs.get(e.pointerId); if (!d) return;
       const single = ptrs.size === 1;
+      if (single && d.vyaw) { dragVel.yaw = d.vyaw; dragVel.pitch = d.vpitch || 0; }
       ptrs.delete(e.pointerId); if (ptrs.size < 2) pinchD = 0;
       const moved = Math.hypot(e.clientX - d.sx, e.clientY - d.sy), dt = performance.now() - d.t;
       if (single && moved < 8 && dt < 600) activate(pickAt(e.clientX, e.clientY));
@@ -3023,18 +3048,25 @@
     lb.onclick = () => (document.pointerLockElement ? document.exitPointerLock() : el.requestPointerLock());
     document.addEventListener('pointerlockchange', () => { input.locked = document.pointerLockElement === el; lb.textContent = input.locked ? tr('unlock') : tr('lock'); });
     const vb = $('viewBtn'); if (vb) vb.onclick = () => setView(viewMode === 'third' ? 'first' : 'third');
+    const rb = $('recenterBtn'); if (rb) rb.onclick = () => recenterCam();
+    el.addEventListener('dblclick', () => recenterCam());
 
     /* joystick افتراضي (موبايل) */
     const joy = $('joy'), knob = $('joyKnob'); let jid = null;
     if (touch) joy.style.display = 'block';
     const jm = e => { const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2 - 14; let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; input.jx = dx / R; input.jy = -dy / R; if (l > 6) cancelPath(); };
-    joy.addEventListener('pointerdown', e => { jid = e.pointerId; joy.setPointerCapture(jid); jm(e); });
+    joy.addEventListener('pointerdown', e => { jid = e.pointerId; try { joy.setPointerCapture(jid); } catch (err) {} jm(e); });
     joy.addEventListener('pointermove', e => { if (e.pointerId === jid) jm(e); });
     const jend = e => { if (e.pointerId !== jid) return; jid = null; input.jx = input.jy = 0; knob.style.transform = ''; };
     joy.addEventListener('pointerup', jend); joy.addEventListener('pointercancel', jend);
   }
   function stepInput(dt) {
+    if (!state.inspect && (Math.abs(dragVel.yaw) > .01 || Math.abs(dragVel.pitch) > .01)) {   // inertia التدوير
+      state.yaw += dragVel.yaw * dt; state.pitch = Math.max(-.85, Math.min(.85, state.pitch + dragVel.pitch * dt));
+      const dec = Math.exp(-5.0 * dt); dragVel.yaw *= dec; dragVel.pitch *= dec;
+    }
     const k = input.keys; let f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + input.jy, r = (k.d ? 1 : 0) - (k.a ? 1 : 0) + input.jx;
+    const jm = Math.hypot(input.jx, input.jy); if (jm < .14) { f -= input.jy; r -= input.jx; }   // deadzone العصا
     const turn = (k.arrowleft ? 1 : 0) - (k.arrowright ? 1 : 0); if (turn && !state.inspect) state.yaw += turn * 1.8 * dt;
     let tx = 0, tz = 0, sp = k.shift ? 4.6 : 2.9;
     if (state.path && state.path.length && !state.inspect) {                    // مشي أوتوماتيكي
@@ -3043,7 +3075,8 @@
       else { sp = 3.6; tx = dx / d * sp; tz = dz / d * sp; state.yaw += wrapPi(Math.atan2(-dx, -dz) - state.yaw) * (1 - Math.exp(-5 * dt)); state.pitch *= .94; }
     } else if ((f || r) && !state.inspect) {
       const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
-      let mx = fx * f + rx * r, mz = fz * f + rz * r; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } tx = mx * sp; tz = mz * sp;
+      let mx = fx * f + rx * r, mz = fz * f + rz * r; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
+      const mag = Math.min(1, Math.hypot(f, r)); tx = mx * sp * Math.max(.35, mag); tz = mz * sp * Math.max(.35, mag);   // سرعة تناسبية مع العصا
     }
     const a = 1 - Math.exp(-11 * dt); vel.x += (tx - vel.x) * a; vel.z += (tz - vel.z) * a;
     if (Math.abs(vel.x) + Math.abs(vel.z) > .01) { if (state.path && state.path.length) { state.x += vel.x * dt; state.z += vel.z * dt; } else tryMove(vel.x * dt, vel.z * dt); }
@@ -3079,7 +3112,7 @@
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = tr(n.dataset.i18n); });
     $('hint').textContent = tr(touch ? 'hintTouch' : 'hintDesk'); $('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
-    $('lockBtn').textContent = input.locked ? tr('unlock') : tr('lock'); $('minimap').title = tr('map'); paintViewBtn();
+    $('lockBtn').textContent = input.locked ? tr('unlock') : tr('lock'); $('minimap').title = tr('map'); paintViewBtn(); const rcb = $('recenterBtn'); if (rcb) rcb.textContent = tr('recenter');
     labels.forEach(l => l.redraw()); fillRooms(); fillHud(); if (state.room) showRoomTitle(state.room); if (typeof sharedApplyLang === 'function') sharedApplyLang();
   }
   $('langBtn').onclick = () => { lang = lang === 'ar' ? 'fr' : 'ar'; store.set('lang', lang); applyLang(); };
@@ -3549,7 +3582,7 @@
     }
     function tickOwn(dt) {
       const speed = Math.hypot(vel.x, vel.z), walking = speed > .25 && !reduce;
-      faceYaw = speed > .25 ? Math.atan2(-vel.x, -vel.z) : state.yaw;
+      if (speed > .25) faceYaw = Math.atan2(-vel.x, -vel.z);   // واقف: كيبقى شايف فـ آخر اتجاه مشى ليه، التدوير كيدوّر الكاميرا بوحدها
       refreshOwn();
       if (!own) return;
       if (viewMode !== 'third' || state.inspect) { own.g.visible = false; return; }
@@ -3664,7 +3697,14 @@
   }
   /* أداء: غير القاعة اللي راك فيها (واللي قريبة من بابها) كتترسم — الباقي مخفي */
   function cullRooms(curRoom) {
-    rooms.forEach(r => { r.group.visible = r === curRoom || r.inside(cam.x, cam.z, -1.6); });
+    /* القاعة الحالية + قاعة الكاميرا + القاعة اللي ورا باب قريب (باش ما تبانش
+       القوسة كحلة ملي كتقرب للباب) — بلا ما نرسمو المتحف كامل. */
+    const camRoom = roomAt(cam.x, cam.z, -.4);
+    let doorRoom = null, bd = 5.2;
+    const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw);
+    (curRoom ? curRoom.doors : []).forEach(d => { const dx = d.x - state.x, dz = d.z - state.z, dd = Math.hypot(dx, dz);
+      if (dd < bd && (dd < 2.2 || (dx * fx + dz * fz) / (dd || 1) > .15)) { bd = dd; doorRoom = byKey[d.to]; } });
+    rooms.forEach(r => { r.group.visible = r === curRoom || r === camRoom || r === doorRoom || r.inside(cam.x, cam.z, 0); });
   }
   function frame() {
     requestAnimationFrame(frame);
@@ -3676,28 +3716,65 @@
     const moving = Math.abs(vel.x) + Math.abs(vel.z) > .3; if (moving && !reduce) bobPh += dt * 8;
     let T; if (state.inspect) T = { x: state.view.pos.x, y: state.view.pos.y, z: state.view.pos.z, yaw: state.view.yaw, pitch: state.view.pitch, k: 3.6 };
     else if (viewMode === 'third') {
-      /* كاميرا ورا الشخصية وفوقها شوية؛ كتقصّر وترتفع إلا كان حيط/نافورة وراك */
+      /* الكاميرا كتمشي مع الشخصية: وراها وفوقها، وكتدور 360° حولها.
+         تصادم صارم: كنمشيو خطوة بخطوة من الشخصية نحو بلاصة الكاميرا
+         المطلوبة وكنوقفو قبل أول حيط/أثاث — الكاميرا عمرها ما تدخل
+         وسط حيط. وكنفضّلو تبقى فـ نفس قاعة الشخصية (ما تبقاش فـ الفناء
+         كتشوف من الباب ملي الشخصية دخلت). */
+      if (camCache && Math.abs(wrapPi(state.yaw - camCache.yaw)) < .03 && Math.abs(state.pitch - camCache.pitch) < .03 &&
+          Math.hypot(state.x - camCache.px, state.z - camCache.pz) < .18 && camCache.dist === thirdDist) {
+        T = camCache.T;
+      } else {
       const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw);
       const rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
-      let cx = state.x + bx * thirdDist + rx * .45, cz = state.z + bz * thirdDist + rz * .45;
-      let h = Math.max(1.9, Math.min(3.2, EYE + .85 - state.pitch * 1.0));
-      /* ما تدخلش فـ الحيط/الأثاث: كنقصّرو المسافة حتى تبقى الكاميرا داخل
-         قاعة (بهامش من الحيوط) وبعيدة على العوائق، وكنرفعوها إلا قصارت */
-      const camOK = (x, z) => !blocked(x, z) && rooms.some(r => r.inside(x, z, .55));
-      if (!camOK(cx, cz)) {
-        let f = .2;
-        for (let t = .95; t >= .2; t -= .05) {
-          const tx = state.x + (cx - state.x) * t, tz = state.z + (cz - state.z) * t;
-          if (camOK(tx, tz)) { f = t; break; }
-        }
-        cx = state.x + (cx - state.x) * f; cz = state.z + (cz - state.z) * f;
-        if (f < .55) h += .55;
+      const pRoom = state.room;
+      const segClearCam = (cx2, cz2) => { for (let i = 1; i <= 14; i++) { const t = i / 14; if (t > .18 && !camClear(state.x + (cx2 - state.x) * t, state.z + (cz2 - state.z) * t)) return false; } return true; };
+      let best = null;
+      [thirdDist, 2.9, 2.5, 2.1, 1.8, 1.5, 1.25].forEach(dist => {
+        [0, .32, -.32, .62, -.62, .95, -.95, 1.35, -1.35, 1.8, -1.8, 2.4, -2.4].forEach(off => {
+          const ca = Math.cos(off), sa = Math.sin(off);
+          const dxn = bx * ca + rx * sa, dzn = bz * ca + rz * sa;
+          const cx2 = state.x + dxn * dist + rx * .22, cz2 = state.z + dzn * dist + rz * .22;
+          if (!camClear(cx2, cz2)) return;
+          const strict = !pRoom || pRoom.inside(cx2, cz2, .10);
+          if (!strict && !(dist < 2.2 && inPass(cx2, cz2))) return;   // الكاميرا تدخل مع الشخصية لنفس القاعة
+          if (!segClearCam(cx2, cz2)) return;      // وما كاين حتى حيط بينها وبين الشخصية
+          const score = Math.abs(dist - thirdDist) + Math.abs(off) * 1.15 + (strict ? 0 : 1.6);
+          if (!best || score < best.score) best = { x: cx2, z: cz2, dist, score };
+        });
+      });
+      let cx, cz, cdist;
+      if (best) { cx = best.x; cz = best.z; cdist = best.dist; }
+      else {  // ركن ضيق بزاف: أقرب نقطة صالحة ورا الشخصية
+        let d = 1.25; while (d > .55 && !camClear(state.x + bx * d, state.z + bz * d)) d -= .1;
+        cx = state.x + bx * d; cz = state.z + bz * d; cdist = d;
       }
-      T = { x: cx, y: h, z: cz, yaw: state.yaw, pitch: state.pitch * .55 - .24, k: 14 };
+      let h = Math.max(2.05, Math.min(3.05, EYE + .82 - state.pitch * 1.0 + (thirdDist - cdist) * .22));
+      if (pRoom && pRoom !== court) h = Math.min(h, pRoom.h - .45);
+      if (inPass(cx, cz)) h = Math.min(h, 2.42);   // تحت عتبة الباب، ماشي فوقها
+      const dx = state.x - cx, dz = state.z - cz, dy = 1.30 - h;
+      T = { x: cx, y: h, z: cz, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.max(.4, Math.hypot(dx, dz))), k: 18 };
+      camCache = { yaw: state.yaw, pitch: state.pitch, px: state.x, pz: state.z, dist: thirdDist, T };
+      }
     }
     else T = { x: state.x, y: EYE + (moving && !reduce ? Math.sin(bobPh) * .03 : 0), z: state.z, yaw: state.yaw, pitch: state.pitch, k: 26 };
-    const k = reduce ? 1 : 1 - Math.exp(-T.k * dt);
+    const k = reduce ? 1 : 1 - Math.exp(-T.k * Math.min(rawDt, .1));
     cam.x += (T.x - cam.x) * k; cam.y += (T.y - cam.y) * k; cam.z += (T.z - cam.z) * k; cam.yaw += wrapPi(T.yaw - cam.yaw) * k; cam.pitch += (T.pitch - cam.pitch) * k;
+    if (viewMode === 'third' && !state.inspect) {
+      /* ضمان أخير كل frame: إلا مسار التنعيم قطع ركن حيط، كنرجّعو الكاميرا
+         لآخر نقطة صالحة بين الشخصية وبلاصتها — عمرها ما تبقى وسط حيط. */
+      let bad = !camClear(cam.x, cam.z);
+      if (!bad) for (let i = 2; i <= 12; i++) { const t = i / 12; if (!camClear(state.x + (cam.x - state.x) * t, state.z + (cam.z - state.z) * t)) { bad = true; break; } }
+      if (bad) {
+        let f = 0;
+        for (let t = .95; t >= .12; t -= .05) { const px = state.x + (cam.x - state.x) * t, pz = state.z + (cam.z - state.z) * t; if (camClear(px, pz)) { f = t; break; } }
+        if (f > 0) { cam.x = state.x + (cam.x - state.x) * f; cam.z = state.z + (cam.z - state.z) * f; }
+        else { cam.x = state.x; cam.z = state.z; }   // فوق الشخصية مباشرة: آخر ملاذ، عمرها ما تكون وسط حيط
+        cam.y = Math.max(cam.y, 2.6);
+        const ddx = state.x - cam.x, ddz = state.z - cam.z;
+        cam.yaw = Math.atan2(-ddx, -ddz); cam.pitch = Math.atan2(1.30 - cam.y, Math.max(.4, Math.hypot(ddx, ddz)));
+      }
+    }
     camera.position.set(cam.x, cam.y, cam.z); camera.rotation.set(cam.pitch, cam.yaw, 0);
     if (frameN % 2 === 0) updateMarks();
     const curRoom = state.inspect ? state.inspect.room : state.room;
@@ -3755,7 +3832,7 @@
       const v = viewFor(target); let sx = v.pos.x, sz = v.pos.z; if (!walkable(sx, sz)) { sx = target.room.arrival.x; sz = target.room.arrival.z; }
       state.x = sx; state.z = sz; state.yaw = v.yaw; state.pitch = 0; cam.x = sx; cam.z = sz; cam.yaw = v.yaw; onEnterRoom(target.room, true); openInspect(target, true);
     } else { state.x = court.start.x; state.z = court.start.z; state.yaw = court.start.yaw; cam.x = state.x; cam.z = state.z; }
-    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView };   // لأدوات الاختبار فقط
+    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt };   // لأدوات الاختبار فقط
     frame(); if (!requested) setTimeout(finishLoading, 700); setTimeout(finishLoading, 7000);
   }
   const fontsReady = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('bold 90px Amiri'), document.fonts.load('bold 60px Cairo')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
