@@ -302,7 +302,7 @@
           ${a.forSale ? `<button class="btn btn--gold btn--sm" type="button" data-act="cart" data-id="${esc(a.id)}">${T('🛒 أضف للسلة')}</button>
                          <button class="btn btn--outline btn--sm" type="button" data-act="contact" data-id="${esc(a.id)}">${T('💬 تواصل مع البائع')}</button>` : ''}
           <button class="btn btn--ghost btn--sm" type="button" data-fav="${esc(a.id)}" aria-pressed="false">♡</button>
-          ${M.byId(id) ? `<a class="btn btn--ghost btn--sm" href="museum-3d.html?piece=${esc(a.id)}&v=202612241800">${T('🏛 شوفها فـ 3D')}</a>` : ''}
+          ${M.byId(id) ? `<a class="btn btn--ghost btn--sm" href="museum-3d.html?piece=${esc(a.id)}&v=202612242200">${T('🏛 شوفها فـ 3D')}</a>` : ''}
         </div>
       </div>`;
     syncFavUI();

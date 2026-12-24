@@ -26,17 +26,17 @@
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer:coarse)').matches;
-  const TOUR_V = '202612241800';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
-  const weak = touch || (navigator.hardwareConcurrency || 4) <= 4;
+  const TOUR_V = '202612242200';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
+  const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory && navigator.deviceMemory <= 2);   // اللمس ماشي ضعف: iPhone/POCO القويين جودة عالية
 
   let lang = store.get('lang', 'ar') === 'fr' ? 'fr' : 'ar';
   const I18N = {
     ar: { back: '→ رجوع', loading: 'جاري تحضير القاعات…', court: 'الفناء', my: 'متحفي', pieces: 'قطعة', story: 'اكتشف القصة', close: 'رجوع', favAdd: '♡ أضف للمفضلة', favRm: '♥ فـ المفضلة',
           era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد في أي بلاصة أخرى للتدوير · المس قطعة أو باب',
-          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا', mic: 'الميكروفون', micLive: 'الميكروفون خدام', micOnMsg: '🎤 الميكروفون خدام — صحابك كيسمعوك', micOffMsg: 'الميكروفون مسكوت', micDenied: 'ما عطيتيناش إذن الميكروفون. فعّلو من إعدادات المتصفح وحاول مرة أخرى.', micNone: 'ما لقينا حتى ميكروفون فـ هاد الجهاز.', micFail: 'ما قدرناش نشغلو الميكروفون. حاول مرة أخرى.' },
+          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا', mic: 'الميكروفون', micLive: 'الميكروفون خدام', micOnMsg: '🎤 الميكروفون خدام — صحابك كيسمعوك', micOffMsg: 'الميكروفون مسكوت', micDenied: 'ما عطيتيناش إذن الميكروفون. فعّلو من إعدادات المتصفح وحاول مرة أخرى.', micNone: 'ما لقينا حتى ميكروفون فـ هاد الجهاز.', micFail: 'ما قدرناش نشغلو الميكروفون. حاول مرة أخرى.', guide: '🧭 المرشد', guideName: 'المرشد', guideListen: '🔊 اسمع الشرح', guideClose: 'إغلاق', guideIntro: 'أنا مرشدك في متحفي، غادي نمشي معاك ونشرح ليك كل قطعة تقرب ليها.' },
     fr: { back: '← Retour', loading: 'Préparation des salles…', court: 'Cour', my: 'Mon musée', pieces: 'pièces', story: 'Voir l’histoire', close: 'Retour', favAdd: '♡ Ajouter aux favoris', favRm: '♥ Dans mes favoris',
           era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche pour marcher · glisser à un doigt ailleurs pour tourner · toucher une pièce ou une porte',
-          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer', mic: 'Micro', micLive: 'Micro actif', micOnMsg: '🎤 Micro actif — vos amis vous entendent', micOffMsg: 'Micro coupé', micDenied: 'Micro refusé. Autorisez-le dans les réglages du navigateur puis réessayez.', micNone: 'Aucun micro trouvé sur cet appareil.', micFail: 'Impossible d’activer le micro. Réessayez.' }
+          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer', mic: 'Micro', micLive: 'Micro actif', micOnMsg: '🎤 Micro actif — vos amis vous entendent', micOffMsg: 'Micro coupé', micDenied: 'Micro refusé. Autorisez-le dans les réglages du navigateur puis réessayez.', micNone: 'Aucun micro trouvé sur cet appareil.', micFail: 'Impossible d’activer le micro. Réessayez.', guide: '🧭 Guide', guideName: 'Guide', guideListen: '🔊 Écouter', guideClose: 'Fermer', guideIntro: 'Je suis votre guide à Mathafi, je vous accompagne et je vous explique chaque pièce approchée.' }
   };
   const tr = k => I18N[lang][k] || k;
   const FIELD = { title: 'title', story: 'story', origin: 'origin', era: 'eraLabel', region: 'region' };
@@ -85,7 +85,7 @@
   /* ───────── 3. Textures procédurales (zellige / cèdre / sol / tapis) ───────── */
   const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   const srgb = t => { t.encoding = THREE.sRGBEncoding; return t; };
-  const wrapT = (t, s) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = weak ? 2 : 4; if (s !== false) srgb(t); return t; };
+  const wrapT = (t, s) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = weak ? 4 : 8; if (s !== false) srgb(t); return t; };
   function star(x, cx, cy, R, r, n) { x.beginPath(); for (let i = 0; i < n * 2; i++) { const a = Math.PI * i / n - Math.PI / 2, d = i % 2 ? r : R; x.lineTo(cx + Math.cos(a) * d, cy + Math.sin(a) * d); } x.closePath(); }
 
   function zelligeTex(z) {
@@ -168,7 +168,7 @@
     if (!e) {
       e = FT[url] = { tex: null, cbs: [] };
       TEXL.load(TEX(url), t => {
-        srgb(t); t.wrapS = t.wrapT = mirror ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.anisotropy = weak ? 2 : 8;
+        srgb(t); t.wrapS = t.wrapT = mirror ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.anisotropy = weak ? 4 : 8;
         if (rx) t.repeat.set(rx, ry); e.tex = t; e.cbs.forEach(f => f(t));
       }, undefined, () => console.warn('texture missing', url));
     }
@@ -203,7 +203,7 @@
   const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, .1, 90);
   camera.rotation.order = 'YXZ';
   const renderer = new THREE.WebGLRenderer({ antialias: !weak, stencil: false, powerPreference: 'high-performance' });
-  let pixelRatio = Math.min(devicePixelRatio || 1, weak ? 1.25 : 1.5);   // خفيف: سقف 1.5 desktop / 1.25 لمس
+  const maxRatio = Math.min(devicePixelRatio || 1, weak ? 1.5 : 2); let pixelRatio = Math.min(maxRatio, weak ? 1.25 : 1.75);   // جودة عالية افتراضياً، التكيّف كينقص غير تحت ضغط مستمر وكيرجع يطلع
   renderer.setPixelRatio(pixelRatio);      // mobile: pixel ratio réduit, pas d'ombres temps réel
   renderer.setSize(innerWidth, innerHeight);
   renderer.outputEncoding = THREE.sRGBEncoding;
@@ -532,7 +532,7 @@
     const m = new S(Object.assign({ color: 0xffffff, roughness: .88, metalness: .02, envMapIntensity: .32 }, opt || {}));
     m.userData.tile = tile;
     new THREE.TextureLoader().load(TEX(url), t => {
-      srgb(t); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = weak ? 2 : 8;
+      srgb(t); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = weak ? 4 : 8;
       t.repeat.set(1, 1);
       m.map = t;
       if (m.userData.bump) { m.bumpMap = t; m.bumpScale = .028; }
@@ -1060,7 +1060,7 @@
   const litPlaques = [];
   function geoRug(room, w, d) {
     const c = room.center;
-    const rugT = new THREE.TextureLoader().load(TEX('assets/tex/geo/rug.jpg'), t => { srgb(t); t.anisotropy = weak ? 2 : 8; });
+    const rugT = new THREE.TextureLoader().load(TEX('assets/tex/geo/rug.jpg'), t => { srgb(t); t.anisotropy = weak ? 4 : 8; });
     const rug = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new S({ map: rugT, roughness: .97, metalness: 0, envMapIntensity: .18 }));
     rug.rotation.x = -ROT; rug.position.set(c.x, .016, c.z - .1); rug.receiveShadow = true; room.group.add(rug);
   }
@@ -2739,7 +2739,7 @@
   function getTex(url, cb) {
     const c = texCache[url]; if (c) { c.refs++; c.tex ? cb(c.tex) : c.cbs.push(cb); return; }
     const e = texCache[url] = { tex: null, refs: 1, cbs: [cb] }; requested++;
-    loader.load(TEX((window.MATHAFI_IMG && window.MATHAFI_IMG[url]) || url), t => { srgb(t); t.anisotropy = weak ? 2 : 4; e.tex = t; e.cbs.forEach(f => f(t)); e.cbs = []; }, undefined, () => { e.cbs = []; });
+    loader.load(TEX((window.MATHAFI_IMG && window.MATHAFI_IMG[url]) || url), t => { srgb(t); t.anisotropy = weak ? 4 : 8; e.tex = t; e.cbs.forEach(f => f(t)); e.cbs = []; }, undefined, () => { e.cbs = []; });
   }
   function loadRoom(room) {
     room.arts.forEach(loadGlb);
@@ -3061,7 +3061,7 @@
       dot.style.transform = 'translate(' + (x - 26) + 'px,' + (y - 26) + 'px)';
       dot.textContent = dx < -2 ? '⟲' : dx > 2 ? '⟳' : '◉'; };
     const hideDot = () => { if (dot) dot.hidden = true; };
-    const vl = $('verLabel'); if (vl) vl.textContent = 'v2026.12.24-2';
+    const vl = $('verLabel'); if (vl) vl.textContent = 'v2026.12.24-3';
     const isScrollable = t => t && t.closest && t.closest('#sharedPanel,.hud__body,.mm-credits,input,select,textarea');
     let suppressClickUntil = 0;
     addEventListener('click', e => { if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -3201,7 +3201,7 @@
     const k = input.keys; let f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + input.jy, r = (k.d ? 1 : 0) - (k.a ? 1 : 0) + input.jx;
     const jm = Math.hypot(input.jx, input.jy); if (jm < .14) { f -= input.jy; r -= input.jx; }   // deadzone العصا
     const turn = (k.arrowleft ? 1 : 0) - (k.arrowright ? 1 : 0); if (turn && !state.inspect) state.yaw += turn * 1.8 * dt;
-    let tx = 0, tz = 0, sp = k.shift ? 4.6 : 2.9;
+    let tx = 0, tz = 0, sp = k.shift ? 3.6 : 2.2;   // سرعة مشي طبيعية
     if (state.path && state.path.length && !state.inspect) {                    // مشي أوتوماتيكي
       const p = state.path[0], dx = p.x - state.x, dz = p.z - state.z, d = Math.hypot(dx, dz);
       if (d < .3) { state.path.shift(); if (!state.path.length) { state.path = null; const cb = state.onArrive; state.onArrive = null; if (cb) cb(); } }
@@ -3231,7 +3231,8 @@
       }
     }
     if (jm < .14) input.lockOn = false;
-    const a = 1 - Math.exp(-11 * dt); vel.x += (tx - vel.x) * a; vel.z += (tz - vel.z) * a;
+    const a = 1 - Math.exp(-6.5 * dt);   // بداية/وقوف ناعمين
+    vel.x += (tx - vel.x) * a; vel.z += (tz - vel.z) * a;
     if (Math.abs(vel.x) + Math.abs(vel.z) > .01) { if (state.path && state.path.length) { state.x += vel.x * dt; state.z += vel.z * dt; } else tryMove(vel.x * dt, vel.z * dt); }
   }
 
@@ -3266,7 +3267,7 @@
     document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = tr(n.dataset.i18n); });
     $('hint').textContent = tr(touch ? 'hintTouch' : 'hintDesk'); $('langBtn').textContent = lang === 'ar' ? 'FR' : 'AR';
     $('lockBtn').textContent = input.locked ? tr('unlock') : tr('lock'); $('minimap').title = tr('map'); paintViewBtn(); const rcb = $('recenterBtn'); if (rcb) rcb.textContent = tr('recenter');
-    labels.forEach(l => l.redraw()); fillRooms(); fillHud(); if (state.room) showRoomTitle(state.room); if (typeof sharedApplyLang === 'function') sharedApplyLang();
+    labels.forEach(l => l.redraw()); fillRooms(); fillHud(); if (state.room) showRoomTitle(state.room); if (typeof sharedApplyLang === 'function') sharedApplyLang(); if (typeof guideApplyLang === 'function') guideApplyLang();
   }
   $('langBtn').onclick = () => { lang = lang === 'ar' ? 'fr' : 'ar'; store.set('lang', lang); applyLang(); };
 
@@ -3315,58 +3316,126 @@
     g.scale.setScalar(1); g.visible = false; scene.add(g);
     return { g, armL, armR, legL, legR, x: 0, z: 0, ph: 0, ready: false };
   })();
-  /* Guide visits the room's pieces, pausing 4 s at each; follows the visitor where there are none */
-  const tour = { room: null, i: 0, path: [], wait: 0, art: null };
+  /* Guide compagnon: كيبقى مع الزائر، كيتبعو، وكيشرح كل قطعة كيقرب ليها
+     باللغة المختارة (AR/FR) من بيانات الكتالوج — بلا حقائق مخترعة. */
   const tag = $('guideTag'), tagPos = new THREE.Vector3();
+  const guideState = { on: store.get('guideOn', true) !== false, art: null, suppressed: null, blend: 0, speaking: false };
+  const CAT_FR = { photos: 'Photographies anciennes', crafts: 'Artisanat traditionnel', clothes: 'Vêtements', manuscripts: 'Manuscrits', jewelry: 'Bijoux traditionnels', historic: 'Pièces historiques' };
+  const gPanel = document.createElement('aside'); gPanel.id = 'guidePanel'; gPanel.hidden = true;
+  gPanel.setAttribute('aria-live', 'polite');
+  gPanel.innerHTML = '<div class="gp-head"><strong id="gpName"></strong><button id="gpClose" type="button" aria-label="close">✕</button></div>' +
+    '<h3 id="gpTitle"></h3><p id="gpMeta"></p><p id="gpText"></p>' +
+    '<button id="gpListen" type="button"></button>';
+  const gStyle = document.createElement('style');
+  gStyle.textContent = '#guidePanel{position:fixed;z-index:30;inset-inline-start:12px;bottom:150px;width:min(300px,calc(100vw - 24px));max-height:46vh;overflow:auto;background:rgba(16,11,7,.94);border:1px solid rgba(201,164,92,.55);border-radius:14px;color:#F6F1E6;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.5);font-family:Cairo,sans-serif}' +
+    '#guidePanel h3{margin:.25rem 0;color:#E7D0A0;font-size:1.02rem}#guidePanel p{margin:.3rem 0;font-size:.86rem;line-height:1.55}' +
+    '#gpMeta{color:#C9A45C;font-size:.78rem}.gp-head{display:flex;justify-content:space-between;align-items:center;color:#E8C766}' +
+    '#gpClose{background:none;border:0;color:#E7D0A0;font-size:1rem;cursor:pointer;min-width:40px;min-height:40px}' +
+    '#gpListen{margin-top:8px;background:#C9A45C;color:#140E0A;border:0;border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer;min-height:44px}' +
+    '@media (max-height:500px){#guidePanel{bottom:12px;max-height:62vh;overflow:auto}}';
+  document.head.appendChild(gStyle); document.body.appendChild(gPanel);
+  const gBtn = document.createElement('button');
+  gBtn.className = 'btn'; gBtn.id = 'guideBtn'; gBtn.type = 'button';
+  const toolsEl = document.querySelector('.tools'); if (toolsEl) toolsEl.appendChild(gBtn);
+  function guideText(a) {
+    const fr = lang === 'fr';
+    const cat = fr ? (CAT_FR[a.category] || '') : ((window.MATHAFI && MATHAFI.CATEGORIES[a.category]) || '');
+    const bits = [cat, tx(a, 'era'), tx(a, 'origin') || tx(a, 'region'), (fr && a.fr && a.fr.material) || a.material].filter(Boolean);
+    return { title: tx(a, 'title'), meta: bits.join(fr ? ' · ' : ' · '), text: tx(a, 'story') || bits.join(fr ? ', ' : '، ') };
+  }
+  function paintGuidePanel() {
+    gBtn.textContent = tr('guide'); gBtn.setAttribute('aria-pressed', guideState.on ? 'true' : 'false');
+    gBtn.style.opacity = guideState.on ? '1' : '.55';
+    $('gpName').textContent = '🧭 ' + tr('guideName');
+    $('gpListen').textContent = tr('guideListen'); $('gpClose').setAttribute('aria-label', tr('guideClose'));
+    if (guideState.art) { const d = guideText(guideState.art.a);
+      $('gpTitle').textContent = d.title; $('gpMeta').textContent = d.meta; $('gpText').textContent = d.text; }
+  }
+  function guideApplyLang() { paintGuidePanel(); }
+  function stopGuideSpeech() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} guideState.speaking = false; }
+  $('gpClose').onclick = () => { guideState.suppressed = guideState.art; guideState.art = null; gPanel.hidden = true; stopGuideSpeech(); };
+  $('gpListen').onclick = () => {
+    if (!guideState.art || !window.speechSynthesis) return;
+    stopGuideSpeech();
+    const d = guideText(guideState.art.a);
+    const u = new SpeechSynthesisUtterance(d.title + '. ' + d.meta + '. ' + d.text);
+    u.lang = lang === 'fr' ? 'fr-FR' : 'ar-MA'; u.rate = .95;
+    const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(lang === 'fr' ? 'fr' : 'ar'));
+    if (v) u.voice = v;
+    u.onend = u.onerror = () => { guideState.speaking = false; };
+    guideState.speaking = true; speechSynthesis.speak(u);
+  };
+  gBtn.onclick = () => { guideState.on = !guideState.on; store.set('guideOn', guideState.on);
+    if (!guideState.on) { gPanel.hidden = true; guideState.art = null; stopGuideSpeech(); } paintGuidePanel(); };
+  paintGuidePanel();
   function spotFor(art) {
     const c = art.hit.getWorldPosition(new THREE.Vector3()), a0 = Math.atan2(-c.z + art.room.arrival.z, -c.x + art.room.arrival.x);
     for (const d of [1.9, 2.3, 1.3]) for (const o of [0, .8, -.8, 1.6, -1.6, 3.14]) { const x = c.x + Math.cos(a0 + o) * d, z = c.z + Math.sin(a0 + o) * d; if (walkable(x, z)) return { x, z }; }
     return null;
   }
-  function touring(dt) {
-    const G = guide, r = state.room;
-    if (!r || !r.arts.length) { tour.room = null; return false; }
-    if (tour.room !== r) { Object.assign(tour, { room: r, i: 0, path: [], wait: 0, art: null }); G.x = r.arrival.x; G.z = r.arrival.z; }
-    let speed = 0, face = null;
-    if (tour.wait > 0) { tour.wait -= dt; const c = tour.art.hit.getWorldPosition(tagPos); face = Math.atan2(c.x - G.x, c.z - G.z); }
-    else if (tour.path.length) {
-      const p = tour.path[0], dx = p.x - G.x, dz = p.z - G.z, d = Math.hypot(dx, dz), m = Math.min(d, dt * 1.1);
-      if (d > .06) { G.x += dx / d * m; G.z += dz / d * m; face = Math.atan2(dx, dz); speed = 1.1; }
-      else { tour.path.shift(); if (!tour.path.length) tour.wait = 4; }
-    } else {
-      tour.art = r.arts[tour.i++ % r.arts.length]; const s = spotFor(tour.art);
-      if (s) tour.path = route(G, s, 0);
-    }
-    if (face !== null) G.g.rotation.y += wrapPi(face - G.g.rotation.y) * Math.min(1, dt * 6);
-    G.ph += dt * speed * 4.2; const sw = speed && !reduce ? Math.sin(G.ph) * .55 : 0;
-    G.legL.rotation.x = sw; G.legR.rotation.x = -sw; G.armL.rotation.x = -sw * .8; G.armR.rotation.x = sw * .8;
-    G.g.position.set(G.x, 0, G.z); G.g.visible = false;
-    tagPos.set(G.x, 2.15, G.z).project(camera);
-    if (tour.wait > 0 && tagPos.z < 1 && Math.abs(tagPos.x) < .8) {
-      tag.textContent = tx(tour.art.a, 'title') + (lang === 'fr' ? ', ' : '، ') + tx(tour.art.a, 'era'); tag.hidden = false;
-      tag.style.left = (tagPos.x + 1) * innerWidth / 2 + 'px'; tag.style.top = (1 - tagPos.y) * innerHeight / 2 + 'px';
-    }
-    return true;
+  function nearestArt() {
+    if (state.inspect) return state.inspect;
+    let best = null, bd = 2.9;
+    (state.room ? state.room.arts : []).forEach(art => {
+      const c = art.hit.getWorldPosition(tagPos), d = Math.hypot(c.x - state.x, c.z - state.z);
+      if (d < bd) { bd = d; best = art; }
+    });
+    return best;
   }
   function updateGuide(dt, t) {
-    tag.hidden = true;
-    const G = guide, sx = -Math.sin(cam.yaw), sz = -Math.cos(cam.yaw), rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
-    if (state.inspect) { G.g.visible = false; return; }
-    if (touring(dt)) return;
-    if (!G.ready) { G.x = cam.x + sx * 2.4 + rx * 1.1; G.z = cam.z + sz * 2.4 + rz * 1.1; G.ready = true; }
-    let tgt = null;                                                       // أول بلاصة فاضية قدامك (يمين/يسار/قدام)
-    for (const [f, r] of [[2.6, 1.1], [2.2, -1.1], [1.8, 0], [1.3, 1.0], [1.3, -1.0]]) {
-      const x = cam.x + sx * f + rx * r, z = cam.z + sz * f + rz * r; if (walkable(x, z)) { tgt = { x, z }; break; }
+    const G = guide;
+    if (!guideState.on) { G.g.visible = false; tag.hidden = true; return; }
+    // قطعة قريبة => شرح؛ بعيدة => إخفاء الشرح وإيقاف الصوت
+    const near = nearestArt();
+    if (near && near !== guideState.suppressed) {
+      if (guideState.art !== near) { guideState.art = near; paintGuidePanel(); }
+      gPanel.hidden = false;
+    } else {
+      if (!near) guideState.suppressed = null;
+      if (guideState.art && !state.inspect) { guideState.art = null; gPanel.hidden = true; stopGuideSpeech(); }
     }
-    let dx = 0, dz = 0, d = 0; if (tgt) { dx = tgt.x - G.x; dz = tgt.z - G.z; d = Math.hypot(dx, dz); }
-    let speed = 0;
-    if (tgt && d > .35) { speed = Math.min(2.6, d * 1.6); const nx = G.x + dx / d * speed * dt, nz = G.z + dz / d * speed * dt; if (walkable(nx, nz)) { G.x = nx; G.z = nz; } else speed = 0; }
-    if (Math.hypot(G.x - cam.x, G.z - cam.z) > 7) { G.x = tgt ? tgt.x : cam.x; G.z = tgt ? tgt.z : cam.z; }   // teleport إلا بعد بزاف (باب/قاعة)
-    const face = speed > .15 ? Math.atan2(dx, dz) : Math.atan2(cam.x - G.x, cam.z - G.z);                      // كيتلفت للزائر ملي كيوقف
+    // الهدف: جنب القطعة ملي كيشرح، وإلا جنب الزائر (يمينه ووراه شوية)
+    let tgt = null;
+    if (guideState.art) tgt = spotFor(guideState.art);
+    if (!tgt) {
+      const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
+      for (const [f, r] of [[-1.5, 1.25], [-1.5, -1.25], [-2.1, .8], [-2.1, -.8], [-2.4, 0], [0, 1.7], [0, -1.7]]) {
+        const x = state.x + bx * f + rx * r, z = state.z + bz * f + rz * r;
+        if (walkable(x, z)) { tgt = { x, z }; break; }
+      }
+    }
+    if (!G.ready) { G.x = tgt ? tgt.x : state.x + 1.3; G.z = tgt ? tgt.z : state.z; G.ready = true; }
+    let dx = 0, dz = 0, d = 0, speed = 0;
+    if (tgt) { dx = tgt.x - G.x; dz = tgt.z - G.z; d = Math.hypot(dx, dz); }
+    if (d > 7) { G.x = tgt.x; G.z = tgt.z; d = 0; }   // لحاق فوري عند تبديل القاعة/البعد
+    else if (d > .32) {
+      speed = Math.min(2.5, .7 + d * 1.5);
+      const nx = G.x + dx / d * speed * dt, nz = G.z + dz / d * speed * dt;
+      if (walkable(nx, nz)) { G.x = nx; G.z = nz; }
+      else if (walkable(nx, G.z)) G.x = nx; else if (walkable(G.x, nz)) G.z = nz; else speed = 0;
+    }
+    const face = speed > .15 ? Math.atan2(dx, dz)
+      : guideState.art ? Math.atan2(state.x - G.x, state.z - G.z)
+      : Math.atan2(state.x - G.x, state.z - G.z);
     G.g.rotation.y += wrapPi(face - G.g.rotation.y) * Math.min(1, dt * 6);
-    G.ph += dt * speed * 4.2; const sw = speed > .15 && !reduce ? Math.sin(G.ph) * .55 : 0;
-    G.legL.rotation.x = sw; G.legR.rotation.x = -sw; G.armL.rotation.x = -sw * .8; G.armR.rotation.x = sw * .8;
-    G.g.position.set(G.x, 0, G.z); G.g.visible = false;
+    // مشي طبيعي متناسق (نفس منطق الشخصية) + إيماءة شرح باليد
+    const target = (!reduce && speed > .18) ? Math.min(1, speed / 1.6) : 0;
+    guideState.blend += (target - guideState.blend) * (1 - Math.exp(-7 * dt));
+    const b = guideState.blend;
+    G.ph += dt * (b > .02 ? Math.max(.6, speed) * 4.35 * Math.max(b, .35) : 1.6);
+    const sw = Math.sin(G.ph) * .5 * b;
+    G.legL.rotation.x = sw; G.legR.rotation.x = -sw;
+    G.armL.rotation.x = -sw * .72;
+    G.armR.rotation.x = guideState.art && b < .3 ? -.85 + Math.sin(t * 2.2) * .18 : sw * .72;
+    G.g.position.set(G.x, b * Math.abs(Math.sin(G.ph)) * .035, G.z);
+    G.g.visible = true;
+    // بطاقة الاسم فوق الرأس
+    tagPos.set(G.x, 2.12, G.z).project(camera);
+    if (tagPos.z < 1 && Math.abs(tagPos.x) < .92 && Math.abs(tagPos.y) < .92) {
+      tag.textContent = '🧭 ' + tr('guideName'); tag.hidden = false;
+      tag.style.left = (tagPos.x + 1) * innerWidth / 2 + 'px';
+      tag.style.top = (1 - tagPos.y) * innerHeight / 2 + 'px';
+    } else tag.hidden = true;
   }
 
   /* ───────── 18b. جولة مشتركة: شخصيات + دعوة برابط + مزامنة بلا backend ─────────
@@ -3854,6 +3923,35 @@
         own = buildAvatar(avatarKind, myName()); ownKind = avatarKind; ownName = myName();
       }
     }
+    /* دورة مشي طبيعية: طول الخطوة متناسب مع سرعة الأرض (بلا انزلاق قدمين)،
+       ذراعين عكس الرجلين، تمايل وركين ورأس، وانتقال ناعم وقوف<->مشي (blend). */
+    function animateAvatar(o, dt, speed) {
+      const target = (!reduce && speed > .18) ? Math.min(1, speed / 1.6) : 0;
+      o.walkBlend = (o.walkBlend || 0) + (target - (o.walkBlend || 0)) * (1 - Math.exp(-7 * dt));
+      const b = o.walkBlend;
+      // phase: خطوة ~0.72m عند المشي العادي => phase rate = speed * pi / 0.72
+      o.ph += dt * (b > .02 ? Math.max(.6, speed) * 4.35 * Math.max(b, .35) : 1.6);
+      const amp = .50 * b, sw = Math.sin(o.ph) * amp;
+      o.legL.rotation.x = sw; o.legR.rotation.x = -sw;
+      o.shinL.rotation.x = .02 + b * Math.max(0, Math.sin(o.ph - .9)) * .75;
+      o.shinR.rotation.x = .02 + b * Math.max(0, Math.sin(o.ph + Math.PI - .9)) * .75;
+      o.armL.rotation.x = -sw * .72; o.armR.rotation.x = sw * .72;
+      o.foreL.rotation.x = -.18 - b * Math.max(0, -Math.sin(o.ph)) * .30;
+      o.foreR.rotation.x = -.18 - b * Math.max(0, Math.sin(o.ph)) * .30;
+      o.armL.rotation.z = .10 + Math.sin(o.ph) * (.02 + .05 * b);
+      o.armR.rotation.z = -.10 + Math.sin(o.ph + 1) * (.02 + .05 * b);
+      o.body.position.y = b * Math.abs(Math.sin(o.ph)) * .035 + (1 - b) * Math.sin(o.ph) * .006;
+      o.body.rotation.z = Math.sin(o.ph) * (.012 + .038 * b);
+      o.body.rotation.y = Math.sin(o.ph) * .07 * b;          // دوران الوركين
+      o.body.rotation.x = .04 * b;
+      o.headG.rotation.z = Math.sin(o.ph) * (.02 + .03 * b);
+      o.headG.rotation.y = -Math.sin(o.ph) * .05 * b;        // الرأس كيثبّت النظر
+      o.headG.rotation.x = b * Math.abs(Math.sin(o.ph)) * .04;
+      if (o.emoteUntil && performance.now() < o.emoteUntil) {
+        o.armR.rotation.z = -2.55; o.armR.rotation.x = Math.sin(performance.now() / 130) * .45;
+        o.foreR.rotation.x = -.3;
+      }
+    }
     function tickOwn(dt) {
       const speed = Math.hypot(vel.x, vel.z), walking = speed > .25 && !reduce;
       if (speed > .25) faceYaw = Math.atan2(-vel.x, -vel.z);   // واقف: كيبقى شايف فـ آخر اتجاه مشى ليه، التدوير كيدوّر الكاميرا بوحدها
@@ -3861,24 +3959,7 @@
       if (!own) return;
       if (viewMode !== 'third' || state.inspect) { own.g.visible = false; return; }
       own.cyaw += wrapPi(faceYaw - own.cyaw) * Math.min(1, dt * 10);
-      own.ph += dt * (walking ? speed * 4.4 : 1.6);
-      const sw = walking ? Math.sin(own.ph) * .62 : 0;
-      own.legL.rotation.x = sw; own.legR.rotation.x = -sw;
-      own.shinL.rotation.x = walking ? Math.max(0, Math.sin(own.ph - .7)) * .85 : .02;
-      own.shinR.rotation.x = walking ? Math.max(0, Math.sin(own.ph + Math.PI - .7)) * .85 : .02;
-      own.armL.rotation.x = -sw * .85; own.armR.rotation.x = sw * .85;
-      own.foreL.rotation.x = -.18 - (walking ? Math.max(0, -Math.sin(own.ph)) * .35 : 0);
-      own.foreR.rotation.x = -.18 - (walking ? Math.max(0, Math.sin(own.ph)) * .35 : 0);
-      own.armL.rotation.z = .10 + Math.sin(own.ph) * (walking ? .07 : .025);
-      own.armR.rotation.z = -.10 + Math.sin(own.ph + 1) * (walking ? .07 : .025);
-      own.body.position.y = walking ? Math.abs(Math.sin(own.ph)) * .045 : Math.sin(own.ph) * .006;
-      own.body.rotation.z = walking ? Math.sin(own.ph) * .05 : Math.sin(own.ph * .7) * .012;
-      own.body.rotation.x = walking ? .045 : 0;
-      own.headG.rotation.z = walking ? Math.sin(own.ph) * .06 : Math.sin(own.ph * .55) * .03;
-      if (own.emoteUntil && performance.now() < own.emoteUntil) {   // 👋 تحية
-        own.armR.rotation.z = -2.55; own.armR.rotation.x = Math.sin(performance.now() / 130) * .45;
-        own.foreR.rotation.x = -.3;
-      }
+      animateAvatar(own, dt, speed);
       own.g.position.set(state.x, 0, state.z);
       own.g.rotation.y = own.cyaw + Math.PI;
       own.g.visible = true;
@@ -3903,26 +3984,8 @@
         if (dist > 7) { o.cx = p.x; o.cz = p.z; }
         else { const k = 1 - Math.exp(-10 * dt); o.cx += dx * k; o.cz += dz * k; }
         o.cyaw += wrapPi(p.yaw - o.cyaw) * Math.min(1, dt * 10);
-        const speed = dist > .02 ? Math.min(3.2, dist * 6) : 0, walking = speed > .15 && !reduce;
-        o.ph += dt * (walking ? speed * 4.4 : 1.6);
-        const sw = walking ? Math.sin(o.ph) * .62 : 0;
-        o.legL.rotation.x = sw; o.legR.rotation.x = -sw;
-        o.shinL.rotation.x = walking ? Math.max(0, Math.sin(o.ph - .7)) * .85 : .02;
-        o.shinR.rotation.x = walking ? Math.max(0, Math.sin(o.ph + Math.PI - .7)) * .85 : .02;
-        o.armL.rotation.x = -sw * .85; o.armR.rotation.x = sw * .85;
-        o.foreL.rotation.x = -.18 - (walking ? Math.max(0, -Math.sin(o.ph)) * .35 : 0);
-        o.foreR.rotation.x = -.18 - (walking ? Math.max(0, Math.sin(o.ph)) * .35 : 0);
-        o.armL.rotation.z = .10 + (walking ? Math.sin(o.ph) * .07 : Math.sin(o.ph) * .025);
-        o.armR.rotation.z = -.10 + (walking ? Math.sin(o.ph) * .07 : Math.sin(o.ph + 1) * .025);
-        /* مشي: قفز خفيف + تمايل الجسم والرأس؛ وقوف: تنفس هادئ */
-        o.body.position.y = walking ? Math.abs(Math.sin(o.ph)) * .045 : Math.sin(o.ph) * .006;
-        o.body.rotation.z = walking ? Math.sin(o.ph) * .05 : Math.sin(o.ph * .7) * .012;
-        o.body.rotation.x = walking ? .045 : 0;
-        o.headG.rotation.z = walking ? Math.sin(o.ph) * .06 : Math.sin(o.ph * .55) * .03;
-        o.headG.rotation.x = walking ? Math.abs(Math.sin(o.ph)) * .05 : Math.sin(o.ph * .8) * .02;
-        if (o.emoteUntil && now < o.emoteUntil) {
-          o.armR.rotation.z = -2.55; o.armR.rotation.x = Math.sin(now / 130) * .45; o.foreR.rotation.x = -.3;
-        }
+        const speed = dist > .02 ? Math.min(2.6, dist * 5) : 0;
+        animateAvatar(o, dt, speed);
         o.g.position.set(o.cx, 0, o.cz);
         o.g.rotation.y = o.cyaw + Math.PI;      // الشخصية كتشوف فـ اتجاه نظر صاحبها
         o.g.visible = p.room === cur || Math.hypot(o.cx - cam.x, o.cz - cam.z) < 7;
@@ -3958,16 +4021,20 @@
   /* ───────── 19. Boucle de rendu ───────── */
   const clock = new THREE.Clock(); let frameN = 0, bobPh = 0;
   /* أداء: جودة كتتكيف بوحدها — إلا نقصات FPS كنقصو pixel ratio ومن بعد الظلال */
-  let fpsAcc = 0, fpsN = 0;
+  let fpsAcc = 0, fpsN = 0, goodWindows = 0;
   function adaptQuality(rawDt) {
-    if (rawDt <= 0 || rawDt > .25) return;
+    if (rawDt <= 0 || rawDt > 1) return;
     fpsAcc += rawDt; fpsN++;
-    if (fpsN < 45) return;
+    if (fpsN < 60) return;
     const avg = fpsAcc / fpsN; fpsAcc = 0; fpsN = 0;
-    if (avg > .020 && pixelRatio > 1) {           // أقل من ~50fps: نقص الجودة بكري قبل ما يعلق
+    if (avg > .024 && pixelRatio > 1) {           // ضغط مستمر (<~42fps): نقص بخطوة
+      goodWindows = 0;
       pixelRatio = Math.max(1, pixelRatio - .25);
       renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight);
-    } else if (avg > .030 && renderer.shadowMap.enabled) {
+    } else if (avg < .014 && pixelRatio < maxRatio) {   // تعافى: رجّع الجودة تدريجياً
+      if (++goodWindows >= 3) { goodWindows = 0; pixelRatio = Math.min(maxRatio, pixelRatio + .25);
+        renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); }
+    } else if (avg > .034 && renderer.shadowMap.enabled) {
       renderer.shadowMap.enabled = false;
       scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); });
     }
@@ -4126,7 +4193,7 @@
       const v = viewFor(target); let sx = v.pos.x, sz = v.pos.z; if (!walkable(sx, sz)) { sx = target.room.arrival.x; sz = target.room.arrival.z; }
       state.x = sx; state.z = sz; state.yaw = v.yaw; state.pitch = 0; cam.x = sx; cam.z = sz; cam.yaw = v.yaw; onEnterRoom(target.room, true); openInspect(target, true);
     } else { state.x = court.start.x; state.z = court.start.z; state.yaw = court.start.yaw; cam.x = state.x; cam.z = state.z; }
-    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt, TOUR_V };   // لأدوات الاختبار فقط
+    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt, TOUR_V, guide, guideState };   // لأدوات الاختبار فقط
     frame(); if (!requested) setTimeout(finishLoading, 700); setTimeout(finishLoading, 7000);
   }
   const fontsReady = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('bold 90px Amiri'), document.fonts.load('bold 60px Cairo')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
