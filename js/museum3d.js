@@ -26,16 +26,16 @@
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer:coarse)').matches;
-  const TOUR_V = '202612241610';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
+  const TOUR_V = '202612241800';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
   const weak = touch || (navigator.hardwareConcurrency || 4) <= 4;
 
   let lang = store.get('lang', 'ar') === 'fr' ? 'fr' : 'ar';
   const I18N = {
     ar: { back: '→ رجوع', loading: 'جاري تحضير القاعات…', court: 'الفناء', my: 'متحفي', pieces: 'قطعة', story: 'اكتشف القصة', close: 'رجوع', favAdd: '♡ أضف للمفضلة', favRm: '♥ فـ المفضلة',
-          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد أو ⟲ ⟳ للتدوير · المس قطعة أو باب',
+          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد في أي بلاصة أخرى للتدوير · المس قطعة أو باب',
           lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا', mic: 'الميكروفون', micLive: 'الميكروفون خدام', micOnMsg: '🎤 الميكروفون خدام — صحابك كيسمعوك', micOffMsg: 'الميكروفون مسكوت', micDenied: 'ما عطيتيناش إذن الميكروفون. فعّلو من إعدادات المتصفح وحاول مرة أخرى.', micNone: 'ما لقينا حتى ميكروفون فـ هاد الجهاز.', micFail: 'ما قدرناش نشغلو الميكروفون. حاول مرة أخرى.' },
     fr: { back: '← Retour', loading: 'Préparation des salles…', court: 'Cour', my: 'Mon musée', pieces: 'pièces', story: 'Voir l’histoire', close: 'Retour', favAdd: '♡ Ajouter aux favoris', favRm: '♥ Dans mes favoris',
-          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · glisser à un doigt ou ⟲ ⟳ pour tourner · toucher une pièce ou une porte',
+          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche pour marcher · glisser à un doigt ailleurs pour tourner · toucher une pièce ou une porte',
           lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer', mic: 'Micro', micLive: 'Micro actif', micOnMsg: '🎤 Micro actif — vos amis vous entendent', micOffMsg: 'Micro coupé', micDenied: 'Micro refusé. Autorisez-le dans les réglages du navigateur puis réessayez.', micNone: 'Aucun micro trouvé sur cet appareil.', micFail: 'Impossible d’activer le micro. Réessayez.' }
   };
   const tr = k => I18N[lang][k] || k;
@@ -3048,7 +3048,20 @@
       return { single, moved: Math.hypot(x - d.sx, y - d.sy), dt: performance.now() - d.t };
     };
     /* فأرة/قلم: Pointer Events على النافذة (السحب من أي بلاصة) */
-    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#joy,#minimap,.mm-music,.mm-credits,#rotateBtns');
+    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#minimap,.mm-music,.mm-credits,#rotateBtns');
+    /* joystick كيشد غير اللمسات داخل الدائرة ديالو؛ أي صبع آخر (حتى فوق
+       زوايا مربع joystick) كيدوّر بصبع واحد. مؤشر لمس كيتبع الصبع باش
+       Bilal يشوف الاستجابة، ونسخة البناء باينة فـ HUD للتحقق من cache. */
+    const joyEl = $('joy');
+    const inJoy = (x, y) => { if (!touch || !joyEl || joyEl.style.display === 'none') return false;
+      const r = joyEl.getBoundingClientRect(); if (!r.width) return false;
+      return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) <= r.width / 2; };
+    const dot = $('touchDot');
+    const showDot = (x, y, dx) => { if (!dot) return; dot.hidden = false;
+      dot.style.transform = 'translate(' + (x - 26) + 'px,' + (y - 26) + 'px)';
+      dot.textContent = dx < -2 ? '⟲' : dx > 2 ? '⟳' : '◉'; };
+    const hideDot = () => { if (dot) dot.hidden = true; };
+    const vl = $('verLabel'); if (vl) vl.textContent = 'v2026.12.24-2';
     const isScrollable = t => t && t.closest && t.closest('#sharedPanel,.hud__body,.mm-credits,input,select,textarea');
     let suppressClickUntil = 0;
     addEventListener('click', e => { if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -3095,7 +3108,8 @@
       let ours = false;
       for (const t of e.changedTouches) {
         dbgTouch('touchstart', t, 0);
-        if (isUI(t.target)) continue;                          // joystick/panel/HUD/أزرار التدوير عندهم معالجتهم
+        if (inJoy(t.clientX, t.clientY)) continue;             // داخل دائرة joystick: المشي
+        if (isUI(t.target)) continue;                          // panel/HUD/أزرار التدوير عندهم معالجتهم
         ours = true;
         touchTargets.set(t.identifier, t.target);
         dragStart('t' + t.identifier, t.clientX, t.clientY);
@@ -3104,7 +3118,7 @@
     }, { passive: false });
     document.addEventListener('touchmove', e => {
       let ours = false;
-      for (const t of e.changedTouches) if (ptrs.has('t' + t.identifier)) { ours = true; const d0 = ptrs.get('t' + t.identifier); dragMove('t' + t.identifier, t.clientX, t.clientY, touchSens()); dbgTouch('touchmove', t, t.clientX - d0.sx); }
+      for (const t of e.changedTouches) if (ptrs.has('t' + t.identifier)) { ours = true; const d0 = ptrs.get('t' + t.identifier); const dx0 = t.clientX - d0.x; dragMove('t' + t.identifier, t.clientX, t.clientY, touchSens()); showDot(t.clientX, t.clientY, dx0); dbgTouch('touchmove', t, t.clientX - d0.sx); }
       if (ours) e.preventDefault();
     }, { passive: false });
     const tend = e => {
@@ -3127,11 +3141,13 @@
           }
         }
       }
+      if (!ptrs.size) hideDot();
       if (ours) e.preventDefault();                            // يمنع click المزدوج وzoom
     };
     document.addEventListener('touchend', tend, { passive: false });
     document.addEventListener('touchcancel', tend, { passive: false });
     document.addEventListener('gesturestart', e => e.preventDefault());   // iOS pinch-zoom ديال الصفحة
+    el.addEventListener('touchstart', e => e.preventDefault(), { passive: false });   // أول صبع ما يscrollيش
     addEventListener('mousemove', e => { if (input.locked && !state.inspect) { state.yaw -= e.movementX * .0022; state.pitch = Math.max(-1.1, Math.min(1.1, state.pitch - e.movementY * .002)); } });
 
     /* pointer lock (اختياري) */
@@ -3163,7 +3179,7 @@
 
     /* joystick افتراضي (موبايل) */
     const joy = $('joy'), knob = $('joyKnob'); let jid = null;
-    if (touch) joy.style.display = 'block';
+    if (touch) joy.style.display = 'block';   // joystick يبقى (Bilal: نخليو هادي)
     const jm = e => { const r = joy.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width / 2 - 14; let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; input.jx = dx / R; input.jy = -dy / R; if (l > 6) cancelPath(); };
     joy.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; jid = e.pointerId; try { joy.setPointerCapture(jid); } catch (err) {} jm(e); });
     joy.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && e.pointerId === jid) jm(e); });
@@ -3171,7 +3187,7 @@
     joy.addEventListener('pointerup', jend); joy.addEventListener('pointercancel', jend);
     /* joystick باللمس الصريح: إبهام المشي مستقل تماماً على صبع التدوير */
     let jtid = null;
-    joy.addEventListener('touchstart', e => { const t = e.changedTouches[0]; jtid = t.identifier; jm(t); e.preventDefault(); e.stopPropagation(); }, { passive: false });
+    joy.addEventListener('touchstart', e => { const t = e.changedTouches[0]; if (!inJoy(t.clientX, t.clientY)) return; jtid = t.identifier; jm(t); e.preventDefault(); e.stopPropagation(); }, { passive: false });
     document.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === jtid) { jm(t); e.preventDefault(); } }, { passive: false });
     const jtend = e => { for (const t of e.changedTouches) if (t.identifier === jtid) { jtid = null; input.jx = input.jy = 0; knob.style.transform = ''; } };
     document.addEventListener('touchend', jtend); document.addEventListener('touchcancel', jtend);
@@ -3181,7 +3197,7 @@
       state.yaw += dragVel.yaw * dt; state.pitch = Math.max(-.85, Math.min(.85, state.pitch + dragVel.pitch * dt));
       const dec = Math.exp(-5.0 * dt); dragVel.yaw *= dec; dragVel.pitch *= dec;
     }
-    if (input.rotBtn && !state.inspect) { state.yaw += input.rotBtn * 2.2 * dt; dragVel.yaw = 0; }   // ⟲ ⟳ hold-to-rotate
+    if (input.rotBtn && !state.inspect) { state.yaw += input.rotBtn * 3.2 * dt; dragVel.yaw = 0; }   // ⟲ ⟳ hold-to-rotate
     const k = input.keys; let f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + input.jy, r = (k.d ? 1 : 0) - (k.a ? 1 : 0) + input.jx;
     const jm = Math.hypot(input.jx, input.jy); if (jm < .14) { f -= input.jy; r -= input.jx; }   // deadzone العصا
     const turn = (k.arrowleft ? 1 : 0) - (k.arrowright ? 1 : 0); if (turn && !state.inspect) state.yaw += turn * 1.8 * dt;
