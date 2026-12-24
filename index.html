@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>متحفي — كل قطعة عندها حكاية</title>
+  <meta name="description" content="متحفي: متحف رقمي مغربي لاكتشاف التراث، التجوّل في معارض ثلاثية الأبعاد، إنشاء متحفك الخاص وتبادل القطع الحرفية.">
+  <meta name="theme-color" content="#140E0A">
+  <meta property="og:title" content="متحفي — MATHAFI">
+  <meta property="og:image" content="assets/og-mathafi.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+  <link rel="preload" as="image" href="assets/hero-bg.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<!-- ═══════════ [1] NAVBAR ═══════════ -->
+<header class="nav" id="navbar">
+  <div class="container nav__inner">
+    <a href="index.html" class="logo" aria-label="متحفي - الرئيسية"><img class="logo__img" src="assets/logo-mathafi-dark.png" width="720" height="117" alt="متحفي — MATHAFI"></a>
+
+    <nav class="nav__links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#catalog" data-modal-open="catalog" data-i18n="nav.explore">اكتشف المتحف</a>
+      <a href="#market" data-i18n="nav.market">سوق التحف</a>
+      <a href="#community" data-i18n="nav.community">المتاحف الشخصية</a>
+      <a href="#collections" data-i18n="nav.collections">المجموعات</a>
+      <a href="#map" data-i18n="nav.regions">التراث من كل جهة</a>
+      <a href="game.html">اللعبة</a>
+    </nav>
+
+    <div class="nav__tools">
+      <form class="nav__search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">بحث</label>
+        <input type="search" id="searchInput" placeholder="ابحث عن قطعة…" autocomplete="off">
+      </form>
+      <button class="chip" id="langToggle" type="button" aria-label="تغيير اللغة" data-lang="ar">AR | FR</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="تبديل الوضع">☾</button>
+      <button class="icon-btn" id="favBtn" type="button" aria-label="المفضلة">♡<span class="count" id="favCount" hidden>0</span></button>
+      <button class="btn btn--ghost btn--sm" id="loginBtn" type="button" data-modal-open="dashboard" data-i18n="nav.login">دخول</button>
+      <button class="btn btn--gold btn--sm" type="button" data-modal-open="create" data-i18n="nav.create">أنشئ متحفي</button>
+      <button class="burger" id="burger" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ [2] HERO ═══════════ -->
+<section class="hero" id="hero" aria-labelledby="heroTitle">
+  <div class="hero__bg" data-parallax="0.15" style="background-image:url('assets/hero-bg.jpg')"></div>
+  <div class="hero__glow" data-parallax="0.3" aria-hidden="true"></div>
+  <div class="zellige" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__text">
+      <span class="eyebrow">متحف رقمي مغربي</span>
+      <h1 id="heroTitle" class="display">كل قطعة عندها حكاية…<br><em>وكل واحد عندو متحف</em></h1>
+      <p class="lead">اكتشف التراث المغربي في قاعات ثلاثية الأبعاد، وثّق قطعك الخاصة، وشارك ذاكرتك مع العالم.</p>
+      <div class="hero__cta">
+        <a class="btn btn--gold" href="museum-3d.html" data-i18n="hero.explore">اكتشف المتحف</a>
+        <button class="btn btn--outline" type="button" data-modal-open="create" data-i18n="hero.create">أنشئ متحفي</button>
+      </div>
+      <ul class="hero__chips" aria-label="مميزات المتحف">
+        <li>✦ <span>7 قاعات ثلاثية الأبعاد</span></li>
+        <li>♪ <span>موسيقى مغربية أصلية</span></li>
+        <li>✦ <span>بالعربية والفرنسية</span></li>
+      </ul>
+      <ul class="hero__stats" aria-label="أرقام المنصة">
+        <li><strong data-stat="pieces">0</strong><span>قطعة موثّقة</span></li>
+        <li><strong data-stat="museums">0</strong><span>متحف شخصي</span></li>
+        <li><strong data-stat="regions">0</strong><span>جهة</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <div class="teapot" data-parallax="-0.08">
+        <img src="assets/hero-teapot.webp" alt="إبريق فضي مغربي منقوش" width="896" height="1200" fetchpriority="high">
+      </div>
+      <aside class="glass-card" aria-label="بطاقة القطعة">
+        <h3 id="heroCardTitle" data-dyn>إبريق فضي مغربي</h3>
+        <p id="heroCardMeta" data-dyn>القرن 19 · فاس</p>
+        <button class="btn btn--gold btn--sm" type="button" data-open="a1">اكتشف القصة</button>
+      </aside>
+    </div>
+  </div>
+  <a class="hero__scroll" href="#today" aria-label="اكتشف المزيد"><span></span></a>
+</section>
+
+<!-- شريط متحرك: أقسام المتحف -->
+<div class="marquee" aria-hidden="true"><div class="marquee__track">
+  <div class="marquee__group"><span>الحلي التقليدية</span><i>✦</i><span>الألبسة</span><i>✦</i><span>المخطوطات</span><i>✦</i><span>الصناعة التقليدية</span><i>✦</i><span>القطع التاريخية</span><i>✦</i><span>الصور القديمة</span><i>✦</i></div>
+  <div class="marquee__group"><span>الحلي التقليدية</span><i>✦</i><span>الألبسة</span><i>✦</i><span>المخطوطات</span><i>✦</i><span>الصناعة التقليدية</span><i>✦</i><span>القطع التاريخية</span><i>✦</i><span>الصور القديمة</span><i>✦</i></div>
+</div></div>
+
+<!-- ═══════════ [3] قطعة اليوم ═══════════ -->
+<section class="section section--parchment" id="today" aria-labelledby="todayTitle">
+  <div class="zellige zellige--light" aria-hidden="true"></div>
+  <div class="container split">
+    <figure class="split__media frame">
+      <img id="todayImg" src="assets/piece-of-day.webp" alt="" loading="lazy" data-dyn>
+      <figcaption class="tag-float">قطعة اليوم</figcaption>
+    </figure>
+
+    <article class="split__body">
+      <span class="eyebrow eyebrow--dark">اختيار القيّمين</span>
+      <h2 id="todayTitle" class="title">قطعة اليوم</h2>
+      <h3 id="todayName" class="today-name" data-dyn></h3>
+      <p id="todayStory" data-dyn>طبق خزفي أزرق من ورشات فاس، رُسمت زخارفه يدويًا بالكوبالت، وتتوسطه نجمة ثمانية تحيط بها أوراق نباتية متشابكة. حافظت عليه أربعة أجيال من نفس العائلة.</p>
+
+      <dl class="spec" id="todaySpec" data-dyn>
+        <div><dt>الأصل</dt><dd>فاس</dd></div>
+        <div><dt>الحقبة</dt><dd>القرن 18</dd></div>
+        <div><dt>المادة</dt><dd>خزف مطلي</dd></div>
+        <div><dt>الحالة</dt><dd>جيدة جدًا</dd></div>
+      </dl>
+
+      <div class="row">
+        <button class="btn btn--brown" type="button" id="todayOpen" data-open="a2">اكتشف المزيد</button>
+        <button class="btn btn--ghost-dark" type="button" id="todayFav" data-fav="a2" aria-pressed="false">♡ أضف للمفضلة</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ [4] تجوّل داخل المتحف (Teaser 3D) ═══════════ -->
+<section class="section section--dark" id="tour" aria-labelledby="tourTitle">
+  <div class="container split split--reverse">
+    <a class="tour" href="museum-3d.html" aria-label="ابدأ الجولة الافتراضية">
+      <img src="assets/corridor.webp" alt="ممر المتحف الرقمي" loading="lazy">
+      <span class="tour__play" aria-hidden="true">▶</span>
+      <span class="tour__badge">3D</span>
+    </a>
+
+    <div class="split__body">
+      <span class="eyebrow">تجربة غامرة</span>
+      <h2 id="tourTitle" class="title">تجوّل داخل المتحف</h2>
+      <p>اكتشف أروقة متحفنا الرقمي: قاعات، واجهات زجاجية مضيئة، وقطع تدور أمامك. تنقّل بالسكرول أو باللمس، واقترب من أي قطعة لتسمع حكايتها.</p>
+      <ul class="ticks">
+        <li id="tourSections" data-dyn>6 أقسام: حلي، ألبسة، مخطوطات، صناعة تقليدية…</li>
+        <li>عرض 360° لكل قطعة مع بطاقة تاريخية</li>
+        <li>يعمل على الهاتف والحاسوب</li>
+      </ul>
+      <a class="btn btn--gold" href="museum-3d.html" id="startTour">ابدأ الجولة الافتراضية</a>
+    </div>
+  </div>
+
+  <!-- جولة مشتركة مع الأصدقاء -->
+  <div class="container">
+    <article class="shared-case" id="sharedTour" aria-labelledby="sharedTitle">
+      <div class="shared-case__intro">
+        <span class="eyebrow">مع الأصدقاء</span>
+        <h3 id="sharedTitle" class="title">جولة مشتركة مع أصدقائك</h3>
+        <p>اختر شخصيتك، أنشئ جولة، وابعث الرابط لصديقك لتزورا المتحف معًا في نفس الوقت وتريا بعضكما داخل القاعات.</p>
+        <p class="shared-case__note">لا حاجة لحساب: الرابط وحده يكفي.</p>
+      </div>
+      <div class="shared-case__form">
+        <div class="shared-avatars" role="group" aria-label="اختر شخصيتك">
+          <button class="shared-avatar is-active" type="button" data-avatar="man" aria-pressed="true">
+            <svg viewBox="0 0 64 84" aria-hidden="true"><circle cx="32" cy="12" r="8" fill="#b0805c"/><path d="M24 10a8 8 0 0 1 16 0l-1-4a9 6 0 0 0-14 0z" fill="#241408"/><path d="M23 24h18l3 22H20z" fill="#14555a"/><path d="M23 25l-5 18 5 2 3-14zM41 25l5 18-5 2-3-14z" fill="#14555a"/><path d="M24 46h7l-1 32h-6zM33 46h7l1 32h-6z" fill="#2b2b30"/><path d="M22 78h9v4h-10zM33 78h9v4H32z" fill="#1c1410"/></svg>
+            <span>رجل</span><small>سويتر أخضر غامق</small>
+          </button>
+          <button class="shared-avatar" type="button" data-avatar="woman" aria-pressed="false">
+            <svg viewBox="0 0 64 84" aria-hidden="true"><path d="M21 8c6-5 16-5 22 0l3 30H18z" fill="#241408"/><circle cx="32" cy="14" r="7.5" fill="#c08a63"/><path d="M24 26h16l2 20H22z" fill="#7e2233"/><path d="M24 27l-5 17 5 2 3-13zM40 27l5 17-5 2-3-13z" fill="#7e2233"/><rect x="22" y="44" width="20" height="4" fill="#d9a83c"/><path d="M24 48h7l-1 28h-6zM33 48h7l1 28h-6z" fill="#232c3d"/><path d="M22 76h9v6h-10zM33 76h9v6H32z" fill="#1c1410"/></svg>
+            <span>امرأة</span><small>توب عنابي وشعر طويل</small>
+          </button>
+        </div>
+        <label class="shared-field">اسمك في الجولة
+          <input id="sharedName" type="text" maxlength="24" autocomplete="nickname" placeholder="مثال: خديجة">
+        </label>
+        <div class="shared-actions">
+          <button class="btn btn--gold" type="button" id="sharedCreate">أنشئ جولة مشتركة</button>
+        </div>
+        <div class="shared-invite" id="sharedInvite" hidden>
+          <p><strong>رمز الجولة:</strong> <span id="sharedCode" dir="ltr"></span></p>
+          <label class="shared-field">رابط الدعوة
+            <input id="sharedLink" type="text" readonly dir="ltr">
+          </label>
+          <div class="shared-actions">
+            <button class="btn btn--outline" type="button" id="sharedCopy">نسخ الرابط</button>
+            <button class="btn btn--outline" type="button" id="sharedShare">مشاركة</button>
+            <a class="btn btn--gold" id="sharedEnter" href="museum-3d.html">ادخل الجولة</a>
+          </div>
+        </div>
+        <div class="shared-join">
+          <label class="shared-field">عندك رمز أو رابط؟
+            <input id="sharedJoinCode" type="text" maxlength="120" dir="ltr" placeholder="ABC123">
+          </label>
+          <button class="btn btn--outline" type="button" id="sharedJoin">انضم للجولة</button>
+        </div>
+        <p class="shared-status" id="sharedStatus" role="status" aria-live="polite" data-dyn></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ [5] اكتشف المجموعات ═══════════ -->
+<section class="section" id="collections" aria-labelledby="collTitle">
+  <div class="container">
+    <header class="section__head">
+      <div class="section__headText">
+        <span class="index" aria-hidden="true">01</span>
+        <h2 id="collTitle" class="title">اكتشف المجموعات</h2>
+      </div>
+      <button class="link" type="button" data-modal-open="catalog">عرض جميع المجموعات ←</button>
+    </header>
+
+    <ul class="grid grid--5" role="list">
+      <li><button class="coll" type="button" data-category="photos"      style="background-image:url('assets/coll-photos.webp')"><i class="coll__n" aria-hidden="true">01</i><span>الصور القديمة</span></button></li>
+      <li><button class="coll" type="button" data-category="crafts"      style="background-image:url('assets/coll-crafts.webp')"><i class="coll__n" aria-hidden="true">02</i><span>الصناعة التقليدية</span></button></li>
+      <li><button class="coll" type="button" data-category="clothes"     style="background-image:url('assets/coll-clothes.webp')"><i class="coll__n" aria-hidden="true">03</i><span>الألبسة</span></button></li>
+      <li><button class="coll" type="button" data-category="manuscripts" style="background-image:url('assets/coll-manuscripts.webp')"><i class="coll__n" aria-hidden="true">04</i><span>المخطوطات</span></button></li>
+      <li><button class="coll" type="button" data-category="jewelry"     style="background-image:url('assets/coll-jewelry.webp')"><i class="coll__n" aria-hidden="true">05</i><span>الحلي التقليدية</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ [6] متاحف من المجتمع ═══════════ -->
+<section class="section section--parchment" id="community" aria-labelledby="commTitle">
+  <div class="zellige zellige--light" aria-hidden="true"></div>
+  <div class="container">
+    <header class="section__head">
+      <div class="section__headText">
+        <span class="index" aria-hidden="true">02</span>
+        <h2 id="commTitle" class="title">متاحف من المجتمع</h2>
+      </div>
+      <button class="link link--dark" type="button" data-modal-open="dashboard">متحفي الخاص ←</button>
+    </header>
+
+    <div class="grid grid--3" id="communityGrid" data-dyn>
+      <article class="museum-card">
+        <div class="museum-card__cover" style="background-image:url('assets/room-1.webp')"></div>
+        <img class="avatar" src="assets/user-1.webp" alt="" width="64" height="64" loading="lazy">
+        <div class="museum-card__body">
+          <h3>متحف الحاج إدريس</h3>
+          <p class="muted">48 قطعة · فاس</p>
+        </div>
+      </article>
+      <article class="museum-card">
+        <div class="museum-card__cover" style="background-image:url('assets/room-2.webp')"></div>
+        <img class="avatar" src="assets/user-2.webp" alt="" width="64" height="64" loading="lazy">
+        <div class="museum-card__body">
+          <h3>خزانة سلمى</h3>
+          <p class="muted">31 قطعة · الصويرة</p>
+        </div>
+      </article>
+      <article class="museum-card">
+        <div class="museum-card__cover" style="background-image:url('assets/room-3.webp')"></div>
+        <img class="avatar" src="assets/user-3.webp" alt="" width="64" height="64" loading="lazy">
+        <div class="museum-card__body">
+          <h3>ذاكرة الأطلس</h3>
+          <p class="muted">67 قطعة · ميدلت</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ [7] قطع تستحق حكاية جديدة (Marketplace) ═══════════ -->
+<section class="section" id="market" aria-labelledby="marketTitle">
+  <div class="container">
+    <header class="section__head">
+      <div class="section__headText">
+        <span class="index" aria-hidden="true">03</span>
+        <h2 id="marketTitle" class="title">قطع تستحق حكاية جديدة</h2>
+      </div>
+      <button class="link" type="button" data-modal-open="catalog" data-filter-market="1">عرض السوق ←</button>
+    </header>
+
+    <div class="grid grid--3" id="marketGrid" data-dyn></div>
+  </div>
+</section>
+
+<!-- ═══════════ [8] التراث من كل جهة (Carte) ═══════════ -->
+<section class="section section--dark" id="map" aria-labelledby="mapTitle">
+  <div class="container split">
+    <div class="split__body">
+      <span class="eyebrow">خريطة التراث</span>
+      <h2 id="mapTitle" class="title">التراث من كل جهة</h2>
+      <p>من الريف إلى الصحراء، لكل جهة قطعها وحكاياتها. اضغط على مدينة لتصفّح ما يحفظه أهلها.</p>
+      <p class="map-info" id="mapInfo" aria-live="polite" data-dyn>اختر جهة من الخريطة</p>
+      <button class="btn btn--gold" type="button" data-modal-open="catalog">استكشف الخريطة</button>
+    </div>
+
+    <div class="map" id="moroccoMap">
+      <img src="assets/morocco-map.webp" alt="خريطة المغرب" loading="lazy">
+      <button class="pin" type="button" data-region="tanger"     style="--x:65%;--y:3%"  aria-label="طنجة"><span>طنجة</span></button>
+      <button class="pin" type="button" data-region="rabat"      style="--x:58%;--y:17%" aria-label="الرباط"><span>الرباط</span></button>
+      <button class="pin" type="button" data-region="fes"        style="--x:67%;--y:17%" aria-label="فاس"><span>فاس</span></button>
+      <button class="pin" type="button" data-region="marrakech"  style="--x:56%;--y:28%" aria-label="مراكش"><span>مراكش</span></button>
+      <button class="pin" type="button" data-region="essaouira"  style="--x:46%;--y:29%" aria-label="الصويرة"><span>الصويرة</span></button>
+      <button class="pin" type="button" data-region="dakhla"     style="--x:14%;--y:86%" aria-label="الداخلة"><span>الداخلة</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ [9] CTA FINAL ═══════════ -->
+<section class="cta" id="cta" aria-labelledby="ctaTitle">
+  <div class="zellige" aria-hidden="true"></div>
+  <div class="container cta__inner">
+    <h2 id="ctaTitle" class="display display--sm">أنشئ متحفك اليوم</h2>
+    <p class="lead">ابدأ بقطعة واحدة، وخلّي حكايتها توصل لكل من يهمّه التراث.</p>
+    <button class="btn btn--gold btn--lg" type="button" data-modal-open="create">ابدأ الآن</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ [10] FOOTER ═══════════ -->
+<footer class="footer" id="about">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="index.html" class="logo logo--footer"><img class="logo__img" src="assets/logo-mathafi-dark.png" width="720" height="117" alt="متحفي — MATHAFI"></a>
+      <p>منصة مغربية لحفظ التراث ومشاركته عبر متاحف رقمية شخصية وتجارب ثلاثية الأبعاد.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="روابط سريعة">
+      <h4>روابط سريعة</h4>
+      <a href="museum-3d.html">الجولة الافتراضية</a>
+      <a href="#market">سوق التحف</a>
+      <a href="#collections">المجموعات</a>
+      <a href="#map">التراث من كل جهة</a>
+    </nav>
+
+    <nav class="footer__col" aria-label="معلومات">
+      <h4>معلومات</h4>
+      <a href="#about">عن متحفي</a>
+      <a href="mailto:contact@mathafi.ma">اتصل بنا</a>
+      <a href="#" data-soon>الشروط والخصوصية</a>
+      <a href="music-credits.html">الموسيقى والحقوق</a>
+    </nav>
+
+    <div class="footer__col">
+      <h4>النشرة البريدية</h4>
+      <form class="newsletter" id="newsForm">
+        <label class="sr-only" for="newsEmail">البريد الإلكتروني</label>
+        <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني" required>
+        <button class="btn btn--gold btn--sm" type="submit">اشترك</button>
+      </form>
+      <div class="social">
+        <a href="#" data-soon aria-label="Instagram">IG</a>
+        <a href="#" data-soon aria-label="Facebook">FB</a>
+        <a href="#" data-soon aria-label="YouTube">YT</a>
+      </div>
+    </div>
+  </div>
+  <p class="footer__copy">© 2026 متحفي — MATHAFI. جميع الحقوق محفوظة.</p>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════════════════
+     MODALS & VUES (contenu dynamique géré par js/app.js)
+     ═══════════════════════════════════════════════════════════ -->
+<div class="modal" id="modalOverlay" hidden>
+
+  <!-- 1) استكشف القطع : Catalogue + filtres -->
+  <section class="sheet sheet--wide" id="modal-catalog" role="dialog" aria-modal="true" aria-labelledby="catalogTitle" hidden>
+    <button class="sheet__close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+    <h2 id="catalogTitle" class="title">استكشف القطع</h2>
+
+    <div class="cat-chips" id="catChips" role="group" aria-label="الفئات"></div>
+    <form class="filters" id="catalogFilters">
+      <label>الفئة
+        <select name="category">
+          <option value="">الكل</option>
+          <option value="photos">الصور القديمة</option>
+          <option value="crafts">الصناعة التقليدية</option>
+          <option value="clothes">الألبسة</option>
+          <option value="manuscripts">المخطوطات</option>
+          <option value="jewelry">الحلي التقليدية</option>
+          <option value="historic">القطع التاريخية</option>
+        </select>
+      </label>
+      <label>الجهة
+        <select name="region">
+          <option value="">الكل</option>
+          <option value="فاس">فاس</option>
+          <option value="مراكش">مراكش</option>
+          <option value="الصويرة">الصويرة</option>
+          <option value="الرباط">الرباط</option>
+          <option value="طنجة">طنجة</option>
+          <option value="الداخلة">الداخلة</option>
+        </select>
+      </label>
+      <label>الحقبة
+        <select name="era">
+          <option value="">الكل</option>
+          <option value="17">القرن 17</option>
+          <option value="18">القرن 18</option>
+          <option value="19">القرن 19</option>
+          <option value="20">القرن 20</option>
+        </select>
+      </label>
+      <label>الترتيب
+        <select name="sort">
+          <option value="">الافتراضي</option>
+          <option value="new">الأحدث</option>
+          <option value="price-asc">السعر: من الأقل</option>
+          <option value="price-desc">السعر: من الأعلى</option>
+          <option value="title">الاسم</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="forSale"> للبيع فقط</label>
+      <button class="btn btn--ghost-dark btn--sm" type="reset">إعادة ضبط</button>
+    </form>
+
+    <p class="muted" id="catalogCount" aria-live="polite" data-dyn></p>
+    <div class="grid grid--4" id="catalogGrid" data-dyn></div>
+  </section>
+
+  <!-- 2) تفاصيل القطعة -->
+  <section class="sheet sheet--detail" id="modal-detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+    <button class="sheet__close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+    <div class="detail" id="detailBody" data-dyn></div>
+  </section>
+
+  <!-- 3) أنشئ متحفك -->
+  <section class="sheet" id="modal-create" role="dialog" aria-modal="true" aria-labelledby="createTitle" hidden>
+    <button class="sheet__close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+    <h2 id="createTitle" class="title">أنشئ متحفك</h2>
+    <p class="muted">أضف قطعتك الأولى: صورة، عنوان وحكاية. تُحفظ على جهازك.</p>
+
+    <form class="form" id="createForm" novalidate>
+      <label>صورة القطعة
+        <input type="file" name="photo" accept="image/*" required>
+      </label>
+      <img class="form__preview" id="createPreview" alt="معاينة الصورة" hidden>
+      <label>عنوان القطعة
+        <input type="text" name="title" maxlength="80" required placeholder="مثال: إبريق جدّي">
+      </label>
+      <div class="form__row">
+        <label>الجهة
+          <select name="region" required>
+            <option value="">اختر…</option>
+            <option value="فاس">فاس</option><option value="مراكش">مراكش</option><option value="الصويرة">الصويرة</option>
+            <option value="الرباط">الرباط</option><option value="طنجة">طنجة</option><option value="الداخلة">الداخلة</option>
+          </select>
+        </label>
+        <label>الفئة
+          <select name="category" required>
+            <option value="">اختر…</option>
+            <option value="photos">الصور القديمة</option>
+            <option value="crafts">الصناعة التقليدية</option>
+            <option value="clothes">الألبسة</option>
+            <option value="manuscripts">المخطوطات</option>
+            <option value="jewelry">الحلي التقليدية</option>
+          </select>
+        </label>
+      </div>
+      <label>الحكاية
+        <textarea name="story" rows="4" maxlength="600" required placeholder="احكِ قصة هذه القطعة…"></textarea>
+      </label>
+      <p class="form__error" id="createError" role="alert" hidden data-dyn></p>
+      <button class="btn btn--gold" type="submit">أضف إلى متحفي</button>
+    </form>
+  </section>
+
+  <!-- 4) Dashboard -->
+  <section class="sheet sheet--wide" id="modal-dashboard" role="dialog" aria-modal="true" aria-labelledby="dashTitle" hidden>
+    <button class="sheet__close" type="button" data-modal-close aria-label="إغلاق">✕</button>
+    <h2 id="dashTitle" class="title">فضائي الشخصي</h2>
+
+    <div class="tabs" role="tablist" aria-label="أقسام الفضاء الشخصي">
+      <button role="tab" class="tab is-active" aria-selected="true"  data-tab="museum" data-fr="Mon musée">متحفي</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="listings">عروضي</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="favs">مفضلتي</button>
+      <button role="tab" class="tab" aria-selected="false" data-tab="stats">إحصائيات</button>
+    </div>
+
+    <div class="tabpanel" id="tab-museum"   role="tabpanel" data-dyn></div>
+    <div class="tabpanel" id="tab-listings" role="tabpanel" data-dyn hidden></div>
+    <div class="tabpanel" id="tab-favs"     role="tabpanel" data-dyn hidden></div>
+    <div class="tabpanel" id="tab-stats"    role="tabpanel" data-dyn hidden></div>
+  </section>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="الرجوع للأعلى" hidden>↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden data-dyn></div>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script src="js/shared.js"></script>
+<script src="js/music.js"></script>
+</body>
+</html>
