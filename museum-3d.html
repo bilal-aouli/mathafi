@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>الجولة الافتراضية — متحفي | Visite virtuelle</title>
 <link rel="icon" href="assets/favicon-64.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -11,8 +12,26 @@
   :root{--gold:#C9A45C;--gold2:#E7D0A0;--brass:#B08A3A;--bg:#0C0906;--ink:#120D08;
         --line:rgba(201,164,92,.34);--line2:rgba(201,164,92,.16);--ivory:#F6F1E6;--mut:#B9A98F}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%;background:var(--bg);color:#F1E8D8;font-family:Cairo,system-ui,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  /* Bilal/iPhone: الصفحة ما خاصهاش تscrollا أبداً — أول سحبة بصبع واحد
+     كانت كتscrollي الصفحة/المتصفح وما كتدوّرش. body مثبّتة fixed. */
+  html{height:100dvh;overflow:hidden;overscroll-behavior:none}
+  body{position:fixed;inset:0;width:100%;height:100dvh;background:var(--bg);color:#F1E8D8;font-family:Cairo,system-ui,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   #stage{position:fixed;inset:0;touch-action:none}
+  .ui,.tools,#artMarks,#rotateBtns{touch-action:none}
+  /* أزرار تدوير ⟲ ⟳: بديل مضمون إلا المتصفح حبس gesture السحب */
+  #rotateBtns{display:none;position:fixed;z-index:7;right:max(68px,calc(env(safe-area-inset-right) + 68px));bottom:max(16px,env(safe-area-inset-bottom));gap:.45rem;direction:ltr}
+  @media(pointer:coarse){#rotateBtns{display:flex}}
+  .rotBtn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:rgba(12,9,6,.78);color:var(--gold2);font-size:1.45rem;line-height:1;display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .rotBtn:active{background:rgba(201,164,92,.35);color:#F6EFDF}
+  .rotBtn--follow{width:44px;height:44px;font-size:1.05rem;align-self:center;opacity:.75}
+  .rotBtn--follow[aria-pressed="true"]{opacity:1;border-color:var(--gold);background:rgba(201,164,92,.28)}
+  #micLive{position:fixed;z-index:8;right:max(14px,env(safe-area-inset-right));top:max(64px,calc(env(safe-area-inset-top) + 56px));padding:.42rem .8rem;border-radius:999px;border:1px solid #c0392b;background:rgba(90,10,10,.88);color:#ffe9e9;font-weight:700;font-size:.78rem;touch-action:none}
+  #micLive.speaking{background:rgba(160,20,20,.95);box-shadow:0 0 0 4px rgba(192,57,43,.35)}
+  #sharedMic3d[aria-pressed="true"]{background:#7e2233;border-color:#e08a9a;color:#ffe9e9}
+  #sharedMic3d.speaking{box-shadow:0 0 0 3px rgba(192,57,43,.55)}
+  .sh-mic-state{font-size:.8rem;color:var(--gold2)}
+  #touchDebug{position:fixed;z-index:99;left:8px;top:max(8px,env(safe-area-inset-top));max-width:78vw;padding:.45rem .6rem;border-radius:8px;background:rgba(0,0,0,.82);color:#9fe870;font:11px/1.5 ui-monospace,Menlo,monospace;direction:ltr;text-align:left;pointer-events:none;white-space:pre-wrap;word-break:break-all}
+  @media(max-height:500px) and (orientation:landscape){.rotBtn{width:46px;height:46px;font-size:1.2rem}.rotBtn--follow{width:38px;height:38px}#rotateBtns{bottom:max(10px,env(safe-area-inset-bottom))}}
   #stage canvas{display:block;touch-action:none}
   button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 
@@ -695,6 +714,10 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brass)}
     <button class="btn btn--solid" id="sharedCreate3d" type="button" data-i18n="createShared">أنشئ جولة مشتركة</button>
     <button class="btn" id="sharedLeave3d" type="button" data-i18n="leaveShared" hidden>غادر الجولة</button>
   </div>
+  <div class="sh-row">
+    <button class="btn" id="sharedMic3d" type="button" aria-pressed="false">🎤 <span data-i18n="mic">الميكروفون</span></button>
+    <span class="sh-mic-state" id="sharedMicState" role="status"></span>
+  </div>
   <div id="sharedInvite3d" hidden>
     <p><span data-i18n="roomCode">رمز الجولة:</span> <b id="sharedCode3d" dir="ltr"></b></p>
     <label class="sh-field"><span data-i18n="inviteLink">رابط الدعوة</span>
@@ -721,6 +744,13 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brass)}
 
 <div id="guideTag" hidden></div><div id="glbState" role="status" hidden></div>
 <div class="ui hintbar"><span id="hint"></span></div>
+<div id="rotateBtns" aria-label="تدوير الكاميرا / Tourner la caméra">
+  <button class="rotBtn" id="rotLeft" type="button" data-rot="1" aria-label="دوّر لليسار / Tourner à gauche">⟲</button>
+  <button class="rotBtn rotBtn--follow" id="followBtn" type="button" aria-pressed="true" aria-label="الكاميرا تتبع الشخصية / Caméra suit le personnage" title="🧭">🧭</button>
+  <button class="rotBtn" id="rotRight" type="button" data-rot="-1" aria-label="دوّر لليمين / Tourner à droite">⟳</button>
+</div>
+<div id="touchDebug" hidden></div>
+<button id="micLive" type="button" hidden aria-label="الميكروفون خدام — اضغط للكتم / Micro actif — toucher pour couper">🎤 <span data-i18n="micLive">الميكروفون خدام</span></button>
 <div id="joy" aria-label="joystick"><i class="joyDir joyDir--u"></i><i class="joyDir joyDir--d"></i><i class="joyDir joyDir--l"></i><i class="joyDir joyDir--r"></i><div id="joyKnob"></div></div>
 
 <div id="fallback">
@@ -1053,16 +1083,17 @@ window.MATHAFI_TEX = {
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer:coarse)').matches;
+  const TOUR_V = '202612241610';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
   const weak = touch || (navigator.hardwareConcurrency || 4) <= 4;
 
   let lang = store.get('lang', 'ar') === 'fr' ? 'fr' : 'ar';
   const I18N = {
     ar: { back: '→ رجوع', loading: 'جاري تحضير القاعات…', court: 'الفناء', my: 'متحفي', pieces: 'قطعة', story: 'اكتشف القصة', close: 'رجوع', favAdd: '♡ أضف للمفضلة', favRm: '♥ فـ المفضلة',
-          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد للتدوير · المس قطعة أو باب',
-          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا' },
+          era: 'الفترة', origin: 'الأصل', region: 'الجهة', hintDesk: 'WASD للمشي · اسحب للنظر · انقر على قطعة أو باب', hintTouch: 'عصا اليسار للمشي · جرّ بصبع واحد أو ⟲ ⟳ للتدوير · المس قطعة أو باب',
+          lock: '🖱 قفل الفأرة', unlock: '🖱 تحرير', empty: 'متحفك خاوي. زيد قطعك من الموقع.', add: '＋ أضف قطعة', map: 'خريطة المتحف', fallback: 'جهازك ما كيدعمش 3D. هادي صورة ديال المتحف.', kicker: 'قطعة من المتحف', enter: 'ادخل المتحف', sharedBtn: '👥 جولة مشتركة', sharedTitle: 'جولة مشتركة مع أصدقائك', sharedIntro: 'اختر شخصيتك واسمك، أنشئ جولة وابعث الرابط لصديقك، أو انضم برمز.', man: 'رجل', manSub: 'سويتر أخضر غامق', woman: 'امرأة', womanSub: 'توب عنابي وشعر طويل', wave: '👋 سلّم', yourName: 'اسمك في الجولة', createShared: 'أنشئ جولة مشتركة', leaveShared: 'غادر الجولة', roomCode: 'رمز الجولة:', inviteLink: 'رابط الدعوة', copyLink: 'نسخ الرابط', share: 'مشاركة', joinCode: 'عندك رمز أو رابط؟', joinShared: 'انضم للجولة', send: 'ابعث', chatPh: 'اكتب رسالة لصديقك…', visitor: 'زائر', waiting: 'الجولة واجدة. ابعث الرابط لصديقك وانتظره هنا…', connecting: 'كنتصلو بالجولة…', connected: 'راك فـ الجولة المشتركة ✦', friendJoined: 'دخل للجولة', friendLeft: 'غادر الجولة', notFound: 'ما لقيناش هاد الجولة. تأكد من الرمز، أو خاص صاحب الجولة يكون داخل.', connFail: 'ما قدرناش نتصلو. تأكد من الإنترنت وحاول مرة أخرى.', copied: 'تنسخ الرابط ✦', needCode: 'دخّل رمز الجولة أو الصق الرابط', left: 'غادرتي الجولة المشتركة', codeTaken: 'هاد الرمز مستعمل. أنشئ جولة جديدة.', friendsHere: 'معاك دابا:', alone: 'بوحدك دابا — ابعث الرابط لصديقك', shareTitle: 'جولة مشتركة في متحفي', shareText: 'تعالَ نزور متحفي معًا في جولة مشتركة:', viewThird: '🧍 منظور الشخص الثالث', viewFirst: '👁 منظور الشخص الأول', recenter: '◎ رجّع الكاميرا', mic: 'الميكروفون', micLive: 'الميكروفون خدام', micOnMsg: '🎤 الميكروفون خدام — صحابك كيسمعوك', micOffMsg: 'الميكروفون مسكوت', micDenied: 'ما عطيتيناش إذن الميكروفون. فعّلو من إعدادات المتصفح وحاول مرة أخرى.', micNone: 'ما لقينا حتى ميكروفون فـ هاد الجهاز.', micFail: 'ما قدرناش نشغلو الميكروفون. حاول مرة أخرى.' },
     fr: { back: '← Retour', loading: 'Préparation des salles…', court: 'Cour', my: 'Mon musée', pieces: 'pièces', story: 'Voir l’histoire', close: 'Retour', favAdd: '♡ Ajouter aux favoris', favRm: '♥ Dans mes favoris',
-          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · glisser à un doigt pour tourner · toucher une pièce ou une porte',
-          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer' }
+          era: 'Époque', origin: 'Origine', region: 'Région', hintDesk: 'WASD pour marcher · glisser pour regarder · cliquer sur une pièce ou une porte', hintTouch: 'Joystick à gauche · glisser à un doigt ou ⟲ ⟳ pour tourner · toucher une pièce ou une porte',
+          lock: '🖱 Verrouiller', unlock: '🖱 Libérer', empty: 'Votre musée est vide. Ajoutez des pièces depuis le site.', add: '＋ Ajouter une pièce', map: 'Plan du musée', fallback: 'Votre appareil ne supporte pas la 3D. Voici une image du musée.', kicker: 'Pièce du musée', enter: 'Entrer dans le musée', sharedBtn: '👥 Visite partagée', sharedTitle: 'Visite partagée avec vos amis', sharedIntro: 'Choisissez votre personnage et votre nom, créez une visite et envoyez le lien à un ami, ou rejoignez avec un code.', man: 'Homme', manSub: 'Pull vert foncé', woman: 'Femme', womanSub: 'Haut bordeaux, cheveux longs', wave: '👋 Saluer', yourName: 'Votre nom dans la visite', createShared: 'Créer une visite partagée', leaveShared: 'Quitter la visite', roomCode: 'Code de la visite :', inviteLink: 'Lien d’invitation', copyLink: 'Copier le lien', share: 'Partager', joinCode: 'Vous avez un code ou un lien ?', joinShared: 'Rejoindre la visite', send: 'Envoyer', chatPh: 'Écrivez à votre ami…', visitor: 'Visiteur', waiting: 'La visite est prête. Envoyez le lien à votre ami et attendez-le ici…', connecting: 'Connexion à la visite…', connected: 'Vous êtes dans la visite partagée ✦', friendJoined: 'a rejoint la visite', friendLeft: 'a quitté la visite', notFound: 'Visite introuvable. Vérifiez le code, ou l’hôte doit être présent.', connFail: 'Connexion impossible. Vérifiez Internet et réessayez.', copied: 'Lien copié ✦', needCode: 'Entrez le code ou collez le lien', left: 'Vous avez quitté la visite partagée', codeTaken: 'Ce code est déjà utilisé. Créez une nouvelle visite.', friendsHere: 'Avec vous :', alone: 'Vous êtes seul(e) — envoyez le lien à un ami', shareTitle: 'Visite partagée à Mathafi', shareText: 'Viens visiter Mathafi avec moi en visite partagée :', viewThird: '🧍 Vue 3e personne', viewFirst: '👁 Vue 1re personne', recenter: '◎ Recentrer', mic: 'Micro', micLive: 'Micro actif', micOnMsg: '🎤 Micro actif — vos amis vous entendent', micOffMsg: 'Micro coupé', micDenied: 'Micro refusé. Autorisez-le dans les réglages du navigateur puis réessayez.', micNone: 'Aucun micro trouvé sur cet appareil.', micFail: 'Impossible d’activer le micro. Réessayez.' }
   };
   const tr = k => I18N[lang][k] || k;
   const FIELD = { title: 'title', story: 'story', origin: 'origin', era: 'eraLabel', region: 'region' };
@@ -3996,7 +4027,8 @@ window.MATHAFI_TEX = {
   function fillRooms() { const el = $('roomSel'); el.textContent = ''; rooms.forEach(r => el.add(new Option(nameOf(r.key, lang), r.key))); if (state.room) el.value = state.room.key; }
 
   /* ───────── 16. Contrôles: clavier / souris / pointer-lock / joystick / tap ───────── */
-  const input = { keys: {}, jx: 0, jy: 0, locked: false };
+  const input = { keys: {}, jx: 0, jy: 0, locked: false, rotBtn: 0, dragging: false, lastDragEnd: 0,
+                  autoFollow: store.get('autoFollow', true) !== false, lockOn: false, lockFace: 0, lockJoyAng: 0 };
   const cam = { x: state.x, y: EYE, z: state.z, yaw: 0, pitch: 0 };
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); ray.far = 45;
   function pickAt(cx, cy) {
@@ -4038,9 +4070,9 @@ window.MATHAFI_TEX = {
     let hoverT = 0;
     const ptrs = new Map(); let pinchD = 0;
     el.style.touchAction = 'none';
-    const touchSens = () => Math.max(.0075, Math.min(.011, 6.2832 / (1.6 * Math.max(320, innerWidth)))); // 360° ≈ 1.6 عرض شاشة
+    const touchSens = () => Math.max(.0095, Math.min(.0165, 6.2832 / (1.15 * Math.max(320, innerWidth)))); // 360° ≈ 1.15 عرض شاشة — حساسية عالية، التدوير يبان من أول حركة
     const dragStart = (id, x, y) => {
-      dragVel.yaw = 0; dragVel.pitch = 0;
+      dragVel.yaw = 0; dragVel.pitch = 0; input.dragging = true;
       ptrs.set(id, { x, y, sx: x, sy: y, t: performance.now(), smx: 0, smy: 0, vyaw: 0, vpitch: 0 });
       if (ptrs.size === 2) { const a = [...ptrs.values()]; pinchD = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
     };
@@ -4067,12 +4099,14 @@ window.MATHAFI_TEX = {
       const single = ptrs.size === 1;
       if (single && d.vyaw) { dragVel.yaw = d.vyaw; dragVel.pitch = d.vpitch || 0; }
       ptrs.delete(id); pinchD = 0;
+      if (!ptrs.size) { input.dragging = false; input.lastDragEnd = performance.now(); }
       // إلا بقى صبع من pinch: نصفّرو موضعو باش يكمل التدوير بلا قفزة
       ptrs.forEach(o => { o.smx = 0; o.smy = 0; o.vyaw = 0; o.vpitch = 0; });
       return { single, moved: Math.hypot(x - d.sx, y - d.sy), dt: performance.now() - d.t };
     };
     /* فأرة/قلم: Pointer Events على النافذة (السحب من أي بلاصة) */
-    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#joy,#minimap,.mm-music,.mm-credits');
+    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#joy,#minimap,.mm-music,.mm-credits,#rotateBtns');
+    const isScrollable = t => t && t.closest && t.closest('#sharedPanel,.hud__body,.mm-credits,input,select,textarea');
     let suppressClickUntil = 0;
     addEventListener('click', e => { if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('pointerdown', e => {
@@ -4094,19 +4128,40 @@ window.MATHAFI_TEX = {
     addEventListener('pointerup', pup); addEventListener('pointercancel', pup);
 
     /* لمس: Touch Events صريحة (iOS Safari / in-app browser) */
+    /* ?debug=1: overlay كيبين آخر touch (نوع/identifier/dx/yaw/scroll) للتشخيص على الجهاز الحقيقي */
+    const dbgOn = /[?&]debug(=1)?(&|$)/.test(location.search);
+    const dbgEl = $('touchDebug');
+    if (dbgOn && dbgEl) { dbgEl.hidden = false; dbgEl.textContent = 'Mathafi tour v' + TOUR_V + '\ndrag one finger…'; }
+    const dbgTouch = (type, t, dx) => {
+      if (!dbgOn) return;
+      const info = { v: TOUR_V, type, id: t ? t.identifier : null, x: t ? Math.round(t.clientX) : null,
+        y: t ? Math.round(t.clientY) : null, dx: dx == null ? null : Math.round(dx),
+        yawDeg: Math.round(state.yaw * 180 / Math.PI), scrollY: Math.round(scrollY),
+        win: innerWidth + 'x' + innerHeight, ptrs: ptrs.size,
+        target: t && t.target ? (t.target.id || t.target.className || t.target.tagName) : null };
+      window.__touchDebug = info;
+      if (dbgEl) dbgEl.textContent = 'Mathafi tour v' + info.v + '\n' + type + ' id=' + info.id + ' x=' + info.x + ' y=' + info.y +
+        '\ndx=' + info.dx + ' yaw=' + info.yawDeg + '° scrollY=' + info.scrollY + '\n' + info.win + ' ptrs=' + info.ptrs + ' on ' + info.target;
+    };
+    /* قفل scroll الصفحة نهائياً فـ الجولة: أول سحبة ما خاصهاش تscrollي المتصفح */
+    addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); }, { passive: true });
+    document.addEventListener('touchmove', e => { if (!isScrollable(e.target)) e.preventDefault(); }, { passive: false });
     let lastTap = { t: 0, x: 0, y: 0 };
     const touchTargets = new Map();                            // identifier -> عنصر البداية (زر/رابط/marker)
     document.addEventListener('touchstart', e => {
+      let ours = false;
       for (const t of e.changedTouches) {
-        if (isUI(t.target)) continue;                          // joystick/panel/HUD عندهم معالجتهم
+        dbgTouch('touchstart', t, 0);
+        if (isUI(t.target)) continue;                          // joystick/panel/HUD/أزرار التدوير عندهم معالجتهم
+        ours = true;
         touchTargets.set(t.identifier, t.target);
         dragStart('t' + t.identifier, t.clientX, t.clientY);
       }
-      if (touchTargets.size) e.preventDefault();               // لا scroll لا zoom لا double-tap-zoom
+      if (ours) e.preventDefault();                            // لا scroll لا zoom لا double-tap-zoom — من أول صبع
     }, { passive: false });
     document.addEventListener('touchmove', e => {
       let ours = false;
-      for (const t of e.changedTouches) if (ptrs.has('t' + t.identifier)) { ours = true; dragMove('t' + t.identifier, t.clientX, t.clientY, touchSens()); }
+      for (const t of e.changedTouches) if (ptrs.has('t' + t.identifier)) { ours = true; const d0 = ptrs.get('t' + t.identifier); dragMove('t' + t.identifier, t.clientX, t.clientY, touchSens()); dbgTouch('touchmove', t, t.clientX - d0.sx); }
       if (ours) e.preventDefault();
     }, { passive: false });
     const tend = e => {
@@ -4115,7 +4170,7 @@ window.MATHAFI_TEX = {
         const id = 't' + t.identifier; if (!ptrs.has(id)) continue;
         ours = true;
         const target = touchTargets.get(t.identifier); touchTargets.delete(t.identifier);
-        const r = dragEnd(id, t.clientX, t.clientY);
+        const r = dragEnd(id, t.clientX, t.clientY); dbgTouch(e.type, t, r ? r.moved : null);
         if (e.type === 'touchcancel' || !r) continue;
         if (r.moved > 8) suppressClickUntil = performance.now() + 350;
         if (r.single && r.moved < 8) {                                   // tap: بلا حد زمني صارم (jank كيأخر touchend)
@@ -4142,6 +4197,25 @@ window.MATHAFI_TEX = {
     document.addEventListener('pointerlockchange', () => { input.locked = document.pointerLockElement === el; lb.textContent = input.locked ? tr('unlock') : tr('lock'); });
     const vb = $('viewBtn'); if (vb) vb.onclick = () => setView(viewMode === 'third' ? 'first' : 'third');
     const rb = $('recenterBtn'); if (rb) rb.onclick = () => recenterCam();
+    /* أزرار تدوير ⟲ ⟳ (hold): بديل مضمون إلا المتصفح حبس gesture السحب.
+       touchstart صريح بـ preventDefault — خدامة حتى إلا drag ما خدامش. */
+    document.querySelectorAll('.rotBtn[data-rot]').forEach(b => {
+      const dir = +b.dataset.rot;
+      const on = e => { e.preventDefault(); e.stopPropagation(); input.rotBtn = dir; dragVel.yaw = 0; dbgTouch('rotBtn' + (dir > 0 ? 'L' : 'R'), e.changedTouches ? e.changedTouches[0] : e, dir); };
+      const off = e => { if (input.rotBtn === dir) input.rotBtn = 0; input.lastDragEnd = performance.now(); if (e.cancelable) e.preventDefault(); };
+      b.addEventListener('touchstart', on, { passive: false });
+      b.addEventListener('touchend', off, { passive: false });
+      b.addEventListener('touchcancel', off, { passive: false });
+      b.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') on(e); });
+      b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
+      b.addEventListener('contextmenu', e => e.preventDefault());
+    });
+    const fb = $('followBtn');
+    if (fb) {
+      const paintFollow = () => fb.setAttribute('aria-pressed', input.autoFollow ? 'true' : 'false');
+      paintFollow();
+      fb.addEventListener('click', () => { input.autoFollow = !input.autoFollow; store.set('autoFollow', input.autoFollow); paintFollow(); });
+    }
     el.addEventListener('dblclick', () => recenterCam());
 
     /* joystick افتراضي (موبايل) */
@@ -4164,6 +4238,7 @@ window.MATHAFI_TEX = {
       state.yaw += dragVel.yaw * dt; state.pitch = Math.max(-.85, Math.min(.85, state.pitch + dragVel.pitch * dt));
       const dec = Math.exp(-5.0 * dt); dragVel.yaw *= dec; dragVel.pitch *= dec;
     }
+    if (input.rotBtn && !state.inspect) { state.yaw += input.rotBtn * 2.2 * dt; dragVel.yaw = 0; }   // ⟲ ⟳ hold-to-rotate
     const k = input.keys; let f = (k.w || k.arrowup ? 1 : 0) - (k.s || k.arrowdown ? 1 : 0) + input.jy, r = (k.d ? 1 : 0) - (k.a ? 1 : 0) + input.jx;
     const jm = Math.hypot(input.jx, input.jy); if (jm < .14) { f -= input.jy; r -= input.jx; }   // deadzone العصا
     const turn = (k.arrowleft ? 1 : 0) - (k.arrowright ? 1 : 0); if (turn && !state.inspect) state.yaw += turn * 1.8 * dt;
@@ -4173,10 +4248,30 @@ window.MATHAFI_TEX = {
       if (d < .3) { state.path.shift(); if (!state.path.length) { state.path = null; const cb = state.onArrive; state.onArrive = null; if (cb) cb(); } }
       else { sp = 3.6; tx = dx / d * sp; tz = dz / d * sp; state.yaw += wrapPi(Math.atan2(-dx, -dz) - state.yaw) * (1 - Math.exp(-5 * dt)); state.pitch *= .94; }
     } else if ((f || r) && !state.inspect) {
-      const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
-      let mx = fx * f + rx * r, mz = fz * f + rz * r; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
-      const mag = Math.min(1, Math.hypot(f, r)); tx = mx * sp * Math.max(.35, mag); tz = mz * sp * Math.max(.35, mag);   // سرعة تناسبية مع العصا
+      const joyActive = jm >= .14;
+      if (joyActive) {
+        /* عصا المشي: اتجاه المشي كيتقفل فـ العالم ملي كتبدا/كتبدل زاوية العصا،
+           والكاميرا كتسهّل ورا الشخصية (auto-follow) — الجولة كتلعب بالعصا
+           بوحدها بلا ما تحتاج gesture تدوير. كيوقف ملي كتسحب/كتدوّر يدوياً. */
+        const joyAng = Math.atan2(input.jx, input.jy);
+        if (!input.lockOn || Math.abs(wrapPi(joyAng - input.lockJoyAng)) > .45) {
+          input.lockOn = true; input.lockJoyAng = joyAng;
+          input.lockFace = state.yaw - joyAng;                 // اتجاه المشي فـ العالم
+        }
+        const mag = Math.min(1, jm);
+        tx = -Math.sin(input.lockFace) * sp * Math.max(.35, mag);
+        tz = -Math.cos(input.lockFace) * sp * Math.max(.35, mag);
+        if (input.autoFollow && viewMode === 'third' && !input.dragging && !input.rotBtn &&
+            performance.now() - input.lastDragEnd > 2500) {
+          state.yaw += wrapPi(input.lockFace - state.yaw) * (1 - Math.exp(-2.2 * dt));
+        }
+      } else {
+        const fx = -Math.sin(state.yaw), fz = -Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
+        let mx = fx * f + rx * r, mz = fz * f + rz * r; const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
+        const mag = Math.min(1, Math.hypot(f, r)); tx = mx * sp * Math.max(.35, mag); tz = mz * sp * Math.max(.35, mag);   // سرعة تناسبية مع العصا
+      }
     }
+    if (jm < .14) input.lockOn = false;
     const a = 1 - Math.exp(-11 * dt); vel.x += (tx - vel.x) * a; vel.z += (tz - vel.z) * a;
     if (Math.abs(vel.x) + Math.abs(vel.z) > .01) { if (state.path && state.path.length) { state.x += vel.x * dt; state.z += vel.z * dt; } else tryMove(vel.x * dt, vel.z * dt); }
   }
@@ -4349,6 +4444,116 @@ window.MATHAFI_TEX = {
         ? (names.length ? '<b>' + tr('friendsHere') + '</b> ' + names.map(escHtml).join('، ') : tr('alone')) : '';
       $('sharedLeave3d').hidden = !roomCode;
     }
+
+    /* ── صوت: ميكروفون الجولة المشتركة (PeerJS media calls) ──
+       الميكرو مسكوت افتراضياً، ما كيشتغل غير بضغطة صريحة. مؤشر 🎤 باين
+       دائماً ملي خدام، والكتم فوري (tracks كيوقفو). الصوت peer-to-peer:
+       كل مشارك كيتصل بالآخرين (mesh) — المضيف ما كيمرّرش الصوت. */
+    let micStream = null, micOn = false, micCtx = null, micAnalyser = null, micTimer = 0;
+    const calls = new Map();          // peerId -> MediaConnection
+    const remoteAudios = new Map();   // peerId -> <audio>
+    function paintMic() {
+      const b = $('sharedMic3d'), live = $('micLive');
+      if (b) b.setAttribute('aria-pressed', micOn ? 'true' : 'false');
+      if (live) live.hidden = !micOn;
+      const st = $('sharedMicState');
+      if (st && micOn) st.textContent = tr('micOnMsg');
+    }
+    function silentStream() {          // جواب بلا ميكرو: مكالمة باتجاه واحد
+      try {
+        const ctx = micCtx || (micCtx = new (window.AudioContext || window.webkitAudioContext)());
+        const dst = ctx.createMediaStreamDestination();
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        g.gain.value = 0; osc.connect(g); g.connect(dst); osc.start();
+        return dst.stream;
+      } catch (e) { return null; }
+    }
+    function playRemote(peerId, stream) {
+      let a = remoteAudios.get(peerId);
+      if (!a) {
+        a = document.createElement('audio');
+        a.autoplay = true; a.playsInline = true; a.style.display = 'none';
+        document.body.appendChild(a); remoteAudios.set(peerId, a);
+      }
+      a.srcObject = stream;
+      const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+    }
+    function wireCall(call) {
+      const pid = call.peer;
+      const old = calls.get(pid);
+      if (old && old !== call) { try { old.close(); } catch (e) {} }
+      calls.set(pid, call);
+      call.on('stream', stream => playRemote(pid, stream));
+      const cleanup = () => {
+        if (calls.get(pid) === call) calls.delete(pid);
+        const a = remoteAudios.get(pid);
+        if (a) { a.srcObject = null; a.remove(); remoteAudios.delete(pid); }
+      };
+      call.on('close', cleanup); call.on('error', cleanup);
+    }
+    function maybeCall(peerId) {
+      if (!micOn || !micStream || !peer || !peer.id || !peerId || peerId === peer.id) return;
+      if (calls.has(peerId)) return;
+      /* mesh بلا مكالمات مزدوجة: غير اللي peerId ديالو أصغر كيبدا المكالمة،
+         والآخر كيجاوب. إلا الآخر ما شغّلش الميكرو، كيجاوب بـ stream صامت. */
+      if (peer.id > peerId) return;
+      try { const call = peer.call(peerId, micStream); if (call) wireCall(call); } catch (e) {}
+    }
+    function callAllPeers() {
+      conns.forEach((c, pid) => maybeCall(pid));
+      peers.forEach(p => { if (p.peerId) maybeCall(p.peerId); });
+    }
+    function stopMic() {
+      micOn = false;
+      if (micTimer) { clearInterval(micTimer); micTimer = 0; }
+      calls.forEach(c => { try { c.close(); } catch (e) {} }); calls.clear();
+      remoteAudios.forEach(a => { a.srcObject = null; a.remove(); }); remoteAudios.clear();
+      if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+      micAnalyser = null;
+      const b = $('sharedMic3d'), live = $('micLive');
+      if (b) b.classList.remove('speaking'); if (live) live.classList.remove('speaking');
+      paintMic();
+      const st = $('sharedMicState'); if (st) st.textContent = tr('micOffMsg');
+    }
+    async function toggleMic() {
+      if (micOn) { stopMic(); return false; }
+      const st = $('sharedMicState');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        if (st) st.textContent = tr('micNone'); return false;
+      }
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: false });
+      } catch (e) {
+        const name = e && e.name;
+        if (st) st.textContent = tr(name === 'NotAllowedError' || name === 'SecurityError' ? 'micDenied'
+          : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'micNone' : 'micFail');
+        micStream = null; return false;
+      }
+      micOn = true;
+      try {   // iOS: AudioContext خاصو resume داخل gesture
+        micCtx = micCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (micCtx.state === 'suspended') await micCtx.resume();
+        const src = micCtx.createMediaStreamSource(micStream);
+        micAnalyser = micCtx.createAnalyser(); micAnalyser.fftSize = 512;
+        src.connect(micAnalyser);
+        const buf = new Uint8Array(micAnalyser.frequencyBinCount);
+        micTimer = setInterval(() => {
+          if (!micAnalyser) return;
+          micAnalyser.getByteTimeDomainData(buf);
+          let sum = 0; for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+          const speaking = Math.sqrt(sum / buf.length) > .035;
+          const b = $('sharedMic3d'), live = $('micLive');
+          if (b) b.classList.toggle('speaking', speaking);
+          if (live) live.classList.toggle('speaking', speaking);
+        }, 160);
+      } catch (e) { /* مؤشر الكلام اختياري */ }
+      paintMic();
+      callAllPeers();
+      if (roomCode) send('hello');   // عرّف براسك (peerId) باش الآخرين يتصلو بيك
+      return true;
+    }
+
     const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     function logChat(name, text) {
       const d = document.createElement('div');
@@ -4517,7 +4722,8 @@ window.MATHAFI_TEX = {
     function myState(t) {
       return { t: t || 'state', id: myId + ':' + (++seq), from: myId, name: myName(), avatar: avatarKind,
                x: +state.x.toFixed(2), z: +state.z.toFixed(2), yaw: +faceYaw.toFixed(3),
-               room: state.room ? state.room.key : 'court', moving: Math.abs(vel.x) + Math.abs(vel.z) > .3 };
+               room: state.room ? state.room.key : 'court', moving: Math.abs(vel.x) + Math.abs(vel.z) > .3,
+               peerId: peer && peer.id ? peer.id : '' };
     }
     function broadcast(msg, exceptConn) {
       if (bc) { try { bc.postMessage(msg); } catch (e) {} }
@@ -4541,10 +4747,13 @@ window.MATHAFI_TEX = {
         p.obj.cx = keep.cx; p.obj.cz = keep.cz; p.obj.cyaw = keep.cyaw; p.obj.placed = true;
       }
       p.x = m.x; p.z = m.z; p.yaw = m.yaw || 0; p.room = m.room; p.moving = !!m.moving; p.last = performance.now();
+      if (m.peerId) p.peerId = m.peerId;
+      if (micOn && p.peerId) maybeCall(p.peerId);
       return p;
     }
     function dropPeer(id, silent) {
       const p = peers.get(id); if (!p) return;
+      if (p.peerId && calls.has(p.peerId)) { try { calls.get(p.peerId).close(); } catch (e) {} calls.delete(p.peerId); }
       scene.remove(p.obj.g); peers.delete(id);
       if (!silent) logChat(p.name, '✦ ' + tr('friendLeft'));
       paintFriends();
@@ -4575,7 +4784,7 @@ window.MATHAFI_TEX = {
       try { const r = new URL(v).searchParams.get('room'); if (r) return r.toUpperCase(); } catch (e) {}
       const m = v.toUpperCase().match(/[A-Z0-9]{4,10}/); return m ? m[0] : '';
     }
-    const inviteUrl = code => new URL('museum-3d.html?room=' + encodeURIComponent(code), location.href).href;
+    const inviteUrl = code => new URL('museum-3d.html?room=' + encodeURIComponent(code) + '&v=' + TOUR_V, location.href).href;
     function showInvite() {
       $('sharedInvite3d').hidden = !roomCode;
       if (roomCode) { $('sharedCode3d').textContent = roomCode; $('sharedLink3d').value = inviteUrl(roomCode); }
@@ -4584,7 +4793,7 @@ window.MATHAFI_TEX = {
     function wireConn(c) {
       conns.set(c.peer, c);
       c.on('data', m => handle(m, c));
-      c.on('open', () => { setStatus('connected'); send('hello'); });
+      c.on('open', () => { setStatus('connected'); send('hello'); if (micOn) maybeCall(c.peer); });
       c.on('close', () => conns.delete(c.peer));
       c.on('error', () => conns.delete(c.peer));
     }
@@ -4608,6 +4817,10 @@ window.MATHAFI_TEX = {
         else wireConn(peer.connect('mathafi-pro-' + code.toLowerCase(), { reliable: true }));
       });
       peer.on('connection', wireConn);
+      peer.on('call', call => {   // مكالمة صوت واردة: جاوب بالميكرو إلا خدام، وإلا بصمت
+        try { call.answer(micOn && micStream ? micStream : silentStream()); } catch (e) {}
+        wireCall(call);
+      });
       peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
       peer.on('error', err => {
         const type = err && err.type;
@@ -4618,6 +4831,7 @@ window.MATHAFI_TEX = {
       if (!asHost) setTimeout(() => { if (roomCode === code && !peers.size && statusKey === 'connecting') setStatus('notFound'); }, 9000);
     }
     function leave(silent) {
+      if (micOn) stopMic();           // الخصوصية: مغادرة الجولة كتسكّت الميكرو
       if (roomCode && !silent) send('bye');
       conns.forEach(c => { try { c.close(); } catch (e) {} }); conns.clear();
       if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
@@ -4653,6 +4867,8 @@ window.MATHAFI_TEX = {
       if (navigator.share) { try { await navigator.share({ title: tr('shareTitle'), text: tr('shareText'), url }); } catch (e) {} }
       else $('sharedCopy3d').click();
     });
+    const micBtn = $('sharedMic3d'); if (micBtn) micBtn.addEventListener('click', () => toggleMic());
+    const micLiveBtn = $('micLive'); if (micLiveBtn) micLiveBtn.addEventListener('click', () => { if (micOn) stopMic(); });
     const wb = $('sharedWave3d'); if (wb) wb.addEventListener('click', () => { refreshOwn(); if (own) own.emoteUntil = performance.now() + 2400; if (roomCode) send('emote'); });
     $('sharedChatForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -4661,11 +4877,11 @@ window.MATHAFI_TEX = {
       logChat(myName(), text);
       if (roomCode) send('chat', { text }); else setStatus('needCode');
     });
-    addEventListener('pagehide', () => { if (roomCode) send('bye'); });
+    addEventListener('pagehide', () => { if (micOn) stopMic(); if (roomCode) send('bye'); });
     setInterval(() => { if (roomCode) send('state'); }, 2000);   // présence même si l'onglet passe en arrière-plan
 
     function applyLangShared() {
-      $('sharedChatInput').placeholder = tr('chatPh');
+      $('sharedChatInput').placeholder = tr('chatPh'); paintMic();
       if (statusKey) setStatus(statusKey);
       paintFriends();
     }
@@ -4766,12 +4982,15 @@ window.MATHAFI_TEX = {
         own: own ? { visible: own.g.visible, kind: ownKind, meshes: own.meshes, x: +own.g.position.x.toFixed(2), z: +own.g.position.z.toFixed(2) } : null,
         peers: [...peers.entries()].map(([id, p]) => ({ id, name: p.name, avatar: p.avatar, x: p.x, z: p.z, room: p.room,
           cx: +p.obj.cx.toFixed(2), cz: +p.obj.cz.toFixed(2), visible: p.obj.g.visible, meshes: p.obj.meshes })),
-        status: statusEl.textContent }),
+        status: statusEl.textContent,
+        voice: { micOn, calls: [...calls.keys()], remoteAudios: remoteAudios.size,
+                 trackLive: !!(micStream && micStream.getAudioTracks().some(t => t.readyState === 'live' && t.enabled)) } }),
       create: () => start(newCode(), true),
       join: code => start(parseCode(code), false),
       leave: () => leave(false),
       chat: text => { logChat(myName(), text); if (roomCode) send('chat', { text }); },
-      emote: () => { refreshOwn(); if (own) own.emoteUntil = performance.now() + 2400; if (roomCode) send('emote'); }
+      emote: () => { refreshOwn(); if (own) own.emoteUntil = performance.now() + 2400; if (roomCode) send('emote'); },
+      toggleMic, voiceStream: () => micStream
     };
   })();
   function sharedApplyLang() { if (shared) shared.applyLang(); }
@@ -4948,7 +5167,7 @@ window.MATHAFI_TEX = {
       const v = viewFor(target); let sx = v.pos.x, sz = v.pos.z; if (!walkable(sx, sz)) { sx = target.room.arrival.x; sz = target.room.arrival.z; }
       state.x = sx; state.z = sz; state.yaw = v.yaw; state.pitch = 0; cam.x = sx; cam.z = sz; cam.yaw = v.yaw; onEnterRoom(target.room, true); openInspect(target, true);
     } else { state.x = court.start.x; state.z = court.start.z; state.yaw = court.start.yaw; cam.x = state.x; cam.z = state.z; }
-    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt };   // لأدوات الاختبار فقط
+    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt, TOUR_V };   // لأدوات الاختبار فقط
     frame(); if (!requested) setTimeout(finishLoading, 700); setTimeout(finishLoading, 7000);
   }
   const fontsReady = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('bold 90px Amiri'), document.fonts.load('bold 60px Cairo')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
