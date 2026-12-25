@@ -52,7 +52,7 @@
     try { const u = new URL(v); const r = u.searchParams.get('room'); if (r) return r.toUpperCase(); } catch (e) {}
     const m = v.toUpperCase().match(/[A-Z0-9]{4,10}/); return m ? m[0] : '';
   }
-  const inviteUrl = code => new URL('museum-3d.html?room=' + encodeURIComponent(code) + '&v=202612242200', location.href).href;
+  const inviteUrl = code => new URL('museum-3d.html?room=' + encodeURIComponent(code) + '&v=202612251000', location.href).href;
   let currentCode = '';
 
   $('sharedCreate').addEventListener('click', () => {
@@ -60,7 +60,7 @@
     currentCode = newCode();
     $('sharedCode').textContent = currentCode;
     $('sharedLink').value = inviteUrl(currentCode);
-    $('sharedEnter').href = 'museum-3d.html?room=' + currentCode + '&host=1&v=202612242200';
+    $('sharedEnter').href = 'museum-3d.html?room=' + currentCode + '&host=1&v=202612251000';
     $('sharedInvite').hidden = false;
     statusEl.textContent = t('created');
   });
@@ -78,7 +78,7 @@
     const code = parseCode(codeEl.value);
     if (!code) { statusEl.textContent = t('needCode'); codeEl.focus(); return; }
     saveProfile();
-    location.href = 'museum-3d.html?room=' + encodeURIComponent(code) + '&v=202612242200';
+    location.href = 'museum-3d.html?room=' + encodeURIComponent(code) + '&v=202612251000';
   }
   $('sharedJoin').addEventListener('click', join);
   codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); join(); } });

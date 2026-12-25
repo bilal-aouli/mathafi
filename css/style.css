@@ -716,3 +716,22 @@ html[dir="ltr"] .tag-float{transform:translateX(-50%)}
   .nav__links a{padding:.8rem 0;border-bottom:1px solid var(--line-soft);font-size:.95rem}
   .nav__tools .btn--gold{display:none}
 }
+
+/* ═══ Landscape téléphone: vue cohérente, pas d'éléments géants (Bilal 2026-12-25) ═══ */
+@media(max-height:500px) and (orientation:landscape){
+  .hero{min-height:auto;padding:5rem 0 2.2rem}
+  .hero__inner{grid-template-columns:1.08fr .92fr;gap:1.6rem;align-items:center}
+  .display{font-size:clamp(1.55rem,4.6vh,2.1rem);line-height:1.25}
+  .hero__text .lead{font-size:.92rem;margin:.6rem 0 1rem}
+  .hero__chips{margin-top:.7rem}.hero__chips li{font-size:.7rem;padding:.24rem .6rem}
+  .hero__stats{margin-top:.8rem;gap:.45rem}
+  .hero__stats li{padding:.5rem .6rem}
+  .hero__stats strong{font-size:1.15rem}
+  .hero__visual{margin-top:0;max-width:none;padding-block:0}
+  .teapot{width:min(300px,58svh,88%)}
+  .teapot img{aspect-ratio:1/1;object-position:50% 42%}
+  .glass-card{min-width:11rem;padding:.7rem .9rem;bottom:-2%}
+  .glass-card h3{font-size:1rem}.glass-card p{font-size:.74rem}
+  .hero__glow{width:60vh;height:60vh}
+  .section{padding:2.4rem 0}
+}

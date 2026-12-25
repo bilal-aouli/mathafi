@@ -85,6 +85,8 @@
        box-shadow:0 30px 80px rgba(0,0,0,.7)}
   [dir=rtl] .hud{transform:translate(24px,-50%)}
   .hud.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+  /* HUD مخفي: حتى ولادو ما يشدوش اللمس (كان كيغطي وسط الشاشة وكيحبس التدوير) */
+  .hud:not(.on),.hud:not(.on) *{pointer-events:none !important;visibility:hidden}
   .hud::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 22%,var(--gold) 78%,transparent)}
   .hud__img{display:block;width:100%;max-height:min(30vh,240px);object-fit:cover;border-radius:3px;border:1px solid rgba(201,164,92,.28);margin:.55rem 0 .7rem}
   .hud__kicker{font-size:.66rem;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
@@ -766,7 +768,7 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--brass)}
 </div>
 <div id="touchDebug" hidden></div>
 <div id="touchDot" hidden aria-hidden="true">◉</div>
-<div id="verLabel" aria-label="version">v2026.12.24-2</div>
+<div id="verLabel" aria-label="version">v2026.12.25-1</div>
 <button id="micLive" type="button" hidden aria-label="الميكروفون خدام — اضغط للكتم / Micro actif — toucher pour couper">🎤 <span data-i18n="micLive">الميكروفون خدام</span></button>
 <div id="joy" aria-label="joystick"><i class="joyDir joyDir--u"></i><i class="joyDir joyDir--d"></i><i class="joyDir joyDir--l"></i><i class="joyDir joyDir--r"></i><div id="joyKnob"></div></div>
 
@@ -1100,7 +1102,7 @@ window.MATHAFI_TEX = {
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const touch = matchMedia('(pointer:coarse)').matches;
-  const TOUR_V = '202612242200';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
+  const TOUR_V = '202612251000';   // نسخة الجولة — كتبان فـ ?debug=1 وكتستعمل فـ روابط الدعوة (cache-busting)
   const weak = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory && navigator.deviceMemory <= 2);   // اللمس ماشي ضعف: iPhone/POCO القويين جودة عالية
 
   let lang = store.get('lang', 'ar') === 'fr' ? 'fr' : 'ar';
@@ -3834,7 +3836,7 @@ window.MATHAFI_TEX = {
   const vel = { x: 0, z: 0 };
   /* منظور الكاميرا: ثالث (كتشوف شخصيتك) / أول. الافتراضي: ثالث فـ الجولة
      المشتركة (رابط دعوة أو إنشاء/انضمام)، أول بوحدك؛ اختيار الزائر كيتحفظ. */
-  let thirdDist = 3.3;   // مسافة كاميرا منظور ثالث (pinch اختياري)
+  let thirdDist = 3.3, viewFov = 65;   // مسافة كاميرا منظور ثالث (pinch اختياري) + FOV الحالي للتعويض
   /* Bilal: الشخصية خاصها تبان والكاميرا تمشي معاها — الافتراضي دائماً
      منظور ثالث (كنتجاهلو اختيار أول قديم محفوظ)، والتبديل اليدوي كيتحفظ. */
   let viewChosen = ['third', 'first'].indexOf(store.get('view2', '')) >= 0;
@@ -3866,9 +3868,39 @@ window.MATHAFI_TEX = {
   /* نقطة كاميرا صالحة: داخل قاعة بهامش من الحيوط أو فـ ممر باب، وبعيدة على الأثاث.
      هادي هي الضمانة أن الكاميرا عمرها ما تدخل وسط حيط. */
   function camClear(x, z) { return inPass(x, z) || !!roomAt(x, z, .32); }   // الكاميرا فوق الأثاث (2m+)؛ الحيط هو العائق الحقيقي
+  /* حركة الشخصية: خطوات صغيرة (بلا قفز فوق الزوايا) + انزلاق على الحيط
+     بانحرافات متناظرة ±30°/±60° باش الشخصية ما تعلقش فـ جنب الباب/الركن.
+     كترجع نسبة التقدم (0 = محبوسة تماماً) باش stepInput يخفف السرعة. */
   function tryMove(dx, dz) {
-    const nx = state.x + dx, nz = state.z + dz;
-    if (walkable(nx, nz)) { state.x = nx; state.z = nz; } else if (walkable(nx, state.z)) state.x = nx; else if (walkable(state.x, nz)) state.z = nz;   // glissement
+    const dist = Math.hypot(dx, dz); if (!dist) return 1;
+    const steps = Math.max(1, Math.ceil(dist / .07)), sx = dx / steps, sz = dz / steps;
+    let moved = 0;
+    for (let i = 0; i < steps; i++) {
+      const ox = state.x, oz = state.z;
+      if (walkable(ox + sx, oz + sz)) { state.x += sx; state.z += sz; }
+      else if (walkable(ox + sx, oz)) state.x += sx;
+      else if (walkable(ox, oz + sz)) state.z += sz;
+      else {
+        let slid = false;
+        for (const a of [.52, -.52, 1.05, -1.05]) {          // ±30° ثم ±60°، متناظر
+          const ca = Math.cos(a), sa = Math.sin(a), rx = (sx * ca - sz * sa) * .82, rz = (sx * sa + sz * ca) * .82;
+          if (walkable(ox + rx, oz + rz)) { state.x += rx; state.z += rz; slid = true; break; }
+        }
+        if (!slid) break;
+      }
+      moved += Math.hypot(state.x - ox, state.z - oz);
+    }
+    return moved / dist;
+  }
+  /* فك الحبس: إلا الشخصية واقفة فـ بلاصة غير صالحة (دفعة كاميرا/انتقال)،
+     كنرجعوها لأقرب نقطة صالحة حولها — عمرها ما تبقى عالقة. */
+  function unstuck() {
+    if (walkable(state.x, state.z)) return false;
+    for (let r = .12; r <= 1.6; r += .12) for (let k = 0; k < 16; k++) {
+      const a = k / 16 * Math.PI * 2, x = state.x + Math.cos(a) * r, z = state.z + Math.sin(a) * r;
+      if (walkable(x, z)) { state.x = x; state.z = z; vel.x = vel.z = 0; return true; }
+    }
+    const a = (state.room || court).arrival; state.x = a.x; state.z = a.z; vel.x = vel.z = 0; return true;
   }
   function arrivalFor(room) {
     if (room === court) return { x: 0, z: 5.5 };
@@ -3931,16 +3963,28 @@ window.MATHAFI_TEX = {
     });
     spots.forEach(s => { const t = s.userData.t; if (t) { s.position.lerp(t.pos, k); s.target.position.lerp(t.target, k); s.intensity += (2.2 - s.intensity) * k; } else s.intensity *= .92; });
   }
-  let titleTimer = 0;
+  let titleTimer = 0, lastRoomEnter = 0, shadowTimer = 0;
+  const idle = cb => (window.requestIdleCallback ? requestIdleCallback(cb, { timeout: 900 }) : setTimeout(cb, 60));
   function onEnterRoom(r, initial) {
     $('roomSel').value = r.key;
-    state.room = r; active = new Set([r].concat(r.nbrs)); const now = performance.now();
+    state.room = r; active = new Set([r].concat(r.nbrs)); const now = performance.now(); lastRoomEnter = now;
     const geoR = !!GEO_ROOMS[r.key];
     renderer.toneMappingExposure = geoR ? Math.max(.88, (GEOSPEC[r.key] && GEOSPEC[r.key].expo) || .88) : .95;
     ambLight.intensity = geoR ? .14 : .18; hemiLight.intensity = geoR ? .20 : .26;
-    renderer.shadowMap.needsUpdate = true;   // تحديث ظلال مرة عند تبديل القاعة فقط
+    /* الظلال الثابتة: التحديث مؤجل لوقت خامل بعد الانتقال — ماشي فـ نفس
+       frame ديال الدخول (كان كيسبب تجميد قصير عند كل باب). */
+    clearTimeout(shadowTimer);
+    shadowTimer = setTimeout(() => idle(() => { renderer.shadowMap.needsUpdate = true; }), initial ? 0 : 650);
     rooms.forEach(x => { const on = active.has(x); x.group.visible = on || x === court; if (on) x.lastActive = now; });
-    loadRoom(r); r.nbrs.forEach((n, i) => (initial ? loadRoom(n) : setTimeout(() => active.has(n) && loadRoom(n), 350 * (i + 1))));
+    loadRoom(r);
+    /* الجيران: تحميل + تجميع shaders/textures فـ شرائح خاملة متباعدة، باش
+       الدخول للقاعة الجاية يكون بلا تجميد (لا upload لا compile فجأة). */
+    r.nbrs.forEach((n, i) => setTimeout(() => { if (!active.has(n)) return; loadRoom(n);
+      idle(() => { if (!active.has(n) || !renderer.compile) return;
+        const was = n.group.visible; n.group.visible = true;
+        try { renderer.compile(scene, camera); } catch (e) {}
+        n.group.visible = was || n === court; });
+    }, initial ? 250 * (i + 1) : 500 + 450 * i));
     assignLights(); showRoomTitle(r); SFX.roomTone(r.key);
   }
   function showRoomTitle(r) {
@@ -4087,7 +4131,7 @@ window.MATHAFI_TEX = {
     let hoverT = 0;
     const ptrs = new Map(); let pinchD = 0;
     el.style.touchAction = 'none';
-    const touchSens = () => Math.max(.0095, Math.min(.0165, 6.2832 / (1.15 * Math.max(320, innerWidth)))); // 360° ≈ 1.15 عرض شاشة — حساسية عالية، التدوير يبان من أول حركة
+    const touchSens = () => Math.max(.0105, Math.min(.0175, 6.2832 / (1.02 * Math.max(320, innerWidth)))); // 360° ≈ عرض شاشة واحد، نفس الحساسية فـ الجهتين
     const dragStart = (id, x, y) => {
       dragVel.yaw = 0; dragVel.pitch = 0; input.dragging = true;
       ptrs.set(id, { x, y, sx: x, sy: y, t: performance.now(), smx: 0, smy: 0, vyaw: 0, vpitch: 0 });
@@ -4102,27 +4146,33 @@ window.MATHAFI_TEX = {
         pinchD = nd; return;
       }
       if (ptrs.size !== 1) return;
-      d.smx = d.smx * .3 + dx * .7; d.smy = d.smy * .3 + dy * .7;   // تنعيم خفيف، استجابة فورية
-      if (state.inspect) state.inspect.spin += d.smx * .012;
+      /* استجابة مباشرة 1:1 بلا تنعيم (التنعيم كان كيخلي التدوير ثقيل وكيضيع
+         جزء من الحركة عند الإفلات)؛ السرعة للـ inertia كتحسب بمتوسط متحرك. */
+      d.smx = d.smx * .55 + dx * .45; d.smy = d.smy * .55 + dy * .45;
+      if (state.inspect) state.inspect.spin += dx * .012;
       else {
-        state.yaw -= d.smx * sens;
-        state.pitch = Math.max(-.85, Math.min(.85, state.pitch - d.smy * sens * .72));
-        d.vyaw = -d.smx * sens * 9; d.vpitch = -d.smy * sens * 7;   // inertia كتطلق غير عند الإفلات
+        state.yaw -= dx * sens;
+        state.pitch = Math.max(-.85, Math.min(.85, state.pitch - dy * sens * .72));
+        d.vyaw = Math.max(-4.5, Math.min(4.5, -d.smx * sens * 11));
+        d.vpitch = Math.max(-3, Math.min(3, -d.smy * sens * 8));
         if (Math.hypot(x - d.sx, y - d.sy) > 3) cancelPath();
       }
     };
+    /* بعد تدوير يدوي والعصا مازال مضغوطة: اتجاه المشي كيتبع الاتجاه الجديد
+       (auto-follow ما كيرجعش الكاميرا ضد إرادة الزائر — كان كيبان ثقيل من جهة). */
+    const relockAfterRotate = () => { if (input.lockOn) input.lockFace = state.yaw - input.lockJoyAng; };
     const dragEnd = (id, x, y) => {
       const d = ptrs.get(id); if (!d) return null;
       const single = ptrs.size === 1;
       if (single && d.vyaw) { dragVel.yaw = d.vyaw; dragVel.pitch = d.vpitch || 0; }
       ptrs.delete(id); pinchD = 0;
-      if (!ptrs.size) { input.dragging = false; input.lastDragEnd = performance.now(); }
+      if (!ptrs.size) { input.dragging = false; input.lastDragEnd = performance.now(); relockAfterRotate(); }
       // إلا بقى صبع من pinch: نصفّرو موضعو باش يكمل التدوير بلا قفزة
       ptrs.forEach(o => { o.smx = 0; o.smy = 0; o.vyaw = 0; o.vpitch = 0; });
       return { single, moved: Math.hypot(x - d.sx, y - d.sy), dt: performance.now() - d.t };
     };
     /* فأرة/قلم: Pointer Events على النافذة (السحب من أي بلاصة) */
-    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel,.hud,#minimap,.mm-music,.mm-credits,#rotateBtns');
+    const isUI = t => t && t.closest && t.closest('input,select,textarea,#sharedPanel:not([hidden]),.hud.on,#guidePanel:not([hidden]),#rotateBtns');   // الخريطة/الموسيقى: السحب كيدوّر، واللمس كيبقى خدام
     /* joystick كيشد غير اللمسات داخل الدائرة ديالو؛ أي صبع آخر (حتى فوق
        زوايا مربع joystick) كيدوّر بصبع واحد. مؤشر لمس كيتبع الصبع باش
        Bilal يشوف الاستجابة، ونسخة البناء باينة فـ HUD للتحقق من cache. */
@@ -4135,8 +4185,8 @@ window.MATHAFI_TEX = {
       dot.style.transform = 'translate(' + (x - 26) + 'px,' + (y - 26) + 'px)';
       dot.textContent = dx < -2 ? '⟲' : dx > 2 ? '⟳' : '◉'; };
     const hideDot = () => { if (dot) dot.hidden = true; };
-    const vl = $('verLabel'); if (vl) vl.textContent = 'v2026.12.24-3';
-    const isScrollable = t => t && t.closest && t.closest('#sharedPanel,.hud__body,.mm-credits,input,select,textarea');
+    const vl = $('verLabel'); if (vl) vl.textContent = 'v2026.12.25-1';
+    const isScrollable = t => t && t.closest && t.closest('#sharedPanel:not([hidden]),#guidePanel:not([hidden]),.hud.on .hud__body,.mm-credits,input,select,textarea');
     let suppressClickUntil = 0;
     addEventListener('click', e => { if (performance.now() < suppressClickUntil) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener('pointerdown', e => {
@@ -4206,7 +4256,8 @@ window.MATHAFI_TEX = {
         if (r.moved > 8) suppressClickUntil = performance.now() + 350;
         if (r.single && r.moved < 8) {                                   // tap: بلا حد زمني صارم (jank كيأخر touchend)
           const btn = target && target.closest ? target.closest('button,a') : null;
-          if (btn) btn.click();                                          // tap على زر/رابط/marker (touchstart preventDefault كيمنع click الطبيعي)
+          if (target && target.id === 'minimap') { const mm2 = $('minimap'); if (mm2.onclick) mm2.onclick({ clientX: t.clientX, clientY: t.clientY }); }
+          else if (btn) btn.click();                                     // tap على زر/رابط/marker (touchstart preventDefault كيمنع click الطبيعي)
           else if (r.dt < 1500) {
             const now = performance.now();
             if (now - lastTap.t < 350 && Math.hypot(t.clientX - lastTap.x, t.clientY - lastTap.y) < 40) { lastTap.t = 0; recenterCam(); continue; }
@@ -4235,7 +4286,7 @@ window.MATHAFI_TEX = {
     document.querySelectorAll('.rotBtn[data-rot]').forEach(b => {
       const dir = +b.dataset.rot;
       const on = e => { e.preventDefault(); e.stopPropagation(); input.rotBtn = dir; dragVel.yaw = 0; dbgTouch('rotBtn' + (dir > 0 ? 'L' : 'R'), e.changedTouches ? e.changedTouches[0] : e, dir); };
-      const off = e => { if (input.rotBtn === dir) input.rotBtn = 0; input.lastDragEnd = performance.now(); if (e.cancelable) e.preventDefault(); };
+      const off = e => { if (input.rotBtn === dir) input.rotBtn = 0; input.lastDragEnd = performance.now(); relockAfterRotate(); if (e.cancelable) e.preventDefault(); };
       b.addEventListener('touchstart', on, { passive: false });
       b.addEventListener('touchend', off, { passive: false });
       b.addEventListener('touchcancel', off, { passive: false });
@@ -4305,9 +4356,34 @@ window.MATHAFI_TEX = {
       }
     }
     if (jm < .14) input.lockOn = false;
+    /* مساعدة الباب: ملي الشخصية قريبة من باب وكتمشي فـ اتجاهو، كنوجّهوها
+       بشوية نحو وسط الممر باش ما تعلقش فـ جنب القوس. */
+    if ((tx || tz) && !state.path) {
+      for (let i = 0; i < passes.length; i++) {
+        const pp = passes[i], dx = pp.x - state.x, dz = pp.z - state.z, d = Math.hypot(dx, dz);
+        if (d > 2.4 || d < .25) continue;
+        const sp0 = Math.hypot(tx, tz), toward = (tx * dx + tz * dz) / (sp0 * d || 1);
+        if (toward < .45) continue;
+        const lat = dx * pp.n.z - dz * pp.n.x;                    // البعد على خط وسط الممر
+        if (Math.abs(lat) < .12 || Math.abs(lat) > 1.5) continue;
+        const pull = Math.min(.85, Math.abs(lat) * .8) * sp0;
+        tx += pp.n.z * Math.sign(lat) * pull; tz += -pp.n.x * Math.sign(lat) * pull;
+        const sp1 = Math.hypot(tx, tz); tx *= sp0 / sp1; tz *= sp0 / sp1;   // نفس السرعة، غير الاتجاه كيتصحح
+        break;
+      }
+    }
     const a = 1 - Math.exp(-6.5 * dt);   // بداية/وقوف ناعمين
     vel.x += (tx - vel.x) * a; vel.z += (tz - vel.z) * a;
-    if (Math.abs(vel.x) + Math.abs(vel.z) > .01) { if (state.path && state.path.length) { state.x += vel.x * dt; state.z += vel.z * dt; } else tryMove(vel.x * dt, vel.z * dt); }
+    if (Math.abs(vel.x) + Math.abs(vel.z) > .01) {
+      if (state.path && state.path.length) { state.x += vel.x * dt; state.z += vel.z * dt; }
+      else {
+        const prog = tryMove(vel.x * dt, vel.z * dt);
+        if (prog < .25) { vel.x *= .35; vel.z *= .35; }          // محبوسة: بلا دفع مستمر ضد الحيط
+        /* حبس طويل رغم الإدخال: فك الحبس نحو أقرب بلاصة صالحة */
+        if ((tx || tz) && prog < .12) { input.stuckT = (input.stuckT || 0) + dt; if (input.stuckT > .7) { input.stuckT = 0; if (!unstuck()) { const c = (state.room || court).center; tryMove(Math.sign(c.x - state.x) * .22, Math.sign(c.z - state.z) * .22); } } }
+        else input.stuckT = 0;
+      }
+    }
   }
 
   /* ───────── 17. Plan (minimap) cliquable ───────── */
@@ -4442,19 +4518,25 @@ window.MATHAFI_TEX = {
   gBtn.onclick = () => { guideState.on = !guideState.on; store.set('guideOn', guideState.on);
     if (!guideState.on) { gPanel.hidden = true; guideState.art = null; stopGuideSpeech(); } paintGuidePanel(); };
   paintGuidePanel();
+  const artPos = art => art._wp || (art._wp = art.hit.getWorldPosition(new THREE.Vector3()));   // مواضع ثابتة: بلا حساب كل frame
   function spotFor(art) {
-    const c = art.hit.getWorldPosition(new THREE.Vector3()), a0 = Math.atan2(-c.z + art.room.arrival.z, -c.x + art.room.arrival.x);
-    for (const d of [1.9, 2.3, 1.3]) for (const o of [0, .8, -.8, 1.6, -1.6, 3.14]) { const x = c.x + Math.cos(a0 + o) * d, z = c.z + Math.sin(a0 + o) * d; if (walkable(x, z)) return { x, z }; }
-    return null;
+    if (art._spot !== undefined) return art._spot;
+    const c = artPos(art), a0 = Math.atan2(-c.z + art.room.arrival.z, -c.x + art.room.arrival.x);
+    art._spot = null;
+    for (const d of [1.9, 2.3, 1.3]) for (const o of [0, .8, -.8, 1.6, -1.6, 3.14]) { const x = c.x + Math.cos(a0 + o) * d, z = c.z + Math.sin(a0 + o) * d; if (walkable(x, z) && !inPass(x, z)) { art._spot = { x, z }; break; } }
+    return art._spot;
   }
+  let nearCache = null, nearFrame = -9;
   function nearestArt() {
     if (state.inspect) return state.inspect;
+    if (frameN - nearFrame < 6) return nearCache;                  // 10 مرات فـ الثانية كافية
+    nearFrame = frameN;
     let best = null, bd = 2.9;
     (state.room ? state.room.arts : []).forEach(art => {
-      const c = art.hit.getWorldPosition(tagPos), d = Math.hypot(c.x - state.x, c.z - state.z);
+      const c = artPos(art), d = Math.hypot(c.x - state.x, c.z - state.z);
       if (d < bd) { bd = d; best = art; }
     });
-    return best;
+    return nearCache = best;
   }
   function updateGuide(dt, t) {
     const G = guide;
@@ -4475,7 +4557,7 @@ window.MATHAFI_TEX = {
       const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw), rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
       for (const [f, r] of [[-1.5, 1.25], [-1.5, -1.25], [-2.1, .8], [-2.1, -.8], [-2.4, 0], [0, 1.7], [0, -1.7]]) {
         const x = state.x + bx * f + rx * r, z = state.z + bz * f + rz * r;
-        if (walkable(x, z)) { tgt = { x, z }; break; }
+        if (walkable(x, z) && !inPass(x, z)) { tgt = { x, z }; break; }   // المرشد عمرو ما يسد الباب ولا يوقف فوق الزائر
       }
     }
     if (!G.ready) { G.x = tgt ? tgt.x : state.x + 1.3; G.z = tgt ? tgt.z : state.z; G.ready = true; }
@@ -5098,19 +5180,20 @@ window.MATHAFI_TEX = {
   let fpsAcc = 0, fpsN = 0, goodWindows = 0;
   function adaptQuality(rawDt) {
     if (rawDt <= 0 || rawDt > 1) return;
+    /* مهلة بعد دخول قاعة: الانتقال نفسو كيهبط FPS لحظة، وتبديل pixel ratio
+       فـ نفس اللحظة (setSize) كيزيد التجميد. والظلال ما كتطفاش أبداً وقت
+       التشغيل: إطفاؤها كيعاود تجميع كل المواد = تجميد كبير. */
+    if (performance.now() - lastRoomEnter < 1800) { fpsAcc = 0; fpsN = 0; return; }
     fpsAcc += rawDt; fpsN++;
-    if (fpsN < 60) return;
+    if (fpsN < 90) return;
     const avg = fpsAcc / fpsN; fpsAcc = 0; fpsN = 0;
-    if (avg > .024 && pixelRatio > 1) {           // ضغط مستمر (<~42fps): نقص بخطوة
+    if (avg > .026 && pixelRatio > 1) {           // ضغط مستمر (<~38fps): نقص بخطوة صغيرة
       goodWindows = 0;
       pixelRatio = Math.max(1, pixelRatio - .25);
       renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight);
     } else if (avg < .014 && pixelRatio < maxRatio) {   // تعافى: رجّع الجودة تدريجياً
       if (++goodWindows >= 3) { goodWindows = 0; pixelRatio = Math.min(maxRatio, pixelRatio + .25);
         renderer.setPixelRatio(pixelRatio); renderer.setSize(innerWidth, innerHeight); }
-    } else if (avg > .034 && renderer.shadowMap.enabled) {
-      renderer.shadowMap.enabled = false;
-      scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.needsUpdate = true); });
     }
   }
   /* أداء: غير القاعة اللي راك فيها (واللي قريبة من بابها) كتترسم — الباقي مخفي */
@@ -5135,47 +5218,35 @@ window.MATHAFI_TEX = {
     const moving = Math.abs(vel.x) + Math.abs(vel.z) > .3; if (moving && !reduce) bobPh += dt * 8;
     let T; if (state.inspect) T = { x: state.view.pos.x, y: state.view.pos.y, z: state.view.pos.z, yaw: state.view.yaw, pitch: state.view.pitch, k: 3.6 };
     else if (viewMode === 'third') {
-      /* الكاميرا كتمشي مع الشخصية: وراها وفوقها، وكتدور 360° حولها.
-         تصادم صارم: كنمشيو خطوة بخطوة من الشخصية نحو بلاصة الكاميرا
-         المطلوبة وكنوقفو قبل أول حيط/أثاث — الكاميرا عمرها ما تدخل
-         وسط حيط. وكنفضّلو تبقى فـ نفس قاعة الشخصية (ما تبقاش فـ الفناء
-         كتشوف من الباب ملي الشخصية دخلت). */
-      if (camCache && Math.abs(wrapPi(state.yaw - camCache.yaw)) < .05 && Math.abs(state.pitch - camCache.pitch) < .05 &&
-          Math.hypot(state.x - camCache.px, state.z - camCache.pz) < .30 && camCache.dist === thirdDist) {
-        T = camCache.T;
-      } else {
+      /* الكاميرا ورا الشخصية وكتدور 360° حولها بتناظر كامل فـ الجهتين:
+         كنمشيو من الشخصية نحو المسافة المطلوبة بخطوات وكنوقفو قبل أول
+         حيط — بلا بحث مرشحين ثقيل (كان 66 مرشح × فحص مقطع كل بضع درجات،
+         وهو سبب ثقل التدوير) وبلا إزاحة كتف غير متناظرة وبلا cache عالق. */
       const bx = Math.sin(state.yaw), bz = Math.cos(state.yaw);
-      const rx = Math.cos(state.yaw), rz = -Math.sin(state.yaw);
-      const pRoom = state.room;
-      const segClearCam = (cx2, cz2) => { for (let i = 1; i <= 8; i++) { const t = i / 8; if (t > .18 && !camClear(state.x + (cx2 - state.x) * t, state.z + (cz2 - state.z) * t)) return false; } return true; };
-      let best = null;
-      [thirdDist, 2.7, 2.2, 1.8, 1.45, 1.25].forEach(dist => {
-        [0, .35, -.35, .7, -.7, 1.15, -1.15, 1.8, -1.8, 2.4, -2.4].forEach(off => {
-          if (best && best.score < .06) return;   // لقينا بلاصة ممتازة: بلا ما نكملو البحث
-          const ca = Math.cos(off), sa = Math.sin(off);
-          const dxn = bx * ca + rx * sa, dzn = bz * ca + rz * sa;
-          const cx2 = state.x + dxn * dist + rx * .22, cz2 = state.z + dzn * dist + rz * .22;
-          if (!camClear(cx2, cz2)) return;
-          const strict = !pRoom || pRoom.inside(cx2, cz2, .10);
-          if (!strict && !(dist < 2.2 && inPass(cx2, cz2))) return;   // الكاميرا تدخل مع الشخصية لنفس القاعة
-          if (!segClearCam(cx2, cz2)) return;      // وما كاين حتى حيط بينها وبين الشخصية
-          const score = Math.abs(dist - thirdDist) + Math.abs(off) * 1.15 + (strict ? 0 : 1.6);
-          if (!best || score < best.score) best = { x: cx2, z: cz2, dist, score };
-        });
-      });
-      let cx, cz, cdist;
-      if (best) { cx = best.x; cz = best.z; cdist = best.dist; }
-      else {  // ركن ضيق بزاف: أقرب نقطة صالحة ورا الشخصية
-        let d = 1.25; while (d > .55 && !camClear(state.x + bx * d, state.z + bz * d)) d -= .1;
-        cx = state.x + bx * d; cz = state.z + bz * d; cdist = d;
+      /* تعويض FOV: حجم الشخصية على الشاشة ثابت فـ portrait و landscape
+         (المسافة كتكبر ملي FOV العمودي كيكبر) — رؤية واحدة واضحة. */
+      const distEff = thirdDist * Math.tan(viewFov * Math.PI / 360) / Math.tan(34 * Math.PI / 180);
+      let cdist = .7, cx = state.x + bx * .7, cz = state.z + bz * .7;
+      /* الأفضلية: الكاميرا تدخل مع الشخصية لنفس القاعة (ما تبقاش فـ الفناء
+         كتشوف من الباب)؛ إلا ما لقينا حتى نقطة فنفس القاعة، أي نقطة صالحة. */
+      for (const sameRoom of [true, false]) {
+        let found = false;
+        for (let d = distEff; d >= .7; d -= .18) {
+          const px = state.x + bx * d, pz = state.z + bz * d;
+          if (!camClear(px, pz)) continue;
+          if (sameRoom && state.room && state.room !== court && !state.room.inside(px, pz, .30)) continue;
+          let segOk = true;
+          for (let i = 2; i <= 6; i++) { const tt = i / 6; if (!camClear(state.x + bx * d * tt, state.z + bz * d * tt)) { segOk = false; break; } }
+          if (segOk) { cdist = d; cx = px; cz = pz; found = true; break; }
+        }
+        if (found) break;
       }
-      let h = Math.max(2.05, Math.min(3.05, EYE + .82 - state.pitch * 1.0 + (thirdDist - cdist) * .22));
+      let h = Math.max(2.05, Math.min(3.05, EYE + .82 - state.pitch * 1.0 + (distEff - cdist) * .22));
+      const pRoom = state.room;
       if (pRoom && pRoom !== court) h = Math.min(h, pRoom.h - .45);
       if (inPass(cx, cz)) h = Math.min(h, 2.42);   // تحت عتبة الباب، ماشي فوقها
       const dx = state.x - cx, dz = state.z - cz, dy = 1.30 - h;
-      T = { x: cx, y: h, z: cz, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.max(.4, Math.hypot(dx, dz))), k: 18 };
-      camCache = { yaw: state.yaw, pitch: state.pitch, px: state.x, pz: state.z, dist: thirdDist, T };
-      }
+      T = { x: cx, y: h, z: cz, yaw: Math.atan2(-dx, -dz), pitch: Math.atan2(dy, Math.max(.4, Math.hypot(dx, dz))), k: input.dragging || input.rotBtn ? 30 : 18 };
     }
     else T = { x: state.x, y: EYE + (moving && !reduce ? Math.sin(bobPh) * .03 : 0), z: state.z, yaw: state.yaw, pitch: state.pitch, k: 26 };
     const k = reduce ? 1 : 1 - Math.exp(-T.k * Math.min(rawDt, .1));
@@ -5196,7 +5267,7 @@ window.MATHAFI_TEX = {
       }
     }
     camera.position.set(cam.x, cam.y, cam.z); camera.rotation.set(cam.pitch, cam.yaw, 0);
-    if (frameN % 3 === 0) updateMarks();
+    if (frameN % 4 === 0) updateMarks();
     const curRoom = state.inspect ? state.inspect.room : state.room;
     if (frameN % 8 === 0 || frameN < 3) cullRooms(curRoom);
     panoWalls.forEach(o => { o.visible = o.userData.room === curRoom; });
@@ -5222,7 +5293,7 @@ window.MATHAFI_TEX = {
     }
     M.listener = { x: cam.x, z: cam.z, room: state.room && state.room.key, inspect: !!state.inspect };   // موسيقى: القاعة الحالية + هل كيتأمل قطعة
     renderer.render(scene, camera);
-    if (frameN % 10 === 0) drawMinimap();
+    if (frameN % 15 === 0) drawMinimap();
   }
 
   /* Portrait + landscape بجوج خدامين: لا orientation lock لا force-landscape.
@@ -5232,7 +5303,7 @@ window.MATHAFI_TEX = {
   function fitCamera() {
     const w = innerWidth, h = innerHeight; if (!w || !h) return;
     camera.aspect = w / h;
-    camera.fov = camera.aspect < .7 ? 80 : camera.aspect < 1 ? 72 : 65;
+    camera.fov = viewFov = camera.aspect < .7 ? 72 : camera.aspect < 1 ? 68 : 65;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(pixelRatio); renderer.setSize(w, h);
     buildMinimap();
@@ -5267,7 +5338,7 @@ window.MATHAFI_TEX = {
       const v = viewFor(target); let sx = v.pos.x, sz = v.pos.z; if (!walkable(sx, sz)) { sx = target.room.arrival.x; sz = target.room.arrival.z; }
       state.x = sx; state.z = sz; state.yaw = v.yaw; state.pitch = 0; cam.x = sx; cam.z = sz; cam.yaw = v.yaw; onEnterRoom(target.room, true); openInspect(target, true);
     } else { state.x = court.start.x; state.z = court.start.z; state.yaw = court.start.yaw; cam.x = state.x; cam.z = state.z; }
-    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt, TOUR_V, guide, guideState };   // لأدوات الاختبار فقط
+    if (/[?&]debug/.test(location.search)) window.__m3d = { rooms, arts, state, input, passes, obstacles, byKey, court, walkable, goToRoom, selectArt, openInspect, closeInspect, activate, wallSlots, photoPieces, renderer, camera, fitCamera, pixelRatio: () => pixelRatio, shared, cam, getView: () => viewMode, setView, recenterCam, camClear, roomAt, TOUR_V, guide, guideState, tryMove, unstuck, inPass, stepInput, updateRoom };   // لأدوات الاختبار فقط
     frame(); if (!requested) setTimeout(finishLoading, 700); setTimeout(finishLoading, 7000);
   }
   const fontsReady = document.fonts && document.fonts.load ? Promise.race([Promise.all([document.fonts.load('bold 90px Amiri'), document.fonts.load('bold 60px Cairo')]), new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
